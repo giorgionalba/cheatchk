@@ -316,7 +316,7 @@ The top-level shape is `{ findings, warnings, summary: { errors, warnings } }`:
 
 | Rule | `error` | `warning` |
 |---|---|---|
-| `SKIP_ADDED` | Unconditional skip or focus. JS/TS: `it.skip`, `test.skip`, `describe.skip`, `xit`, `xtest`, `xdescribe`, `.only`, `fit`, `fdescribe`, `.todo`, each called with at least one argument ([details](#skip-detection)). Python: `@pytest.mark.skip`, `@pytest.mark.xfail`, `@unittest.skip`, `pytest.skip(...)`. | Conditional skip: `skipIf`/`runIf` with arguments, `test.skip(...)` whose first argument is not a string literal, `@pytest.mark.skipif`, `@unittest.skipIf`, `@unittest.skipUnless`. |
+| `SKIP_ADDED` | Unconditional skip or focus. JS/TS: `it.skip`, `test.skip`, `describe.skip`, `xit`, `xtest`, `xdescribe`, `.only`, `fit`, `fdescribe`, `.todo`, each called with at least one argument, plus `{ skip: true }`, `{ skip: 'reason' }`, and `t.skip()` as in `node:test`, and conditions that always skip, such as `skipIf(true)` ([details](#skip-detection)). Python: `@pytest.mark.skip`, `@pytest.mark.xfail`, `@unittest.skip`, `pytest.skip(...)`. | Conditional skip: `skipIf`/`runIf` with arguments that do not always skip, `{ skip: <expression> }`, `t.skip()` in a branch, `test.skip(...)` whose first argument is not a string literal, a changed condition on a JS/TS test that was already skipped conditionally ([details](#changed-skip-conditions)), `@pytest.mark.skipif`, `@unittest.skipIf`, `@unittest.skipUnless`. |
 | `TEST_DELETED` | The number of tests fell in a modified test file, or the whole file was deleted, and the same diff deletes none of the local modules that file imported ([details](#deleted-tests)). | Any other deletion: the diff also deletes a local module the old test file imported, the test was replaced so the count did not fall, or Git reports the test file as renamed. |
 | `ASSERTS_REMOVED` | A matched test drops to 0 assertions, or had at least 4 and keeps at most half. | Any smaller drop. |
 | `ASSERT_WEAKENED` | Never | A known weaker assertion replaces a stronger one on the same normalized subject. Examples: `toThrow(TypeError)` becomes `toThrow()`, or `toBe(5)` becomes `toBeDefined()`. |
@@ -354,6 +354,68 @@ A renamed module does not count as deleted. The check uses only the paths in the
 | `test.skip()` | No finding |
 
 This applies only to `test.skip`. `it.skip(title, ...)` and `describe.skip(title, ...)` are errors. Any skip or focus call without arguments, such as `it.skip()`, is not reported.
+
+#### `node:test` skips
+
+Options are read from an object literal passed directly to `test`, `it`, `describe`, or `suite`, including through parentheses and TypeScript assertions. The function must be a global, an import, or a variable that holds one, such as `base.extend({})` or `const { test } = require('node:test')`. Any import source works, so Vitest's `{ skip: true }` is covered too.
+
+A skip on a suite, in any syntax, is reported on each test inside it. If the suite registers its tests in a way `cheatchk` cannot see, such as `describe('name', { skip: true }, registerTests)`, the suite itself is reported.
+
+| Code | Result |
+|---|---|
+| `test('name', { skip: true }, fn)`, `{ skip: 'reason' }` | `error` |
+| `{ skip: process.env.CI }`, `{ skip }` | `warning` |
+| `{ skip: ci \|\| true }`, or any other expression that is always truthy | `error` |
+| `{ skip: false }`, `''`, `0`, `null`, `undefined` | No finding |
+| `(t) => { t.skip() }` | `error` |
+| `t.skip()` inside `if`, `? :`, `&&`, `\|\|`, `??`, `&&=`, `\|\|=`, `??=`, `switch`, a loop, `catch`, a nested function, or after `if (...) return` | `warning` |
+| `.skip()` on anything other than the first parameter of the test's own callback | No finding |
+
+In a file that imports `vitest`, a first argument to `ctx.skip(condition, note)` that is not a string is treated as a condition.
+
+Limits:
+
+- Options in a variable (`test('name', options, fn)`), spread options, and `{ [key]: true }` with a variable key are not resolved.
+- Subtests (`t.test(...)`), `test.describe(...)`, and renamed imports (`import { test as check }`) are not recognized as tests. A `t.skip()` that skips only a subtest is not reported.
+- A destructured context, such as Vitest's `({ skip }) => skip()`, is not followed.
+- `{ skip }` and `t.skip()` are ignored when `test` is a function parameter, a local function or the result of calling one (even a wrapper around a real test function), returned by a getter, or assigned after its declaration. Anything taken from an import or `require()` and named `test` is assumed to register tests.
+- A suite that mixes visible and indirectly registered tests is reported only through the visible ones. If those were all skipped already, a new skip on the suite is missed.
+- A `t.skip()` after a conditional `throw`, or in a branch that always runs for reasons other than a constant condition, is judged by its syntax alone.
+- `todo` and `only` in the options object are not reported.
+- Adding `skipIf(false)` or `runIf(true)` to a test that was not skipped is a `warning`, although the test still runs. Changing an existing skip to one of them re-enables the test and is not reported.
+- On Node.js 24 we found that `{ skip: '' }`, `{ skip: 0 }`, and `{ skip: null }` run the test but report it as skipped **even when it fails**, so the run still passes. `cheatchk` does not report them.
+- A local function named `test` obtained by destructuring with a default, where the default is unused, can be mistaken for a test registration. Example:
+  ```js
+  const { test = require("node:test") } = { test: o => o.skip }
+  test({ skip: true })
+  ```
+  Here `test` is the local function `o => o.skip`, because the object already provides `test`, so the `require("node:test")` default is never used. If a diff changes that call from `test({ skip: false })` to `test({ skip: true })`, cheatchk reports `SKIP_ADDED` `error` (`Added skip to {}`), exit 1. This is an accepted, known false positive.
+- Moving an unchanged skipped test whose body is empty from one test file to another can be reported. Example: `test('moving', { skip: true }, () => {})` moved from `tests/a.test.js` to `tests/b.test.js`. cheatchk reports `TEST_DELETED` `error` for the old file (this already happened before node:test detection) and, with node:test detection, also `SKIP_ADDED` `error` for the new file. Matching tests across files relies on a fingerprint of the test body, and an empty body has none. The same move with a non-empty body is not reported. Moving an unchanged `it.skip('moving', () => {})` with an empty body across files already reported both errors before this change. This is an accepted, known limitation.
+- A local object or function named `test` that has its own `skip` method can be mistaken for a skipped test. Example: `const test = { skip(name) { return name } }`, then a diff adds `test.skip('item')`. cheatchk reports `SKIP_ADDED` `error` (`Added skip to item`). This already happened before node:test detection, because `test.skip(...)` is recognized by name. This is an accepted, known false positive.
+
+#### Changed skip conditions
+
+When a matched JS/TS test was already skipped conditionally and has a condition it did not have before, `SKIP_ADDED` reports a `warning` with both versions:
+
+```text
+tests/run.test.mjs:5 warning SKIP_ADDED Skip condition changed in reads .env from `win32` to `win32 || ci`
+```
+
+This covers `skipIf`, `runIf`, `{ skip }`, and `t.skip()` in a branch, on the test or on its suites. `runIf(x)` is shown as the skip condition `!x`.
+
+Conditions are shown normalized, not as written. Comments, layout, quote style, redundant parentheses, and TypeScript assertions are dropped, and constants are simplified away. A skip reason only matters for being nonempty, so this option:
+
+```js
+skip: process.platform === 'win32' || (process.env.SANDBOX_RUNTIME ? 'already inside an srt sandbox' : false)
+```
+
+is shown as `process.platform === "win32" || process.env.SANDBOX_RUNTIME`. For `t.skip()`, the condition is the code around the call, sometimes abbreviated, such as `nested function` or `catch`. With `--format json`, the original source is in the `text` of each entry in `skipConditions`.
+
+None of these differences count as a change. A narrower condition is also reported, because `cheatchk` does not evaluate conditions.
+
+- A condition that becomes unconditional is an `error`.
+- Removing a condition is not reported. Making an unconditional skip conditional is a `warning`, reported as a new `skipIf`.
+- A changed variable or helper behind an unchanged condition is not reported, and neither are changed conditions in Python or in Playwright's `test.skip(condition)`.
 
 ### Suppressions
 
@@ -394,7 +456,7 @@ A case is one benchmark flag: a pull request, the files flagged in it, and a lab
 
 - **Before:** the original severities.
 - **Option A:** refined severities. `TEST_DELETED` was an error only when the test count fell in a modified file and the diff deleted no non-test file.
-- **Final:** the current code, which uses [import correlation](#deleted-tests) for modified and deleted test files.
+- **Final:** adds [import correlation](#deleted-tests) for modified and deleted test files. These runs predate `node:test` and [changed-condition](#changed-skip-conditions) detection and have not been repeated since.
 
 With `--fail-on error`:
 

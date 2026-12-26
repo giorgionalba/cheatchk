@@ -1,12 +1,13 @@
 import { localHelpers } from './local-helpers.js'
 import type { Node } from 'web-tree-sitter'
-import type { Assertion, Grammar, LocalImport, ParsedFile, Position, SourceFile, SourceRange, Suppression, TestBlock } from '../types.js'
+import type { Assertion, Grammar, LocalImport, ParsedFile, Position, SourceFile, SourceRange, SuiteBlock, Suppression, TestBlock } from '../types.js'
 import { fragment, normalize } from './syntax.js'
 import { parseTree } from './wasm.js'
 
 interface Queries {
   isTestFile(path: string, root: Node): boolean
   tests(root: Node, assertions: ParsedFile['extractAssertions']): TestBlock[]
+  suites?(root: Node): SuiteBlock[]
   assertions(root: Node): Assertion[]
   directive: RegExp
   catches(root: Node): Node[]
@@ -64,6 +65,7 @@ export async function session(file: SourceFile, spec: Grammar, queries: Queries)
   return {
     isTestFile: () => queries.isTestFile(file.path, root()),
     extractTests: () => localHelpers(root(), queries.tests(root(), extractAssertions), extractAssertions),
+    extractSuites: () => queries.suites?.(root()) ?? [],
     extractAssertions,
     suppressions: () => suppressions(root(), queries.directive),
     emptyCatches: () => queries.catches(root()).map(fragment),

@@ -66,7 +66,7 @@ Exit codes: `0` clean (warnings may still be listed), `1` findings, `2` error, s
 
 In JavaScript, TypeScript, and Python, plus common CI and test configuration files:
 
-- **`SKIP_ADDED`**: a test is skipped, or others are silenced with `.only`.
+- **`SKIP_ADDED`**: a test is skipped (including in `node:test`), or others are silenced with `.only`.
 - **`TEST_DELETED`**: a test disappears.
 - **`ASSERTS_REMOVED`**: a test checks fewer things.
 - **`ASSERT_WEAKENED`**: a check gets looser, such as `toBe(5)` becoming `toBeDefined()`.
