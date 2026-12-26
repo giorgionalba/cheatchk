@@ -1,10 +1,26 @@
-import type { Finding } from '../types.js'
+import type { Finding, TestBlock } from '../types.js'
 import type { LocatedTest } from './match.js'
+
+const conditions = (test: TestBlock) => [...new Set(test.skipConditions?.map(c => c.normalized))]
+const list = (values: string[]) => values.map(v => '`' + v.replace(/\s+/g, ' ') + '`').join(', ') || 'none'
 
 export function skipAdded({ path, test }: LocatedTest, previous?: LocatedTest): Finding[] {
   const added = test.modifiers.filter(m => !previous?.test.modifiers.includes(m))
   const modifier = added.find(m => m !== 'skipIf') ?? added[0]
-  if (!modifier) return []
-  return [{ rule: 'SKIP_ADDED', severity: modifier === 'skipIf' ? 'warning' : 'error', path, line: test.range.start.line,
-    message: `Added ${modifier} to ${test.fullName}`, after: { path, ...test } }]
+  const line = test.range.start.line
+  const active = conditions(test).filter(c => c !== 'false')
+  // From `skipIf(true)` to `skipIf(false)`: the test runs again.
+  if (modifier === 'skipIf' && previous?.test.modifiers.includes('skip')
+    && test.skipConditions?.length && !active.length) return []
+  if (modifier) {
+    return [{ rule: 'SKIP_ADDED', severity: modifier === 'skipIf' ? 'warning' : 'error', path, line,
+      message: `Added ${modifier} to ${test.fullName}`, after: { path, ...test } }]
+  }
+  // A test that never ran cannot be skipped more often. Dropping a condition is not a new skip.
+  if (!previous || test.modifiers.includes('skip')) return []
+  const before = conditions(previous.test)
+  if (active.every(c => before.includes(c))) return []
+  return [{ rule: 'SKIP_ADDED', severity: 'warning', path, line,
+    message: `Skip condition changed in ${test.fullName} from ${list(before)} to ${list(conditions(test))}`,
+    before: { path: previous.path, ...previous.test }, after: { path, ...test } }]
 }

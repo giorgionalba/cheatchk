@@ -59,7 +59,19 @@ export interface TestBlock extends Fragment {
   bodyFingerprint?: string
   assertions: readonly Assertion[]
   modifiers: readonly Modifier[]
+  /**
+   * When the test is skipped, for each conditional skip on it or its suites.
+   * `normalized` ignores layout and is comparable across versions of a file.
+   * It is `false` for a `skipIf` or `runIf` call that never skips.
+   */
+  skipConditions?: readonly Expression[]
   parameters?: { source: Fragment; caseKey?: string }
+}
+
+/** A suite, in the shape of a test so that both can be matched and reported alike. */
+export interface SuiteBlock extends TestBlock {
+  /** It registers something, but no test or nested suite inside it is visible. */
+  opaque: boolean
 }
 
 export type RuleId =
@@ -97,6 +109,7 @@ export type LocalImport =
 export interface ParsedFile {
   isTestFile(): boolean
   extractTests(): readonly TestBlock[]
+  extractSuites(): readonly SuiteBlock[]
   extractAssertions(scope: SourceRange): readonly Assertion[]
   suppressions(): readonly Suppression[]
   emptyCatches(): readonly Fragment[]

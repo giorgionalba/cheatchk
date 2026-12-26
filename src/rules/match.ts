@@ -28,6 +28,19 @@ const name = ({ language, test }: LocatedTest) =>
 const body = ({ language, test }: LocatedTest) =>
   JSON.stringify([language, test.bodyFingerprint])
 
+/**
+ * Finds an old test with the same name and skip state. Tests sharing a name are never
+ * paired by name, so without this an old skip on one of them would look new.
+ * An old test that is already paired accounts for that test only.
+ */
+export function sameSkips(before: readonly LocatedTest[], pairs: ReadonlyMap<LocatedTest, LocatedTest>) {
+  const paired = new Set(pairs.values())
+  const key = ({ test }: LocatedTest) =>
+    JSON.stringify([test.fullName, test.modifiers, test.skipConditions?.map(c => c.normalized)])
+  const remaining = group(before.filter(test => !paired.has(test)), key)
+  return (test: LocatedTest) => remaining.get(key(test))?.pop()
+}
+
 export function matchTests(files: TestDiff[]) {
   const pairs = new Map<LocatedTest, LocatedTest>()
   const removed = new Set<LocatedTest>()

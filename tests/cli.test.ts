@@ -51,6 +51,53 @@ it('checks working and staged changes separately', () => {
   cli(1, '--staged')
 })
 
+// Each case replaces `before` with `after` in an otherwise unchanged repository.
+const nodeTest = (registration: string) =>
+  `import { test } from 'node:test'\nimport assert from 'node:assert/strict'\n${registration}\n`
+const plain = "test('sample', () => { assert.equal(1, 1) })"
+const context = "test('sample', (t) => { assert.equal(1, 1) })"
+const windows = plain.replace('() =>', "{ skip: process.platform === 'win32' }, () =>")
+const legacy = "import { it, expect } from 'vitest'\nit.skipIf(process.env.LEGACY)('sample', () => { expect(1).toBe(1) })\n"
+const options = (value: string) => nodeTest(plain.replace('() =>', `{ skip: ${value} }, () =>`))
+
+it.each([
+  ['A: skip true', nodeTest(plain), options('true'), 'error', 'Added skip to sample'],
+  ['B: skip reason', nodeTest(plain), options("'flaky in CI'"), 'error', 'Added skip to sample'],
+  ['C: conditional skip', nodeTest(plain), options('process.env.CI'), 'warning', 'Added skipIf to sample'],
+  ['D: t.skip()', nodeTest(context), nodeTest(context.replace('{ a', "{ t.skip('later'); a")), 'error', 'Added skip to sample'],
+  ['E: ctx.skip() in a branch', nodeTest(plain),
+    nodeTest(plain.replace('() => {', '(ctx) => { if (process.env.SANDBOX) ctx.skip();')), 'warning', 'Added skipIf to sample'],
+  ['F: widened skip option', nodeTest(windows),
+    options("process.platform === 'win32'\n  || (process.env.SANDBOX ? 'in a sandbox' : false)"), 'warning',
+    'Skip condition changed in sample from `process.platform === "win32"` to `process.platform === "win32" || process.env.SANDBOX`'],
+  ['G: widened skipIf', legacy, legacy.replace('LEGACY', 'LEGACY || process.env.CI'), 'warning',
+    'Skip condition changed in sample from `process.env.LEGACY` to `process.env.LEGACY || process.env.CI`'],
+] as const)('reports %s', (_, before, after, severity, message) => {
+  repo()
+  writeFileSync(join(cwd, file), before)
+  git('commit', '-qam', 'node:test')
+  writeFileSync(join(cwd, file), after)
+  expect(cli(severity === 'error' ? 1 : 0)).toContain(`${severity} SKIP_ADDED ${message}\n`)
+  const { findings } = JSON.parse(cli(1, '--format=json', '--fail-on=warning'))
+  expect(findings).toMatchObject([{ rule: 'SKIP_ADDED', severity, message, after: { path: file } }])
+  expect('before' in findings[0]).toBe(message.startsWith('Skip condition'))
+})
+
+it.each([
+  ['H: skip false', nodeTest(plain), options('false')],
+  ['H: empty skip reason', nodeTest(plain), options("''")],
+  ['I: skip on an unrelated object', 'export const options = { retries: 3 }\n', 'export const options = { retries: 3, skip: true }\n'],
+  ['J: skip() on another object', nodeTest(plain), nodeTest(plain.replace('{ a', '{ queue.skip(); a'))],
+  ['K: an old skip', skipped, skipped + "test('other', () => expect(1).toBe(1))\n"],
+  ['a reformatted condition', nodeTest(windows), nodeTest(windows.replace("process.platform === 'win32'", '(process.platform\n === "win32") // Windows\n'))],
+])('accepts %s', (_, before, after) => {
+  repo()
+  writeFileSync(join(cwd, file), before)
+  git('commit', '-qam', 'node:test')
+  writeFileSync(join(cwd, file), after)
+  expect(JSON.parse(cli(0, '--format=json', '--fail-on=warning')).findings).toEqual([])
+})
+
 it('checks committed changes relative to the base', () => {
   repo()
   cli(0, '--base', 'HEAD')

@@ -76,7 +76,7 @@ For `TEST_DELETED`, `line` refers to the old version of the file.
 
 | Rule | Severity | Flags |
 |---|---|---|
-| `SKIP_ADDED` | `error` or `warning` | A new skip or focus, such as `it.skip`, `.only`, or `@pytest.mark.skip`. Conditional skips are warnings. |
+| `SKIP_ADDED` | `error` or `warning` | A new skip or focus, such as `it.skip`, `.only`, `@pytest.mark.skip`, or `{ skip: true }` and `t.skip()` in `node:test`. Conditional skips, and changed conditions on existing JS/TS skips, are warnings. |
 | `TEST_DELETED` | `error` or `warning` | A deleted test. It is a warning when, for example, the diff also deletes a local module the test file imported. |
 | `ASSERTS_REMOVED` | `error` or `warning` | Fewer assertions in a matched test. Dropping to 0, or from at least 4 to half or fewer, is an error. |
 | `ASSERT_WEAKENED` | `warning` | A known weaker assertion on the same subject, such as `toBe(5)` becoming `toBeDefined()`. |
