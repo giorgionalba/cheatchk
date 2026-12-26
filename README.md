@@ -37,7 +37,7 @@ Paste this into Cursor, Claude Code, Codex, or T3 Code while it is working in yo
 Use https://github.com/giorgionalba/cheatchk (see SKILL.md) to check my current git diff for test tampering and report any findings.
 ```
 
-[SKILL.md](SKILL.md) gives the agent exact steps. The repository is private, so the agent needs Git access to it.
+[SKILL.md](SKILL.md) gives the agent exact steps.
 
 ### From the command line
 
