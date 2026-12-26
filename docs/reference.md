@@ -13,7 +13,7 @@ Full details behind the [README](../README.md). Coding agents should start with 
 
 ## Install
 
-Running the CLI requires Git and Node.js 20.1 or later. Working on `cheatchk` itself needs a newer Node.js, because the test runner does ([Development](#development)). Avoid Node.js 20.0.0: the CLI occasionally hung on it in our checks, but not on 20.1.0 or the later 20.x releases we tried. `cheatchk` is not published to npm yet, so build it from source. The GitHub repository is private, so cloning requires access:
+Running the CLI requires Git and Node.js 20.1 or later. Working on `cheatchk` itself needs a newer Node.js, because the test runner does ([Development](#development)). Avoid Node.js 20.0.0: the CLI occasionally hung on it in our checks, but not on 20.1.0 or the later 20.x releases we tried. `cheatchk` is not published to npm yet, so build it from source:
 
 ```sh
 git clone https://github.com/giorgionalba/cheatchk.git /path/to/cheatchk
@@ -502,8 +502,6 @@ The opposite problem is just as hard. Telling a legitimate test deletion or refa
 ### GitHub Actions
 
 This workflow builds `cheatchk` from source because there is no npm package yet. Set `CHEATCHK_REF` to a ref you trust, because the job runs whatever code it points to. `main` moves with every push. Pinning a commit is safest, and needs the small change shown below the workflow.
-
-While the GitHub repository is private, the clone step also needs credentials that can read `giorgionalba/cheatchk`. The default `GITHUB_TOKEN` can read only the repository the workflow runs in.
 
 ```yaml
 name: cheatchk

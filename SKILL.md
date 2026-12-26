@@ -30,7 +30,7 @@ echo "$CHEATCHK_DIR"
 - Keep the printed path for the commands below. If your shell does not keep variables between commands, replace `$CHEATCHK_DIR` with that path.
 - Always clone into a fresh directory. Never build or run code from a directory you did not just create.
 - The directory must be **outside** the repository you are checking. Untracked files count as part of the diff, and an untracked nested Git repository makes `cheatchk` exit with `2`.
-- The GitHub repository is private. If cloning fails with an authentication or "not found" error, tell the human you need access to `giorgionalba/cheatchk`. Do not install a similarly named package instead: `cheatchk` is not published to npm.
+- Do not install a similarly named package: `cheatchk` is not published to npm.
 
 ## Run
 
