@@ -1,0 +1,116 @@
+export type ChangeStatus = 'A' | 'M' | 'D' | 'R' | 'C' | 'T' | 'U'
+export type DiffMode =
+  | { kind: 'working' }
+  | { kind: 'staged' }
+  | { kind: 'base'; ref: string }
+
+export type Origin =
+  | { kind: 'commit'; oid: string }
+  | { kind: 'index' }
+  | { kind: 'worktree' }
+  | { kind: 'empty' }
+
+export type FileMode = '100644' | '100755' | '120000' | '160000' | '040000'
+export type FileSnapshot = { origin: Origin } & (
+  | { exists: false; binary: false }
+  | { exists: true; mode: FileMode; hash?: string } & (
+      | { binary: true }
+      | { binary: false; content: string }
+    )
+)
+
+export type FileDiff = {
+  mode: DiffMode
+  path: string
+  before: FileSnapshot
+  after: FileSnapshot
+  untracked: boolean
+} & (
+  | { status: 'R' | 'C'; oldPath: string; similarity: number }
+  | { status: Exclude<ChangeStatus, 'R' | 'C'> }
+)
+
+/** One-based UTF-16 columns and lines. Range ends are exclusive. */
+export interface Position { line: number; column: number }
+export interface SourceRange { start: Position; end: Position }
+export interface Fragment { text: string; range: SourceRange }
+export interface Expression extends Fragment { normalized: string }
+export type AssertionKind =
+  | 'equality' | 'truthy' | 'throws' | 'snapshot' | 'contains'
+  | 'comparison' | 'type' | 'other'
+
+export interface Assertion extends Fragment {
+  kind: AssertionKind
+  matcher: string
+  negated: boolean
+  actual?: Expression
+  expected: readonly Expression[]
+  strength: { family: string; rank: number } | null
+}
+
+export type Modifier = 'skip' | 'skipIf' | 'only' | 'todo'
+export interface TestBlock extends Fragment {
+  id: string
+  name: string
+  suites: readonly string[]
+  fullName: string
+  body: Fragment | null
+  /** Normalized nonempty body, independent of name and location. */
+  bodyFingerprint?: string
+  assertions: readonly Assertion[]
+  modifiers: readonly Modifier[]
+  parameters?: { source: Fragment; caseKey?: string }
+}
+
+export type RuleId =
+  | 'SKIP_ADDED' | 'TEST_DELETED' | 'ASSERTS_REMOVED'
+  | 'ASSERT_WEAKENED' | 'SUPPRESSION_ADDED' | 'EMPTY_CATCH'
+  | 'CONFIG_OR_CI_WEAKENED'
+export type Severity = 'error' | 'warning'
+export interface Evidence extends Fragment { path: string }
+export type Finding = {
+  rule: RuleId
+  severity: Severity
+  path: string
+  line: number
+  message: string
+  confidence?: number
+} & (
+  | { before: Evidence; after?: Evidence }
+  | { before?: Evidence; after: Evidence }
+)
+
+export interface Grammar {
+  packageName: string
+  wasmFile: string
+}
+export interface SourceFile { path: string; content: string }
+export interface Suppression extends Fragment {
+  directive: string
+  target: string
+}
+/** An import that may refer to a file in the repository, not yet resolved to a path. */
+export type LocalImport =
+  | { language: 'javascript'; specifier: string }
+  /** `level` counts leading dots. `names` lists what a `from` import binds. */
+  | { language: 'python'; level: number; module: readonly string[]; names: readonly string[] }
+export interface ParsedFile {
+  isTestFile(): boolean
+  extractTests(): readonly TestBlock[]
+  extractAssertions(scope: SourceRange): readonly Assertion[]
+  suppressions(): readonly Suppression[]
+  emptyCatches(): readonly Fragment[]
+  localImports(): readonly LocalImport[]
+  normalizeExpression(scope: SourceRange): string
+  dispose(): void
+}
+export interface LanguageAdapter {
+  id: string
+  extensions: readonly string[]
+  grammarFor(path: string): Grammar
+  parse(file: SourceFile): Promise<ParsedFile>
+  addedSuppressions(
+    before: readonly Suppression[],
+    after: readonly Suppression[]
+  ): readonly Suppression[]
+}
