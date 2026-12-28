@@ -53,15 +53,6 @@ npx -y cheatchk --format json         # for agents and scripts
 npx -y cheatchk --fail-on warning     # stricter: warnings also exit with 1
 ```
 
-**Not on npm yet:** until the first release, `npx` answers with a 404. Do not install a similarly named package. Clone `cheatchk` outside the repository you want to check instead. Then go back to that repository and run `cheatchk` without `npx -y`:
-
-```sh
-git clone https://github.com/giorgionalba/cheatchk.git
-cd cheatchk
-npm ci && npm run build
-npm link   # puts the cheatchk command on your PATH
-```
-
 Exit codes: `0` clean (warnings may still be listed), `1` findings, `2` error, so the check did not run.
 
 ## What it catches
