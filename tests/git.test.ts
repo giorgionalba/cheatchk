@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it } from 'vitest'
@@ -17,7 +17,8 @@ function commit() {
 }
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'cheatchk-'))
+  // Git reports real paths, and tmpdir() can sit behind a symlink (/var on macOS).
+  root = realpathSync(mkdtempSync(join(tmpdir(), 'cheatchk-')))
   git('init', '-q', '-b', 'main')
   git('config', 'user.name', 'Test')
   git('config', 'user.email', 'test@example.org')
@@ -167,11 +168,15 @@ it('reports an invalid ref or missing worktree', () => {
 })
 
 it.skipIf(process.platform === 'win32')('keeps NUL records aligned after an invalid rename', () => {
-  const invalid = Buffer.concat([Buffer.from(root + '/'), Buffer.from([255])])
-  writeFileSync(invalid, 'unique')
-  commit()
-  rmSync(invalid)
+  // Commit the name through Git objects: some file systems (APFS) reject non-UTF-8 names.
   write('b', 'unique')
+  git('rm', '-q', 'a')
+  const blob = git('hash-object', '-w', 'b')
+  const tree = execFileSync('git', ['mktree', '-z'], {
+    cwd: root, encoding: 'utf8',
+    input: Buffer.concat([Buffer.from(`100644 blob ${blob}\t`), Buffer.from([255, 0])]),
+  }).trim()
+  git('update-ref', 'HEAD', git('commit-tree', tree, '-m', 'fixture'))
   write('z', 'last')
   git('add', '.')
   expect(readDiff(root)).toMatchObject({
