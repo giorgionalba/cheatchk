@@ -353,7 +353,7 @@ tests/a.test.ts:2 AMBIGUOUS_TEST_MATCH Could not match old test: dup (same name:
 0 errors, 0 warnings, 0 Git warnings
 ```
 
-`AMBIGUOUS_TEST_MATCH` is the only `kind` so far. It means that several tests share a name or body, so an old test could not be [matched](#rules) to exactly one new test. `path` and `line` refer to the old version. Duplicates that still have an unchanged copy are left out. `cheatchk-ignore` does not apply to these items.
+`AMBIGUOUS_TEST_MATCH` is the only `kind` so far. It means that several tests share a name or body, or have equally similar bodies, so an old test could not be [matched](#test-matching) to exactly one new test. The message says `same name`, `same body`, or `similar body`. `path` and `line` refer to the old version. Duplicates that still have an unchanged copy are left out. `cheatchk-ignore` does not apply to these items.
 
 ## Rules
 
@@ -367,11 +367,30 @@ tests/a.test.ts:2 AMBIGUOUS_TEST_MATCH Could not match old test: dup (same name:
 | `EMPTY_CATCH` | Never | A new JS/TS `catch` with no statements (comments do not count), or a Python `except` containing only `pass` or `...`. |
 | `CONFIG_OR_CI_WEAKENED` | An added bypass (`\|\| true`, `; true`, `--passWithNoTests`, `passWithNoTests: true`, `--no-verify`, `-DskipTests`, `-Dmaven.test.skip=true`, or `continue-on-error: true` in GitHub Actions), a `package.json` check script such as `test` or `lint` replaced by a no-op, or a lowered coverage threshold. | Never |
 
-Tests are matched by name within a file, then by identical body across files. Both steps need exactly one candidate on each side, in the same language family (JavaScript and TypeScript count as one). A moved or renamed test with the same body is therefore not reported as deleted. When several candidates fit, `cheatchk` reports no deletion rather than guessing, and lists the unmatched test under [`needsReview`](#needs-review).
+Old and new tests are [matched](#test-matching) first, so a renamed or moved test is compared with its old version rather than reported as deleted.
 
 `ASSERT_WEAKENED` is deliberately narrow. It ranks only known transitions and leaves everything else unclassified, so a weakening it does not recognize is not reported.
 
 `CONFIG_OR_CI_WEAKENED` covers GitHub Actions workflows, `package.json` scripts, and common runner and coverage configs, such as Vitest, Jest, Playwright, Cypress, pytest, Codecov, Makefiles, and GitLab CI.
+
+### Test matching
+
+Three steps run in order, and each considers only the tests that the previous ones left unmatched. Tests match only within a language family (JavaScript and TypeScript count as one).
+
+1. **Exact name**, including suite names, within a file.
+2. **Exact body**, ignoring layout and comments, across files.
+3. **Similar body**, at least 70%, across files.
+
+Similarity is the Jaccard index of the two sets of distinct normalized body tokens: `|A ∩ B| / |A ∪ B|`. Names, layout, comments, token order, and repetition do not count. A string literal is one token. Both bodies need at least 15 distinct tokens, because punctuation alone makes tiny tests look alike.
+
+Steps 1 and 2 need exactly one candidate on each side. Step 3 needs two tests that are each other's single highest-scoring candidate. When candidates tie, `cheatchk` does not guess: it reports no deletion and lists the old test under [`needsReview`](#needs-review). An old test whose only similar candidates went to better matches is reported as deleted.
+
+A file that Git reports as a copy is matched only against its source, and only by steps 1 and 2.
+
+Limits:
+
+- A matched test is checked only by the other rules. If a rename also narrows the value inside a single assertion, such as dropping keys from one `deepStrictEqual`, the assertion count stays the same and nothing is reported.
+- A deleted test can be matched to a new, unrelated test with a similar body, which hides the deletion.
 
 ### Deleted tests
 

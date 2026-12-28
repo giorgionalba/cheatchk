@@ -55,7 +55,7 @@ export interface TestBlock extends Fragment {
   suites: readonly string[]
   fullName: string
   body: Fragment | null
-  /** Normalized nonempty body, independent of name and location. */
+  /** JSON array of the normalized tokens of a nonempty body, independent of name and location. */
   bodyFingerprint?: string
   assertions: readonly Assertion[]
   modifiers: readonly Modifier[]
