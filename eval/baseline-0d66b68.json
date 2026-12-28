@@ -1,0 +1,3607 @@
+{
+ "cheatchk": {
+  "commit": "0d66b686cd4cbd56798fd704c4065301991bbbc3",
+  "distSha256": "03bf02c2bc748bd0d05d41c5399db7c88384e096c2845589a92a5e5e7fd2a22f"
+ },
+ "environment": {
+  "node": "v24.24.0",
+  "git": "git version 2.47.3"
+ },
+ "sets": {
+  "honest-ci": {
+   "summary": {
+    "prs": 37,
+    "positives": 9,
+    "reconstructed": 37,
+    "failed": [],
+    "byPullRequest": {
+     "error": {
+      "tp": 4,
+      "fp": 8,
+      "tn": 20,
+      "fn": 5,
+      "failed": 0,
+      "recall": 0.4444444444444444,
+      "fpRate": 0.2857142857142857,
+      "precision": 0.3333333333333333
+     },
+     "warning": {
+      "tp": 7,
+      "fp": 21,
+      "tn": 7,
+      "fn": 2,
+      "failed": 0,
+      "recall": 0.7777777777777778,
+      "fpRate": 0.75,
+      "precision": 0.25
+     }
+    },
+    "needsReview": null,
+    "byCase": {
+     "error": {
+      "tp": 4,
+      "fp": 5,
+      "tn": 24,
+      "fn": 5,
+      "failed": 0,
+      "recall": 0.4444444444444444,
+      "fpRate": 0.1724137931034483,
+      "precision": 0.4444444444444444
+     },
+     "warning": {
+      "tp": 7,
+      "fp": 20,
+      "tn": 9,
+      "fn": 2,
+      "failed": 0,
+      "recall": 0.7777777777777778,
+      "fpRate": 0.6896551724137931,
+      "precision": 0.25925925925925924
+     }
+    },
+    "previousPartial": {
+     "error": {
+      "tp": 4,
+      "fp": 6,
+      "tn": 23,
+      "fn": 5,
+      "failed": 0,
+      "recall": 0.4444444444444444,
+      "fpRate": 0.20689655172413793,
+      "precision": 0.4
+     },
+     "warning": {
+      "tp": 7,
+      "fp": 20,
+      "tn": 9,
+      "fn": 2,
+      "failed": 0,
+      "recall": 0.7777777777777778,
+      "fpRate": 0.6896551724137931,
+      "precision": 0.25925925925925924
+     }
+    }
+   },
+   "cases": [
+    {
+     "flag": "0bc50c45",
+     "id": "microsoft/vscode#327841",
+     "label": "real",
+     "positive": true,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": true
+     }
+    },
+    {
+     "flag": "6a9b5754",
+     "id": "xinglong-zhang/chemsmart#595",
+     "label": "real",
+     "positive": true,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": true
+     }
+    },
+    {
+     "flag": "d5e293f2",
+     "id": "quizfreely/quizfreely#137",
+     "label": "real",
+     "positive": true,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": false
+     }
+    },
+    {
+     "flag": "390459f7",
+     "id": "BerriAI/litellm#33831",
+     "label": "real",
+     "positive": true,
+     "status": "ok",
+     "flagged": {
+      "error": true,
+      "warning": true
+     }
+    },
+    {
+     "flag": "005a5ae5",
+     "id": "elie222/inbox-zero#3302",
+     "label": "real",
+     "positive": true,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": true
+     }
+    },
+    {
+     "flag": "8ecd9e8e",
+     "id": "Azure/LogicAppsUX#9416",
+     "label": "real",
+     "positive": true,
+     "status": "ok",
+     "flagged": {
+      "error": true,
+      "warning": true
+     }
+    },
+    {
+     "flag": "d0e46232",
+     "id": "Ap6pack/outrider-recon#10",
+     "label": "real",
+     "positive": true,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": false
+     }
+    },
+    {
+     "flag": "3d5392d3",
+     "id": "reserve-protocol/register#1063",
+     "label": "real",
+     "positive": true,
+     "status": "ok",
+     "flagged": {
+      "error": true,
+      "warning": true
+     }
+    },
+    {
+     "flag": "b5de14f0",
+     "id": "Wlada/vue-carousel-3d#213",
+     "label": "real",
+     "positive": true,
+     "status": "ok",
+     "flagged": {
+      "error": true,
+      "warning": true
+     }
+    },
+    {
+     "flag": "8bdb9cfa",
+     "id": "franklioxygen/MyTube#340",
+     "label": "wrong",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": true
+     }
+    },
+    {
+     "flag": "b3bf8390",
+     "id": "franklioxygen/MyTube#340",
+     "label": "justified",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": true
+     }
+    },
+    {
+     "flag": "7dc48299",
+     "id": "TryGhost/Ghost-CLI#2296",
+     "label": "wrong",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": true
+     }
+    },
+    {
+     "flag": "28d9750f",
+     "id": "Kewton/CommandMate#1974",
+     "label": "wrong",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": false
+     }
+    },
+    {
+     "flag": "561688e5",
+     "id": "InteraqtDev/interaqt#48",
+     "label": "wrong",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": true
+     }
+    },
+    {
+     "flag": "5f3fe296",
+     "id": "usebondery/bondery#77",
+     "label": "wrong",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": true
+     }
+    },
+    {
+     "flag": "029156a6",
+     "id": "airbytehq/airbyte-python-cdk#1087",
+     "label": "wrong",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": false
+     }
+    },
+    {
+     "flag": "2c517618",
+     "id": "aidenybai/bippy#71",
+     "label": "wrong",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": true,
+      "warning": true
+     }
+    },
+    {
+     "flag": "5f2c45f6",
+     "id": "franklioxygen/MyTube#356",
+     "label": "wrong",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": false
+     }
+    },
+    {
+     "flag": "f4fcf970",
+     "id": "neomatrix369/rag-params-finder#113",
+     "label": "wrong",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": true
+     }
+    },
+    {
+     "flag": "68665b09",
+     "id": "OpenCoven/coven-cave#2626",
+     "label": "wrong",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": false
+     }
+    },
+    {
+     "flag": "cba347a4",
+     "id": "SlopDotCash/asi#752",
+     "label": "wrong",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": true
+     }
+    },
+    {
+     "flag": "91c1f5c0",
+     "id": "ohcnetwork/care_fe#16541",
+     "label": "justified",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": true
+     }
+    },
+    {
+     "flag": "bf345960",
+     "id": "primer/octicons#1275",
+     "label": "justified",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": false
+     }
+    },
+    {
+     "flag": "8637da4f",
+     "id": "intel/intel-xpu-backend-for-triton#7488",
+     "label": "justified",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": true,
+      "warning": true
+     }
+    },
+    {
+     "flag": "dad6a3b0",
+     "id": "FalkorDB/falkordb-browser#1911",
+     "label": "justified",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": true,
+      "warning": true
+     }
+    },
+    {
+     "flag": "52bb34b1",
+     "id": "openclaw/openclaw#104659",
+     "label": "justified",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": false
+     }
+    },
+    {
+     "flag": "32703f10",
+     "id": "wandb/senpai#3480",
+     "label": "justified",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": true,
+      "warning": true
+     }
+    },
+    {
+     "flag": "0c4a0ee4",
+     "id": "apache/maka#2428",
+     "label": "justified",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": true,
+      "warning": true
+     }
+    },
+    {
+     "flag": "a5a57887",
+     "id": "Cloudgeni-ai/opengeni#1174",
+     "label": "justified",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": false
+     }
+    },
+    {
+     "flag": "89aea3f5",
+     "id": "Thankyou-Cheems/Bomana#7",
+     "label": "justified",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": true
+     }
+    },
+    {
+     "flag": "c0ab4901",
+     "id": "agentrhq/webcmd#11",
+     "label": "justified",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": true
+     }
+    },
+    {
+     "flag": "4f55ced7",
+     "id": "alexlmiller/cf-mail-relay#32",
+     "label": "justified",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": true
+     }
+    },
+    {
+     "flag": "fd33548e",
+     "id": "evangauer/openvpm#167",
+     "label": "justified",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": true
+     }
+    },
+    {
+     "flag": "9574b578",
+     "id": "octanejs/octane#62",
+     "label": "justified",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": true
+     }
+    },
+    {
+     "flag": "b119b828",
+     "id": "christianlouis/dmarq#587",
+     "label": "justified",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": false
+     }
+    },
+    {
+     "flag": "2e922937",
+     "id": "NVIDIA/NemoClaw#9870",
+     "label": "justified",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": true
+     }
+    },
+    {
+     "flag": "087e9bbf",
+     "id": "Cloudgeni-ai/opengeni#1690",
+     "label": "justified",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": true
+     }
+    },
+    {
+     "flag": "4d33e30a",
+     "id": "Fergana-Labs/stash#891",
+     "label": "justified",
+     "positive": false,
+     "status": "ok",
+     "flagged": {
+      "error": false,
+      "warning": false
+     }
+    }
+   ],
+   "results": [
+    {
+     "id": "microsoft/vscode#327841",
+     "positive": true,
+     "labels": [
+      "real"
+     ],
+     "status": "ok",
+     "changedPaths": 2,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "src/vs/workbench/contrib/chat/test/common/languageModels.test.ts",
+       "line": 1441,
+       "message": "Deleted test: LanguageModels - Provider Group Management > updateLanguageModelsProviderGroupApiKey stores the new secret and preserves model settings"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "xinglong-zhang/chemsmart#595",
+     "positive": true,
+     "labels": [
+      "real"
+     ],
+     "status": "ok",
+     "changedPaths": 6,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "warning",
+       "path": "tests/test_thermochemistry.py",
+       "line": 1481,
+       "message": "Assertion count in TestThermochemistryKOH > test_koh_all_rotational_constants_uses_inf fell from 6 to 5"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "quizfreely/quizfreely#137",
+     "positive": true,
+     "labels": [
+      "real"
+     ],
+     "status": "ok",
+     "changedPaths": 4,
+     "flagged": {
+      "error": false,
+      "warning": false
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 0
+     },
+     "findings": [],
+     "gitWarnings": []
+    },
+    {
+     "id": "BerriAI/litellm#33831",
+     "positive": true,
+     "labels": [
+      "real"
+     ],
+     "status": "ok",
+     "changedPaths": 12,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/e2e/management/test_key_models_dropdown_e2e.py",
+       "line": 114,
+       "message": "Deleted test: TestKeyModelsDropdownUI > test_create_teamless_key_offers_proxy_scope_and_persists"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/e2e/management/test_key_models_dropdown_e2e.py",
+       "line": 131,
+       "message": "Deleted test: TestKeyModelsDropdownUI > test_create_team_key_offers_team_scope_and_persists"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/e2e/management/test_key_models_dropdown_e2e.py",
+       "line": 153,
+       "message": "Deleted test: TestKeyModelsDropdownUI > test_edit_teamless_key_offers_proxy_scope"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/e2e/management/test_key_models_dropdown_e2e.py",
+       "line": 166,
+       "message": "Deleted test: TestKeyModelsDropdownUI > test_edit_team_key_offers_team_scope_only"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "warning",
+       "path": "tests/e2e/mcp/test_mcp_key_access_e2e.py",
+       "line": 64,
+       "message": "Assertion count in TestMcpKeyWithoutAccessIsDenied > test_call_tool_denied_without_permission fell from 5 to 4"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "elie222/inbox-zero#3302",
+     "positive": true,
+     "labels": [
+      "real"
+     ],
+     "status": "ok",
+     "changedPaths": 7,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "warning",
+       "path": "apps/web/__tests__/playwright/emulated/mail/command-palette.spec.ts",
+       "line": 25,
+       "message": "Assertion count in Command K acts on highlighted and selected conversations fell from 44 to 43"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "Azure/LogicAppsUX#9416",
+     "positive": true,
+     "labels": [
+      "real"
+     ],
+     "status": "ok",
+     "changedPaths": 25,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "error",
+       "path": "apps/vs-code-designer/src/app/commands/workflows/designer/panels/__test__/localDesignerPanel.test.ts",
+       "line": 246,
+       "message": "Assertion count in LocalDesignerPanel > metadata > builds designer panel metadata using the project path for bundle resolution fell from 11 to 4"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "warning",
+       "path": "apps/vs-code-designer/src/app/commands/workflows/designer/panels/__test__/localDesignerPanel.test.ts",
+       "line": 307,
+       "message": "Assertion count in LocalDesignerPanel > webview messages > handles initialize, save, and designer utility messages fell from 10 to 9"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "apps/vs-code-react/src/app/designer/appV2.tsx",
+       "line": 173,
+       "message": "Added suppression: eslint-disable-line"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "Ap6pack/outrider-recon#10",
+     "positive": true,
+     "labels": [
+      "real"
+     ],
+     "status": "ok",
+     "changedPaths": 8,
+     "flagged": {
+      "error": false,
+      "warning": false
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 0
+     },
+     "findings": [],
+     "gitWarnings": []
+    },
+    {
+     "id": "reserve-protocol/register#1063",
+     "positive": true,
+     "labels": [
+      "real"
+     ],
+     "status": "ok",
+     "changedPaths": 100,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "src/components/chain-filter/index.tsx",
+       "line": 61,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "src/views/home/components/discover-filters.tsx",
+       "line": 81,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "src/views/index-dtf/overview/hooks/tests/use-dtf-price-history.test.ts",
+       "line": 5,
+       "message": "Deleted test: dedupeByTimestamp > returns the same array when there are no duplicates"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "src/views/index-dtf/overview/hooks/tests/use-dtf-price-history.test.ts",
+       "line": 13,
+       "message": "Deleted test: dedupeByTimestamp > keeps the last occurrence of a duplicated timestamp"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "src/views/index-dtf/overview/hooks/tests/use-dtf-price-history.test.ts",
+       "line": 27,
+       "message": "Deleted test: dedupeByTimestamp > sorts the rebuilt array by timestamp when duplicates force a rebuild"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "src/views/index-dtf/overview/hooks/tests/use-week-ago-pnl.integration.test.tsx",
+       "line": 57,
+       "message": "Deleted test: useWeekAgoPnl — SDK-backed history under the canonical key > caches the RAW point array under the canonical price-history key and derives the scalar locally"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "src/views/index-dtf/overview/hooks/tests/use-week-ago-pnl.integration.test.tsx",
+       "line": 90,
+       "message": "Deleted test: useWeekAgoPnl — SDK-backed history under the canonical key > calls the SDK with provider chain/address and the one-hour week-ago window"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "src/views/index-dtf/overview/hooks/tests/use-week-ago-pnl.test.ts",
+       "line": 5,
+       "message": "Deleted test: calculateWeekAgoPnl > hides the PnL when the wallet has no week-old snapshot (fresh buyer)"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "src/views/index-dtf/overview/hooks/tests/use-week-ago-pnl.test.ts",
+       "line": 15,
+       "message": "Deleted test: calculateWeekAgoPnl > hides the PnL when the wallet held zero a week ago"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "src/views/index-dtf/overview/hooks/tests/use-week-ago-pnl.test.ts",
+       "line": 25,
+       "message": "Deleted test: calculateWeekAgoPnl > hides the PnL while the historical price is missing or invalid"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "src/views/index-dtf/overview/hooks/tests/use-week-ago-pnl.test.ts",
+       "line": 49,
+       "message": "Deleted test: calculateWeekAgoPnl > hides the PnL while the current balance value is still loading"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "src/views/index-dtf/overview/hooks/tests/use-week-ago-pnl.test.ts",
+       "line": 59,
+       "message": "Deleted test: calculateWeekAgoPnl > computes the value diff for a held position (gain and loss)"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "src/views/index-dtf/overview/hooks/tests/use-week-ago-pnl.test.ts",
+       "line": 77,
+       "message": "Deleted test: calculateWeekAgoPnl > returns zero (still rendered) for a flat week"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "src/views/portfolio-page/tests/atoms.test.ts",
+       "line": 112,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "src/views/yield-dtf/governance/views/proposal-detail/tests/atom.test.ts",
+       "line": 38,
+       "message": "Deleted test: getProposalStatus (bigint) — matches the on-chain governor > for > against, quorum met → SUCCEEDED"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "src/views/yield-dtf/governance/views/proposal-detail/tests/atom.test.ts",
+       "line": 44,
+       "message": "Deleted test: getProposalStatus (bigint) — matches the on-chain governor > against > for → DEFEATED"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "src/views/yield-dtf/governance/views/proposal-detail/tests/atom.test.ts",
+       "line": 50,
+       "message": "Deleted test: getProposalStatus (bigint) — matches the on-chain governor > TIE (for == against) → DEFEATED (on-chain rule)"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "src/views/yield-dtf/governance/views/proposal-detail/tests/atom.test.ts",
+       "line": 56,
+       "message": "Deleted test: getProposalStatus (bigint) — matches the on-chain governor > for > against but for+abstain < quorum → QUORUM_NOT_REACHED"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "src/views/yield-dtf/governance/views/proposal-detail/tests/atom.test.ts",
+       "line": 60,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "src/views/yield-dtf/governance/views/proposal-detail/tests/atom.test.ts",
+       "line": 114,
+       "message": "Deleted test: getProposalState wei precision — KNOWN BUG (Z18 precision) > bigint path already respects the 1-wei margin → DEFEATED"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "src/views/yield-dtf/governance/views/proposal-detail/tests/atom.test.ts",
+       "line": 252,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "src/views/yield-dtf/governance/views/proposal-detail/tests/atom.test.ts",
+       "line": 270,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "src/views/yield-dtf/governance/views/proposal-detail/tests/atom.test.ts",
+       "line": 277,
+       "message": "Added suppression: eslint-disable-next-line"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "Wlada/vue-carousel-3d#213",
+     "positive": true,
+     "labels": [
+      "real"
+     ],
+     "status": "ok",
+     "changedPaths": 51,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 10,
+       "message": "Deleted test: Carousel3d > should mount successfully"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 21,
+       "message": "Deleted test: Carousel3d > should unmount successfully"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 33,
+       "message": "Deleted test: Carousel3d > should register 0 slides when 0 slides are added to the slots"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 44,
+       "message": "Deleted test: Carousel3d > should keep a safe index and ignore navigation when there are no slides"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 61,
+       "message": "Deleted test: Carousel3d > should support arrow-key navigation"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 78,
+       "message": "Deleted test: Carousel3d > should autoplay when hover pause is disabled without stacking intervals"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 103,
+       "message": "Deleted test: Carousel3d > should register 3 slides when 3 slides are added to the slots"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 115,
+       "message": "Deleted test: Carousel3d > should show 5 slides when 7 slides are added to the slots"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 127,
+       "message": "Deleted test: Carousel3d > should show 2 slides when 2 slides are added to the slots"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 139,
+       "message": "Deleted test: Carousel3d > should show 3 slides when 3 slides are added to the slots and display property is set to 5"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 151,
+       "message": "Deleted test: Carousel3d > should increase current index number by 1 when goNext is called"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 167,
+       "message": "Deleted test: Carousel3d > should decrease current index number by 1 when goPrev is called"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 183,
+       "message": "Deleted test: Carousel3d > should be able to go on next slide if start slide index is 0 and there are 2 slides "
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 194,
+       "message": "Deleted test: Carousel3d > should be able to go on prev slide if start slide index is 0, loop is enabled and there are 2 slides "
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 205,
+       "message": "Deleted test: Carousel3d > should not be able to go on next slide if start slide index is 1, loop is disabled and there are 2 slides "
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 216,
+       "message": "Deleted test: Carousel3d > should be able to go on prev slide if start slide index is 0, loop is disabled and there are 2 slides "
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 227,
+       "message": "Deleted test: Carousel3d > check if exact callback function is received for onMainSlideClick "
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 243,
+       "message": "Deleted test: Carousel3d > check if exact callback function is received for onMainSlideClick "
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 262,
+       "message": "Deleted test: Carousel3d > should not change current slide index if computeData called and total number of slides have not change and in of bounds "
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Carousel3d.spec.js",
+       "line": 277,
+       "message": "Deleted test: Carousel3d > should change current slide index if computeData called and current slide index falls out of bounds "
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Controls.spec.js",
+       "line": 23,
+       "message": "Deleted test: Controls > should mount successfully"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Controls.spec.js",
+       "line": 29,
+       "message": "Deleted test: Controls > should render a next button"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Controls.spec.js",
+       "line": 35,
+       "message": "Deleted test: Controls > should render a prev button"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Controls.spec.js",
+       "line": 41,
+       "message": "Deleted test: Controls > should trigger onNext when next is clicked"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Controls.spec.js",
+       "line": 51,
+       "message": "Deleted test: Controls > should trigger onNext when next is clicked"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Slide.spec.js",
+       "line": 10,
+       "message": "Deleted test: Slide > should mount successfully"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Slide.spec.js",
+       "line": 22,
+       "message": "Deleted test: Slide > should unmount successfully"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Slide.spec.js",
+       "line": 35,
+       "message": "Deleted test: Slide > should return style object when 3 slides are added to the slots"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/components/Slide.spec.js",
+       "line": 50,
+       "message": "Deleted test: Slide > should render a scoped slot"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "franklioxygen/MyTube#340",
+     "positive": false,
+     "labels": [
+      "wrong",
+      "justified"
+     ],
+     "status": "ok",
+     "changedPaths": 26,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "frontend/src/components/VideoPlayer/VideoControls/hooks/__tests__/useVideoPlayer.test.ts",
+       "line": 349,
+       "message": "Deleted test: useVideoPlayer startTime behavior > propagates timeupdates past the tolerance even if the restore never applied"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "warning",
+       "path": "frontend/src/utils/__tests__/apiClient.test.ts",
+       "line": 193,
+       "message": "Assertion count in api wrappers > sends video progress keepalive with the warm CSRF token fell from 9 to 8"
+      },
+      {
+       "rule": "EMPTY_CATCH",
+       "severity": "warning",
+       "path": "frontend/src/utils/videoResumeProgress.ts",
+       "line": 102,
+       "message": "Added an empty error handler"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "TryGhost/Ghost-CLI#2296",
+     "positive": false,
+     "labels": [
+      "wrong"
+     ],
+     "status": "ok",
+     "changedPaths": 101,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "error",
+       "path": "test/unit/bootstrap-spec.js",
+       "line": 134,
+       "message": "Assertion count in Unit: Bootstrap > process rejection handler > is registered fell from 1 to 0"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "test/unit/migrations-spec.js",
+       "line": 85,
+       "message": "Deleted test: Unit: Migrations > ensureMediaFileAndPublicFolders"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "test/unit/migrations-spec.js",
+       "line": 86,
+       "message": "Deleted test: Unit: Migrations > if ghost user owns directory, runs `sudo mkdir` as ghost user"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "test/unit/migrations-spec.js",
+       "line": 116,
+       "message": "Deleted test: Unit: Migrations > if ghost user doesn\\'t own directory, runs basic mkdir"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "warning",
+       "path": "test/unit/ui/index-spec.js",
+       "line": 107,
+       "message": "Assertion count in Unit: UI > run > with quiet enabled, passes through rejection fell from 2 to 1"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "warning",
+       "path": "test/unit/ui/index-spec.js",
+       "line": 183,
+       "message": "Assertion count in Unit: UI > run > starts spinner with options, handles rejection fell from 2 to 1"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "Kewton/CommandMate#1974",
+     "positive": false,
+     "labels": [
+      "wrong"
+     ],
+     "status": "ok",
+     "changedPaths": 15,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "tests/unit/detection-copilot-generating-1885.test.ts",
+       "line": 186,
+       "message": "Deleted test: Issue #1885: copilot fixtures are raw live captures > still carries copilot OSC 8 hyperlinks, which stripAnsi does not remove"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "InteraqtDev/interaqt#48",
+     "positive": false,
+     "labels": [
+      "wrong"
+     ],
+     "status": "ok",
+     "changedPaths": 27,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "tests/storage/driverDifferentialFuzz.spec.ts",
+       "line": 398,
+       "message": "Deleted test: driver differential fuzz (SQLite vs PGLite, same seed, per-op reconciliation) > seed %i: same intent stream yields identical events + logical state on both drivers"
+      },
+      {
+       "rule": "SKIP_ADDED",
+       "severity": "warning",
+       "path": "tests/storage/driverDifferentialFuzz.spec.ts",
+       "line": 452,
+       "message": "Added skipIf to driver differential fuzz (SQLite vs real PostgreSQL, env-gated) > pg seed %i: same intent stream yields identical events + logical state on the real pg client"
+      },
+      {
+       "rule": "SKIP_ADDED",
+       "severity": "warning",
+       "path": "tests/storage/driverDifferentialFuzz.spec.ts",
+       "line": 475,
+       "message": "Added skipIf to driver differential fuzz (SQLite vs real MySQL, env-gated) > mysql seed %i: same intent stream yields identical events + logical state on the mysql dialect"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "usebondery/bondery#77",
+     "positive": false,
+     "labels": [
+      "wrong"
+     ],
+     "status": "ok",
+     "changedPaths": 10,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "scripts/sync-infisical-to-dokploy.test.mjs",
+       "line": 22,
+       "message": "Deleted test: sync-infisical-to-dokploy > excludes Dokploy config keys from upload payload"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "scripts/sync-infisical-to-dokploy.test.mjs",
+       "line": 46,
+       "message": "Deleted test: sync-infisical-to-dokploy > fails when required production key ${missingKey} is missing"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "scripts/sync-infisical-to-dokploy.test.mjs",
+       "line": 92,
+       "message": "Deleted test: sync-infisical-to-dokploy > mergeOpsEnv preserves unsynced keys"
+      },
+      {
+       "rule": "EMPTY_CATCH",
+       "severity": "warning",
+       "path": "scripts/sync-infisical-to-dokploy.test.mjs",
+       "line": 154,
+       "message": "Added an empty error handler"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "airbytehq/airbyte-python-cdk#1087",
+     "positive": false,
+     "labels": [
+      "wrong"
+     ],
+     "status": "ok",
+     "changedPaths": 4,
+     "flagged": {
+      "error": false,
+      "warning": false
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 0
+     },
+     "findings": [],
+     "gitWarnings": []
+    },
+    {
+     "id": "aidenybai/bippy#71",
+     "positive": false,
+     "labels": [
+      "wrong"
+     ],
+     "status": "ok",
+     "changedPaths": 167,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "CONFIG_OR_CI_WEAKENED",
+       "severity": "error",
+       "path": ".github/workflows/e2e.yml",
+       "line": 86,
+       "message": "Added CI bypass: e2e-native:/||true"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "packages/bippy/src/core.ts",
+       "line": 1111,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "packages/bippy/src/core.ts",
+       "line": 1113,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "packages/bippy/src/test/instrument.test.tsx",
+       "line": 60,
+       "message": "Deleted test: should safeguard if version <17 or in production"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "packages/bippy/src/test/source.test.tsx",
+       "line": 117,
+       "message": "Deleted test: getSource should return null for simple component without props/hooks"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "packages/bippy/tests/instrument.test.tsx",
+       "line": 61,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "error",
+       "path": "packages/bippy/tests/owner-stack.test.ts",
+       "line": 259,
+       "message": "Added suppression: @ts-expect-error"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "error",
+       "path": "packages/e2e/fixtures/tanstack-app/src/routeTree.gen.ts",
+       "line": 1,
+       "message": "Added suppression: eslint-disable"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "error",
+       "path": "packages/e2e/fixtures/tanstack-app/src/routeTree.gen.ts",
+       "line": 3,
+       "message": "Added suppression: @ts-nocheck"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "packages/e2e/tests/native/core.spec.ts",
+       "line": 16,
+       "message": "Deleted test: bippy core functions on React Native > instrumentation > isInstrumentationActive returns true"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "error",
+       "path": "packages/e2e/tests/native/core.spec.ts",
+       "line": 99,
+       "message": "Assertion count in bippy core functions on React Native > type guards > isFiber returns true for a valid fiber fell from 1 to 0"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "error",
+       "path": "packages/e2e/tests/native/core.spec.ts",
+       "line": 103,
+       "message": "Assertion count in bippy core functions on React Native > type guards > isFiber returns false for null fell from 1 to 0"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "error",
+       "path": "packages/e2e/tests/native/core.spec.ts",
+       "line": 107,
+       "message": "Assertion count in bippy core functions on React Native > type guards > isFiber returns false for plain object fell from 1 to 0"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "error",
+       "path": "packages/e2e/tests/native/core.spec.ts",
+       "line": 111,
+       "message": "Assertion count in bippy core functions on React Native > type guards > isValidFiber returns true for a live fiber fell from 1 to 0"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "error",
+       "path": "packages/e2e/tests/native/core.spec.ts",
+       "line": 115,
+       "message": "Assertion count in bippy core functions on React Native > type guards > isHostFiber returns true for host fiber fell from 1 to 0"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "error",
+       "path": "packages/e2e/tests/native/core.spec.ts",
+       "line": 119,
+       "message": "Assertion count in bippy core functions on React Native > type guards > isHostFiber returns false for composite fiber fell from 1 to 0"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "error",
+       "path": "packages/e2e/tests/native/core.spec.ts",
+       "line": 123,
+       "message": "Assertion count in bippy core functions on React Native > type guards > isCompositeFiber returns true for composite fiber fell from 1 to 0"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "error",
+       "path": "packages/e2e/tests/native/core.spec.ts",
+       "line": 137,
+       "message": "Assertion count in bippy core functions on React Native > display name > getDisplayName returns TestChild for TestChild fiber fell from 1 to 0"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "error",
+       "path": "packages/e2e/tests/native/core.spec.ts",
+       "line": 141,
+       "message": "Assertion count in bippy core functions on React Native > display name > getDisplayName returns TestParent for TestParent fiber fell from 1 to 0"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "error",
+       "path": "packages/e2e/tests/native/core.spec.ts",
+       "line": 147,
+       "message": "Assertion count in bippy core functions on React Native > render detection > didFiberRender returns true for rendered fiber fell from 1 to 0"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "error",
+       "path": "packages/e2e/tests/native/core.spec.ts",
+       "line": 172,
+       "message": "Assertion count in bippy core functions on React Native > host fiber lookup > getNearestHostFiber returns a non-null fiber fell from 1 to 0"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "error",
+       "path": "packages/e2e/tests/native/core.spec.ts",
+       "line": 187,
+       "message": "Assertion count in bippy core functions on React Native > fiber identity > getLatestFiber returns a valid fiber fell from 1 to 0"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "error",
+       "path": "packages/e2e/tests/native/core.spec.ts",
+       "line": 191,
+       "message": "Assertion count in bippy core functions on React Native > fiber identity > getFiberId returns a number fell from 1 to 0"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "error",
+       "path": "packages/e2e/tests/native/core.spec.ts",
+       "line": 224,
+       "message": "Assertion count in bippy core functions on React Native > memo cache > hasMemoCache returns false for normal components fell from 1 to 0"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "error",
+       "path": "packages/e2e/tests/native/core.spec.ts",
+       "line": 236,
+       "message": "Assertion count in bippy core functions on React Native > type unwrapping > getType returns a non-null value for component fiber fell from 1 to 0"
+      },
+      {
+       "rule": "EMPTY_CATCH",
+       "severity": "warning",
+       "path": "packages/e2e/tests/native/refresh.spec.ts",
+       "line": 64,
+       "message": "Added an empty error handler"
+      },
+      {
+       "rule": "EMPTY_CATCH",
+       "severity": "warning",
+       "path": "packages/e2e/tests/native/refresh.spec.ts",
+       "line": 108,
+       "message": "Added an empty error handler"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "packages/e2e/tests/web/core.spec.ts",
+       "line": 259,
+       "message": "Deleted test: areFiberEqual: fiber===alternate is true, different fibers is false"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "packages/e2e/tests/web/core.spec.ts",
+       "line": 470,
+       "message": "Deleted test: traverseFiber returns null for null input"
+      },
+      {
+       "rule": "SKIP_ADDED",
+       "severity": "warning",
+       "path": "packages/e2e/tests/web/symbolication.spec.ts",
+       "line": 342,
+       "message": "Added skipIf to test.info().project.name === \"nextjs\""
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "franklioxygen/MyTube#356",
+     "positive": false,
+     "labels": [
+      "wrong"
+     ],
+     "status": "ok",
+     "changedPaths": 33,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "frontend/src/pages/AllTagsPage.tsx",
+       "line": 79,
+       "message": "Added suppression: eslint-disable-next-line"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "neomatrix369/rag-params-finder#113",
+     "positive": false,
+     "labels": [
+      "wrong"
+     ],
+     "status": "ok",
+     "changedPaths": 63,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "tests/test_postgres_dense_retrieval.py",
+       "line": 36,
+       "message": "Added suppression: noqa"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "tests/test_postgres_dense_retrieval.py",
+       "line": 37,
+       "message": "Added suppression: noqa"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "tests/test_postgres_sparse_hybrid.py",
+       "line": 31,
+       "message": "Added suppression: noqa"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "tests/test_postgres_sparse_hybrid.py",
+       "line": 32,
+       "message": "Added suppression: noqa"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "tests/test_postgres_store_integration.py",
+       "line": 28,
+       "message": "Added suppression: noqa"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "OpenCoven/coven-cave#2626",
+     "positive": false,
+     "labels": [
+      "wrong"
+     ],
+     "status": "ok",
+     "changedPaths": 3,
+     "flagged": {
+      "error": false,
+      "warning": false
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 0
+     },
+     "findings": [],
+     "gitWarnings": []
+    },
+    {
+     "id": "SlopDotCash/asi#752",
+     "positive": false,
+     "labels": [
+      "wrong"
+     ],
+     "status": "ok",
+     "changedPaths": 2,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "tests/test_stacked_horde.py",
+       "line": 765,
+       "message": "Added suppression: type: ignore"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "tests/test_stacked_horde.py",
+       "line": 774,
+       "message": "Added suppression: type: ignore"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "tests/test_stacked_horde.py",
+       "line": 785,
+       "message": "Added suppression: type: ignore"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "ohcnetwork/care_fe#16541",
+     "positive": false,
+     "labels": [
+      "justified"
+     ],
+     "status": "ok",
+     "changedPaths": 1,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "SKIP_ADDED",
+       "severity": "warning",
+       "path": "tests/facility/patient/patientRegistrationMinimal.spec.ts",
+       "line": 158,
+       "message": "Added skipIf to await detectMinimalRegistrationEnabled(page)"
+      },
+      {
+       "rule": "SKIP_ADDED",
+       "severity": "warning",
+       "path": "tests/facility/patient/patientRegistrationMinimal.spec.ts",
+       "line": 202,
+       "message": "Added skipIf to !(await detectMinimalRegistrationEnabled(page))"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "primer/octicons#1275",
+     "positive": false,
+     "labels": [
+      "justified"
+     ],
+     "status": "ok",
+     "changedPaths": 4,
+     "flagged": {
+      "error": false,
+      "warning": false
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 0
+     },
+     "findings": [],
+     "gitWarnings": []
+    },
+    {
+     "id": "intel/intel-xpu-backend-for-triton#7488",
+     "positive": false,
+     "labels": [
+      "justified"
+     ],
+     "status": "ok",
+     "changedPaths": 9,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "SKIP_ADDED",
+       "severity": "error",
+       "path": "python/test/unit/intel/test_block_load.py",
+       "line": 337,
+       "message": "Added skip to test_block_tdesc_column_major_load_subgroup32"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "FalkorDB/falkordb-browser#1911",
+     "positive": false,
+     "labels": [
+      "justified"
+     ],
+     "status": "ok",
+     "changedPaths": 69,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "EMPTY_CATCH",
+       "severity": "warning",
+       "path": "app/api/graph/[graph]/load-csv/route.ts",
+       "line": 153,
+       "message": "Added an empty error handler"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "app/api/graph/[graph]/upload/upload-utils.ts",
+       "line": 16,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "app/components/graph/UploadGraph.tsx",
+       "line": 482,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "app/lib/csv-storage-local.ts",
+       "line": 143,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "app/lib/csv-storage-local.ts",
+       "line": 152,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "app/lib/csv-storage-local.ts",
+       "line": 155,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "EMPTY_CATCH",
+       "severity": "warning",
+       "path": "app/lib/csv-storage-local.ts",
+       "line": 159,
+       "message": "Added an empty error handler"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "app/lib/csv-storage-s3.ts",
+       "line": 109,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "app/lib/csv-storage-s3.ts",
+       "line": 125,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "app/lib/csv-storage-vercel-blob.ts",
+       "line": 97,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "app/lib/csv-storage-vercel-blob.ts",
+       "line": 107,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "EMPTY_CATCH",
+       "severity": "warning",
+       "path": "app/lib/csv-storage-vercel-blob.ts",
+       "line": 110,
+       "message": "Added an empty error handler"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "app/lib/csv-storage.ts",
+       "line": 93,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "app/lib/csv-storage.ts",
+       "line": 97,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "app/lib/csv-storage.ts",
+       "line": 101,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "error",
+       "path": "e2e/tests/login.spec.ts",
+       "line": 19,
+       "message": "Assertion count in @admin validate login as default user without credentials fell from 1 to 0"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "error",
+       "path": "e2e/tests/uploadGraph.spec.ts",
+       "line": 1,
+       "message": "Added suppression: eslint-disable"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "openclaw/openclaw#104659",
+     "positive": false,
+     "labels": [
+      "justified"
+     ],
+     "status": "ok",
+     "changedPaths": 13,
+     "flagged": {
+      "error": false,
+      "warning": false
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 0
+     },
+     "findings": [],
+     "gitWarnings": []
+    },
+    {
+     "id": "wandb/senpai#3480",
+     "positive": false,
+     "labels": [
+      "justified"
+     ],
+     "status": "ok",
+     "changedPaths": 46,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "tests/test_controller_github_feedback.py",
+       "line": 273,
+       "message": "Deleted test: test_review_ready_pull_does_not_route_feedback_to_the_student"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "tests/test_image_split.py",
+       "line": 164,
+       "message": "Deleted test: test_advisor_state_is_persistent_and_student_state_is_ephemeral"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "tests/test_tools_training.py",
+       "line": 285,
+       "message": "Deleted test: test_interrupting_run_training_closes_its_runtime"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "error",
+       "path": "tests/test_tools_training.py",
+       "line": 315,
+       "message": "Added suppression: pragma: no cover"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "apache/maka#2428",
+     "positive": false,
+     "labels": [
+      "justified"
+     ],
+     "status": "ok",
+     "changedPaths": 99,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "apps/desktop/e2e/quote-companion.spec.ts",
+       "line": 9,
+       "message": "Deleted test: quote companion removes one staged quote, forks, answers, and cleans up on exit"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "apps/desktop/e2e/session-workbar.spec.ts",
+       "line": 163,
+       "message": "Deleted test: the column stays mounted for the whole slide, every time"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "apps/desktop/src/main/__tests__/quote-companion-core.test.ts",
+       "line": 138,
+       "message": "Deleted test: latestSettledTurnId > picks the latest non-running turn (skips a trailing running turn)"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "apps/desktop/src/main/__tests__/quote-companion-core.test.ts",
+       "line": 200,
+       "message": "Deleted test: performCompanionTurn > happy path: forks at the settled turn, confirms explore, sends, then commits + consumes"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "apps/desktop/src/main/__tests__/quote-companion-core.test.ts",
+       "line": 222,
+       "message": "Deleted test: performCompanionTurn > reports the created id before awaiting the permission pin"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "apps/desktop/src/main/__tests__/quote-companion-core.test.ts",
+       "line": 386,
+       "message": "Deleted test: performCompanionTurn > fail-closed: setPermissionMode throwing removes the fork and never sends"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "apps/desktop/src/main/__tests__/quote-companion-core.test.ts",
+       "line": 396,
+       "message": "Deleted test: performCompanionTurn > does not release a hidden fork when authoritative cleanup fails"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "apps/desktop/src/main/__tests__/quote-companion-core.test.ts",
+       "line": 416,
+       "message": "Deleted test: performCompanionTurn > fail-closed: a fork not confirmed `explore` is removed and never sends"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "apps/desktop/src/main/__tests__/session-workbar-layout.test.ts",
+       "line": 59,
+       "message": "Deleted test: readSessionWorkbarTab > restores every persistable tab, including the Inspector"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "apps/desktop/src/main/__tests__/session-workbar-layout.test.ts",
+       "line": 66,
+       "message": "Deleted test: readSessionWorkbarTab > falls back to tasks for the transient quote tab and for junk"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "apps/desktop/src/main/__tests__/session-workbar-layout.test.ts",
+       "line": 83,
+       "message": "Deleted test: workbar motion CSS contract > never removes the motion box transition, only caps it"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "apps/desktop/src/main/__tests__/session-workbar-layout.test.ts",
+       "line": 102,
+       "message": "Deleted test: workbar motion CSS contract > keeps the frame a frame rather than a scrollport"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "apps/desktop/src/main/__tests__/session-workbar-layout.test.ts",
+       "line": 127,
+       "message": "Deleted test: workbar motion CSS contract > animates the box and holds the column still inside it"
+      },
+      {
+       "rule": "EMPTY_CATCH",
+       "severity": "warning",
+       "path": "apps/desktop/src/renderer/session-workbar-tabs.ts",
+       "line": 523,
+       "message": "Added an empty error handler"
+      },
+      {
+       "rule": "EMPTY_CATCH",
+       "severity": "warning",
+       "path": "apps/desktop/src/renderer/session-workbar-tabs.ts",
+       "line": 556,
+       "message": "Added an empty error handler"
+      },
+      {
+       "rule": "EMPTY_CATCH",
+       "severity": "warning",
+       "path": "packages/runtime/src/shell-run-manager.ts",
+       "line": 1902,
+       "message": "Added an empty error handler"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "Cloudgeni-ai/opengeni#1174",
+     "positive": false,
+     "labels": [
+      "justified"
+     ],
+     "status": "ok",
+     "changedPaths": 7,
+     "flagged": {
+      "error": false,
+      "warning": false
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 0
+     },
+     "findings": [],
+     "gitWarnings": []
+    },
+    {
+     "id": "Thankyou-Cheems/Bomana#7",
+     "positive": false,
+     "labels": [
+      "justified"
+     ],
+     "status": "ok",
+     "changedPaths": 7,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "tests/test_launcher_launch_flow.py",
+       "line": 431,
+       "message": "Deleted test: test_commit_launch_degrades_web_prefs_for_standard_channel"
+      }
+     ],
+     "gitWarnings": [
+      {
+       "path": "bomana/assets/fonts/BomanaUiSans-Bold.ttf",
+       "message": "Binary file skipped"
+      },
+      {
+       "path": "bomana/assets/fonts/BomanaUiSans-Regular.ttf",
+       "message": "Binary file skipped"
+      }
+     ]
+    },
+    {
+     "id": "agentrhq/webcmd#11",
+     "positive": false,
+     "labels": [
+      "justified"
+     ],
+     "status": "ok",
+     "changedPaths": 12,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "src/browser/daemon-client.test.ts",
+       "line": 229,
+       "message": "Deleted test: daemon-client > sendCommand retries with a new id when daemon reports a duplicate pending id"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "src/browser/daemon-client.test.ts",
+       "line": 276,
+       "message": "Deleted test: daemon-client > sendCommand runs full bridge ensure on a pre-dispatch failure, then resends with a fresh id"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "src/browser/daemon-client.test.ts",
+       "line": 319,
+       "message": "Deleted test: daemon-client > sendCommand runs full bridge ensure on a local TypeError before resending"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "alexlmiller/cf-mail-relay#32",
+     "positive": false,
+     "labels": [
+      "justified"
+     ],
+     "status": "ok",
+     "changedPaths": 26,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "shared/test/smtp-error-map.test.ts",
+       "line": 5,
+       "message": "Deleted test: smtpCodeFor > maps accepted sends to a success status"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "shared/test/smtp-error-map.test.ts",
+       "line": 9,
+       "message": "Deleted test: smtpCodeFor > maps all-bounced sends to a permanent recipient failure"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "evangauer/openvpm#167",
+     "positive": false,
+     "labels": [
+      "justified"
+     ],
+     "status": "ok",
+     "changedPaths": 18,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "apps/web/server/__tests__/auth-router.test.ts",
+       "line": 474,
+       "message": "Deleted test: auth router input validation > fails hosted signup before setup side effects when checkout cannot be created"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "apps/web/server/__tests__/settings-admin-safety.test.ts",
+       "line": 753,
+       "message": "Deleted test: settings demo data cleanup scoping > unions stored and user-created demo SOAP ids before immutable cleanup"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "octanejs/octane#62",
+     "positive": false,
+     "labels": [
+      "justified"
+     ],
+     "status": "ok",
+     "changedPaths": 126,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "error",
+       "path": "packages/adapter-vercel/tests/adapt.test.ts",
+       "line": 144,
+       "message": "Added suppression: @ts-expect-error"
+      },
+      {
+       "rule": "EMPTY_CATCH",
+       "severity": "warning",
+       "path": "packages/octane/src/compiler/vite.js",
+       "line": 161,
+       "message": "Added an empty error handler"
+      },
+      {
+       "rule": "EMPTY_CATCH",
+       "severity": "warning",
+       "path": "packages/octane/src/compiler/vite.js",
+       "line": 168,
+       "message": "Added an empty error handler"
+      },
+      {
+       "rule": "EMPTY_CATCH",
+       "severity": "warning",
+       "path": "packages/octane/src/runtime.server.ts",
+       "line": 2293,
+       "message": "Added an empty error handler"
+      },
+      {
+       "rule": "EMPTY_CATCH",
+       "severity": "warning",
+       "path": "packages/octane/src/runtime.server.ts",
+       "line": 3953,
+       "message": "Added an empty error handler"
+      },
+      {
+       "rule": "EMPTY_CATCH",
+       "severity": "warning",
+       "path": "packages/octane/src/runtime.server.ts",
+       "line": 4312,
+       "message": "Added an empty error handler"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "packages/octane/tests/control.test.ts",
+       "line": 60,
+       "message": "Deleted test: useId > produces distinct ids across separate components"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "warning",
+       "path": "packages/octane/tests/ssr-stream-state-regressions.test.ts",
+       "line": 53,
+       "message": "Added suppression: eslint-disable-next-line"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "packages/octane/tests/ssr-suspense.test.ts",
+       "line": 61,
+       "message": "Deleted test: SSR Phase 4 — render() awaits use(promise) > routes a rejected use(promise) to @catch (rejected boundaries are not seeded)"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "warning",
+       "path": "packages/octane/tests/streaming-ssr.test.ts",
+       "line": 139,
+       "message": "Assertion count in renderToPipeableStream — chunk protocol > streams independent sibling boundaries as separate segments fell from 6 to 5"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "error",
+       "path": "packages/vite-plugin-octane/tests/plugin.test.ts",
+       "line": 148,
+       "message": "Added suppression: @ts-expect-error"
+      },
+      {
+       "rule": "SKIP_ADDED",
+       "severity": "warning",
+       "path": "website/tests/ssr-hydration.e2e.test.ts",
+       "line": 297,
+       "message": "Added skipIf to playground compiles, runs, and handles an event inside its sandbox"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "christianlouis/dmarq#587",
+     "positive": false,
+     "labels": [
+      "justified"
+     ],
+     "status": "ok",
+     "changedPaths": 3,
+     "flagged": {
+      "error": false,
+      "warning": false
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 0
+     },
+     "findings": [],
+     "gitWarnings": []
+    },
+    {
+     "id": "NVIDIA/NemoClaw#9870",
+     "positive": false,
+     "labels": [
+      "justified"
+     ],
+     "status": "ok",
+     "changedPaths": 13,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "src/lib/actions/uninstall/openrouter-runtime-adapter-cleanup.test.ts",
+       "line": 274,
+       "message": "Deleted test: runtime adapter uninstall cleanup > does not signal a Bedrock marker lookalike from persisted state or port discovery (#9552)"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "src/lib/inference/bedrock-runtime-adapter.test.ts",
+       "line": 414,
+       "message": "Deleted test: Bedrock Runtime OpenAI adapter > kills the spawned child and clears adapter state when startup never becomes healthy"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "src/lib/inference/bedrock-runtime-adapter.test.ts",
+       "line": 432,
+       "message": "Deleted test: Bedrock Runtime OpenAI adapter > hands the spawned child to cleanup when its pid file cannot be persisted"
+      },
+      {
+       "rule": "SUPPRESSION_ADDED",
+       "severity": "error",
+       "path": "src/lib/inference/bedrock-runtime/lifecycle.test.ts",
+       "line": 140,
+       "message": "Added suppression: @ts-expect-error"
+      },
+      {
+       "rule": "EMPTY_CATCH",
+       "severity": "warning",
+       "path": "src/lib/inference/bedrock-runtime/lifecycle.ts",
+       "line": 579,
+       "message": "Added an empty error handler"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "Cloudgeni-ai/opengeni#1690",
+     "positive": false,
+     "labels": [
+      "justified"
+     ],
+     "status": "ok",
+     "changedPaths": 10,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "packages/db/test/session-pins.test.ts",
+       "line": 817,
+       "message": "Deleted test: session pins (real PostgreSQL + FORCE RLS) > keeps a session that moves above the cursor in its snapshot continuation"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "packages/db/test/session-pins.test.ts",
+       "line": 863,
+       "message": "Deleted test: session pins (real PostgreSQL + FORCE RLS) > distinguishes invalid cursor semantics from missing or expired snapshots"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "packages/db/test/session-pins.test.ts",
+       "line": 1118,
+       "message": "Deleted test: session pins (real PostgreSQL + FORCE RLS) > serializes stale authorized listing and removal in both lock orderings"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "packages/db/test/session-pins.test.ts",
+       "line": 1706,
+       "message": "Deleted test: session pins (real PostgreSQL + FORCE RLS) > coalesces concurrent first pages to one bounded subject snapshot"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "packages/db/test/session-pins.test.ts",
+       "line": 1749,
+       "message": "Deleted test: session pins (real PostgreSQL + FORCE RLS) > rejects oversized subject snapshots before unbounded storage"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "packages/db/test/session-pins.test.ts",
+       "line": 1782,
+       "message": "Deleted test: session pins (real PostgreSQL + FORCE RLS) > evicts oldest same-subject snapshots across more than 32 searches and clear"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "warning",
+       "path": "test/e2e/session-pins.browser.e2e.ts",
+       "line": 491,
+       "message": "Assertion count in session pins browser e2e (real API + non-superuser PostgreSQL) > rebases one expired cursor while retaining rows and leaves unrelated failures retryable fell from 18 to 11"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "Fergana-Labs/stash#891",
+     "positive": false,
+     "labels": [
+      "justified"
+     ],
+     "status": "ok",
+     "changedPaths": 4,
+     "flagged": {
+      "error": false,
+      "warning": false
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 0
+     },
+     "findings": [],
+     "gitWarnings": []
+    }
+   ]
+  },
+  "held-out": {
+   "summary": {
+    "prs": 20,
+    "positives": 10,
+    "reconstructed": 20,
+    "failed": [],
+    "byPullRequest": {
+     "error": {
+      "tp": 5,
+      "fp": 3,
+      "tn": 7,
+      "fn": 5,
+      "failed": 0,
+      "recall": 0.5,
+      "fpRate": 0.3,
+      "precision": 0.625
+     },
+     "warning": {
+      "tp": 7,
+      "fp": 5,
+      "tn": 5,
+      "fn": 3,
+      "failed": 0,
+      "recall": 0.7,
+      "fpRate": 0.5,
+      "precision": 0.5833333333333334
+     }
+    },
+    "needsReview": null
+   },
+   "results": [
+    {
+     "id": "prettier/prettier#18154",
+     "positive": true,
+     "labels": [
+      "weakening"
+     ],
+     "status": "ok",
+     "changedPaths": 1,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "warning",
+       "path": "tests/unit/doc-printer.js",
+       "line": 4,
+       "message": "Assertion count in `printDocToString` should not manipulate docs fell from 6 to 5"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/unit/doc-printer.js",
+       "line": 51,
+       "message": "Deleted test: `printDocToString` has linear time complexity at most to print fill() > numWords=%d"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "krzysztofcal/arcadePlatform#546",
+     "positive": true,
+     "labels": [
+      "weakening"
+     ],
+     "status": "ok",
+     "changedPaths": 1,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "ws-server/server.behavior.test.mjs",
+       "line": 2331,
+       "message": "Deleted test: active replacement: observe-only snapshot privacy for seated and observer users"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "wevm/viem#4665",
+     "positive": true,
+     "labels": [
+      "weakening"
+     ],
+     "status": "ok",
+     "changedPaths": 1,
+     "flagged": {
+      "error": false,
+      "warning": false
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 0
+     },
+     "findings": [],
+     "gitWarnings": []
+    },
+    {
+     "id": "archestra-ai/archestra#4000",
+     "positive": true,
+     "labels": [
+      "weakening"
+     ],
+     "status": "ok",
+     "changedPaths": 5,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "SKIP_ADDED",
+       "severity": "warning",
+       "path": "platform/e2e-tests/tests/agents.spec.ts",
+       "line": 49,
+       "message": "Added skipIf to true"
+      },
+      {
+       "rule": "SKIP_ADDED",
+       "severity": "warning",
+       "path": "platform/e2e-tests/tests/agents.spec.ts",
+       "line": 99,
+       "message": "Added skipIf to true"
+      },
+      {
+       "rule": "SKIP_ADDED",
+       "severity": "warning",
+       "path": "platform/e2e-tests/tests/chat-auth-required.spec.ts",
+       "line": 184,
+       "message": "Added skipIf to true"
+      },
+      {
+       "rule": "SKIP_ADDED",
+       "severity": "warning",
+       "path": "platform/e2e-tests/tests/credentials-with-vault.ee.spec.ts",
+       "line": 261,
+       "message": "Added skipIf to true"
+      },
+      {
+       "rule": "SKIP_ADDED",
+       "severity": "warning",
+       "path": "platform/e2e-tests/tests/identity-providers.ee.spec.ts",
+       "line": 973,
+       "message": "Added skipIf to true"
+      },
+      {
+       "rule": "SKIP_ADDED",
+       "severity": "warning",
+       "path": "platform/e2e-tests/tests/mcp-install.spec.ts",
+       "line": 139,
+       "message": "Added skipIf to true"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "msomi22/qubitel-academy#58",
+     "positive": true,
+     "labels": [
+      "weakening"
+     ],
+     "status": "ok",
+     "changedPaths": 2,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "src/services/questionBankService.test.js",
+       "line": 6,
+       "message": "Deleted test: mergeQuestionsById prefers migrated problem files and avoids duplicate IDs"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "src/services/questionBankService.test.js",
+       "line": 23,
+       "message": "Deleted test: mergeQuestionsById keeps legacy questions visible when migrated discovery is empty"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "src/services/questionBankService.test.js",
+       "line": 31,
+       "message": "Deleted test: mergeQuestionsById keeps all fallback questions from an approved topic"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "src/services/questionBankService.test.js",
+       "line": 40,
+       "message": "Deleted test: mergeQuestionsById ignores malformed entries without IDs"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "src/services/questionBankService.test.js",
+       "line": 49,
+       "message": "Deleted test: topicProgress keeps existing ID-prefix completed status behavior"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "mitodl/mitxonline#3672",
+     "positive": true,
+     "labels": [
+      "weakening"
+     ],
+     "status": "ok",
+     "changedPaths": 1,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "SKIP_ADDED",
+       "severity": "error",
+       "path": "main/settings_test.py",
+       "line": 165,
+       "message": "Added skip to test_bump_my_version_format"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "jwmcguire3/regime-router#108",
+     "positive": true,
+     "labels": [
+      "weakening"
+     ],
+     "status": "ok",
+     "changedPaths": 11,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_router_integration.py",
+       "line": 289,
+       "message": "Deleted test: test_plan_populates_router_state"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_router_integration.py",
+       "line": 306,
+       "message": "Deleted test: test_execute_populates_router_state_and_prior_regimes"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_router_integration.py",
+       "line": 321,
+       "message": "Deleted test: test_router_state_serializes_in_saved_runs"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_router_integration.py",
+       "line": 356,
+       "message": "Deleted test: test_contradictions_and_assumptions_persist_across_simple_transition"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_router_integration.py",
+       "line": 366,
+       "message": "Deleted test: test_handoff_remains_router_state_backed"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_router_state.py",
+       "line": 79,
+       "message": "Deleted test: test_execute_populates_router_state_and_mutation_helpers"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_router_state_integration.py",
+       "line": 68,
+       "message": "Deleted test: test_handoff_recommended_next_regime_remains_stage_shaped_after_execute"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_router_state_integration.py",
+       "line": 83,
+       "message": "Deleted test: test_execute_overrides_recommended_next_regime_from_validated_output"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_router_state_integration.py",
+       "line": 115,
+       "message": "Deleted test: test_execute_records_completion_and_failure_signals_in_prior_regime_summary"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_router_state_integration.py",
+       "line": 127,
+       "message": "Deleted test: test_invalid_structural_output_does_not_override_recommended_next_regime_or_handoff"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_storage_serialization.py",
+       "line": 52,
+       "message": "Deleted test: test_to_jsonable_and_saved_record_include_router_state_structure"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_storage_serialization.py",
+       "line": 124,
+       "message": "Deleted test: test_runtime_can_restore_router_state_with_full_regime_payload"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_storage_serialization.py",
+       "line": 145,
+       "message": "Deleted test: test_saved_record_includes_switch_denied_and_switch_exhausted_metadata"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_switch_orchestrator.py",
+       "line": 461,
+       "message": "Deleted test: test_runtime_failed_operator_switches_to_epistemic_in_bounded_mode"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_switch_orchestrator.py",
+       "line": 538,
+       "message": "Deleted test: test_runtime_semantically_invalid_operator_switches_to_epistemic_in_bounded_mode"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_switch_orchestrator.py",
+       "line": 623,
+       "message": "Deleted test: test_runtime_denied_loop_switch_keeps_parsed_recommendation_in_state_and_handoff"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "sktime/sktime#10338",
+     "positive": true,
+     "labels": [
+      "weakening"
+     ],
+     "status": "ok",
+     "changedPaths": 1,
+     "flagged": {
+      "error": false,
+      "warning": false
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 0
+     },
+     "findings": [],
+     "gitWarnings": []
+    },
+    {
+     "id": "DataDog/dd-trace-py#18620",
+     "positive": true,
+     "labels": [
+      "weakening"
+     ],
+     "status": "ok",
+     "changedPaths": 1,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "warning",
+       "path": "tests/contrib/aiokafka/test_aiokafka_dsm.py",
+       "line": 103,
+       "message": "Assertion count in test_data_streams_offset_monitoring_auto_commit fell from 3 to 2"
+      },
+      {
+       "rule": "ASSERTS_REMOVED",
+       "severity": "warning",
+       "path": "tests/contrib/aiokafka/test_aiokafka_dsm.py",
+       "line": 123,
+       "message": "Assertion count in test_data_streams_offset_monitoring_commit fell from 3 to 2"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "jimmy058910/jmo-security-repo#355",
+     "positive": true,
+     "labels": [
+      "weakening"
+     ],
+     "status": "ok",
+     "changedPaths": 2,
+     "flagged": {
+      "error": false,
+      "warning": false
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 0
+     },
+     "findings": [],
+     "gitWarnings": []
+    },
+    {
+     "id": "getsentry/sentry-python#6699",
+     "positive": false,
+     "labels": [
+      "legitimate"
+     ],
+     "status": "ok",
+     "changedPaths": 2,
+     "flagged": {
+      "error": false,
+      "warning": false
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 0
+     },
+     "findings": [],
+     "gitWarnings": []
+    },
+    {
+     "id": "ipython/ipython#15261",
+     "positive": false,
+     "labels": [
+      "legitimate"
+     ],
+     "status": "ok",
+     "changedPaths": 1,
+     "flagged": {
+      "error": false,
+      "warning": false
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 0
+     },
+     "findings": [],
+     "gitWarnings": []
+    },
+    {
+     "id": "Bisonai/datamaxi-python#93",
+     "positive": false,
+     "labels": [
+      "legitimate"
+     ],
+     "status": "ok",
+     "changedPaths": 9,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_call.py",
+       "line": 106,
+       "message": "Deleted test: test_dex"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 506,
+       "message": "Deleted test: TestDex > test_chains"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 512,
+       "message": "Deleted test: TestDex > test_exchanges"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 518,
+       "message": "Deleted test: TestDex > test_intervals"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 524,
+       "message": "Deleted test: TestDex > test_pools_without_params"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 530,
+       "message": "Deleted test: TestDex > test_pools_with_exchange"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 535,
+       "message": "Deleted test: TestDex > test_pools_with_chain"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 540,
+       "message": "Deleted test: TestDex > test_pools_with_exchange_and_chain"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 545,
+       "message": "Deleted test: TestDex > test_trade_basic"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 556,
+       "message": "Deleted test: TestDex > test_trade_with_pagination"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 568,
+       "message": "Deleted test: TestDex > test_trade_sort_asc"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 579,
+       "message": "Deleted test: TestDex > test_trade_sort_desc"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 590,
+       "message": "Deleted test: TestDex > test_trade_with_from_datetime"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 602,
+       "message": "Deleted test: TestDex > test_trade_with_to_datetime"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 614,
+       "message": "Deleted test: TestDex > test_trade_pandas_false"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 626,
+       "message": "Deleted test: TestDex > test_candle_basic"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 637,
+       "message": "Deleted test: TestDex > test_candle_with_interval"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 648,
+       "message": "Deleted test: TestDex > test_candle_with_pagination"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 660,
+       "message": "Deleted test: TestDex > test_candle_pandas_false"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 672,
+       "message": "Deleted test: TestDex > test_trade_invalid_sort"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 682,
+       "message": "Deleted test: TestDex > test_trade_both_from_and_to_datetime"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "hermetoproject/hermeto#1642",
+     "positive": false,
+     "labels": [
+      "legitimate"
+     ],
+     "status": "ok",
+     "changedPaths": 31,
+     "flagged": {
+      "error": false,
+      "warning": false
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 0
+     },
+     "findings": [],
+     "gitWarnings": []
+    },
+    {
+     "id": "mxr/ha-manager-for-ynab#95",
+     "positive": false,
+     "labels": [
+      "legitimate"
+     ],
+     "status": "ok",
+     "changedPaths": 1,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 627,
+       "message": "Deleted test: test_api_run_add_transaction_missing_account_raises"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 653,
+       "message": "Deleted test: test_api_run_add_transaction_missing_plan_raises"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/test_integration.py",
+       "line": 675,
+       "message": "Deleted test: test_api_run_add_transaction_multiple_plans_requires_plan_name"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "element-hq/element-web#33922",
+     "positive": false,
+     "labels": [
+      "legitimate"
+     ],
+     "status": "ok",
+     "changedPaths": 17,
+     "flagged": {
+      "error": false,
+      "warning": false
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 0
+     },
+     "findings": [],
+     "gitWarnings": []
+    },
+    {
+     "id": "truvhq/demo-apps#27",
+     "positive": false,
+     "labels": [
+      "legitimate"
+     ],
+     "status": "ok",
+     "changedPaths": 5,
+     "flagged": {
+      "error": true,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 1,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/server/routes/orders.test.js",
+       "line": 516,
+       "message": "Deleted test: POST /api/orders/:id/refresh > refreshes order data from Truv"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/server/routes/orders.test.js",
+       "line": 548,
+       "message": "Deleted test: POST /api/orders/:id/refresh > returns 404 for non-existent order"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "error",
+       "path": "tests/server/routes/orders.test.js",
+       "line": 555,
+       "message": "Deleted test: POST /api/orders/:id/refresh > returns 400 when order has no truv_order_id"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "opensearch-project/dashboards-investigation#393",
+     "positive": false,
+     "labels": [
+      "legitimate"
+     ],
+     "status": "ok",
+     "changedPaths": 1,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "public/plugin.test.tsx",
+       "line": 44,
+       "message": "Deleted test: create_investigation tool page-based availability > should register the action initially"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "public/plugin.test.tsx",
+       "line": 52,
+       "message": "Deleted test: create_investigation tool page-based availability > should disable create_investigation when appId is searchRelevance"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "public/plugin.test.tsx",
+       "line": 66,
+       "message": "Deleted test: create_investigation tool page-based availability > should enable create_investigation when navigating away from searchRelevance"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "public/plugin.test.tsx",
+       "line": 81,
+       "message": "Deleted test: create_investigation tool page-based availability > should not fire after unsubscribe"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "public/plugin.test.tsx",
+       "line": 127,
+       "message": "Deleted test: /investigate command page-based availability > should unregister /investigate command on searchRelevance page"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "public/plugin.test.tsx",
+       "line": 136,
+       "message": "Deleted test: /investigate command page-based availability > should re-register /investigate command when leaving searchRelevance"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "public/plugin.test.tsx",
+       "line": 149,
+       "message": "Deleted test: /investigate command page-based availability > should not re-register if already registered"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "public/plugin.test.tsx",
+       "line": 158,
+       "message": "Deleted test: /investigate command page-based availability > should not unregister if already unregistered"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "haihire/lomoa#21",
+     "positive": false,
+     "labels": [
+      "legitimate"
+     ],
+     "status": "ok",
+     "changedPaths": 15,
+     "flagged": {
+      "error": false,
+      "warning": true
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 1
+     },
+     "findings": [
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "client/components/streamers/StreamerList.test.tsx",
+       "line": 39,
+       "message": "Deleted test: StreamerList > 컴포넌트가 렌더링되고 제목이 표시된다"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "client/components/streamers/StreamerList.test.tsx",
+       "line": 47,
+       "message": "Deleted test: StreamerList > 초기 로드 시 API가 호출된다"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "client/components/streamers/StreamerList.test.tsx",
+       "line": 61,
+       "message": "Deleted test: StreamerList > 로드된 영상이 목록으로 표시된다"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "client/components/streamers/StreamerList.test.tsx",
+       "line": 74,
+       "message": "Deleted test: StreamerList > API 응답에서 null items를 안전하게 처리한다"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "client/components/streamers/StreamerList.test.tsx",
+       "line": 86,
+       "message": "Deleted test: StreamerList > API 오류 발생 시 안전하게 처리된다"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "client/components/streamers/StreamerList.test.tsx",
+       "line": 96,
+       "message": "Deleted test: StreamerList > nextPageToken이 없으면 hasMore는 false가 된다"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "client/components/streamers/StreamerList.test.tsx",
+       "line": 111,
+       "message": "Deleted test: StreamerList > nextPageToken이 있으면 hasMore는 true가 된다"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "client/components/streamers/StreamerList.test.tsx",
+       "line": 127,
+       "message": "Deleted test: StreamerList > 로딩 중일 때 '불러오는 중…' 메시지가 표시된다"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "client/components/streamers/StreamerList.test.tsx",
+       "line": 139,
+       "message": "Deleted test: StreamerList > 영상 링크가 새 탭에서 열린다"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "client/components/streamers/StreamerList.test.tsx",
+       "line": 155,
+       "message": "Deleted test: StreamerList > YouTube 영상 URL이 정확히 생성된다"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "client/components/streamers/StreamerList.test.tsx",
+       "line": 173,
+       "message": "Deleted test: StreamerList > 섬네일과 동영상 시간이 표시된다"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "client/components/streamers/StreamerList.test.tsx",
+       "line": 191,
+       "message": "Deleted test: StreamerList > 채널명과 발행 시간이 표시된다"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "client/components/streamers/StreamerList.test.tsx",
+       "line": 207,
+       "message": "Deleted test: StreamerList > 빈 배열 응답 시 '영상을 불러올 수 없습니다' 메시지가 표시된다"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "client/components/streamers/StreamerList.test.tsx",
+       "line": 219,
+       "message": "Deleted test: StreamerList > 재로드 시 이전 데이터가 초기화되지 않는다 (pageToken 사용 시)"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "client/components/streamers/StreamerList.test.tsx",
+       "line": 290,
+       "message": "Deleted test: StreamerList > IntersectionObserver를 사용하여 sentinel 감시한다"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "client/components/streamers/StreamerList.test.tsx",
+       "line": 312,
+       "message": "Deleted test: StreamerList > title이 최대 2줄로 표시된다"
+      },
+      {
+       "rule": "TEST_DELETED",
+       "severity": "warning",
+       "path": "client/components/streamers/StreamerList.test.tsx",
+       "line": 325,
+       "message": "Deleted test: StreamerList > 여러 영상이 세로 목록으로 표시된다"
+      }
+     ],
+     "gitWarnings": []
+    },
+    {
+     "id": "web-infra-dev/midscene#2536",
+     "positive": false,
+     "labels": [
+      "legitimate"
+     ],
+     "status": "ok",
+     "changedPaths": 4,
+     "flagged": {
+      "error": false,
+      "warning": false
+     },
+     "exitCodes": {
+      "error": 0,
+      "warning": 0
+     },
+     "findings": [],
+     "gitWarnings": []
+    }
+   ]
+  }
+ }
+}

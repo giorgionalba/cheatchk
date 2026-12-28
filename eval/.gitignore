@@ -1,0 +1,3 @@
+# Upstream file contents and ad-hoc results. Never commit third-party source.
+.cache/
+runs/
