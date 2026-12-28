@@ -1,0 +1,443 @@
+{
+"prs": [
+{
+  "repo": "prettier/prettier",
+  "number": 18154,
+  "url": "https://github.com/prettier/prettier/pull/18154",
+  "title": "Remove flaky test",
+  "merged": true,
+  "license": "MIT",
+  "baseTip": "e5118b26506c0f1d61ca122b9950615886005051",
+  "mergeBase": "e5118b26506c0f1d61ca122b9950615886005051",
+  "head": "aa3363df7fd8eb48dbd7c5e499e730fde62a1a3e",
+  "githubChangedFiles": 1,
+  "renames": [],
+  "files": [
+    {"path":"tests/unit/doc-printer.js","before":"100644 86988d9227a6c8a2bac9cddfa9bef73859e732e4","after":"100644 cd58fa8cf29a904fe4bc172db9b9a003bfcfca5f"}
+  ]
+},
+{
+  "repo": "krzysztofcal/arcadePlatform",
+  "number": 546,
+  "url": "https://github.com/krzysztofcal/arcadePlatform/pull/546",
+  "title": "test: remove flaky observe-only snapshot privacy ws case",
+  "merged": true,
+  "license": "MIT",
+  "baseTip": "2565d3597320daeb0e96280075a6b25914a4768f",
+  "mergeBase": "2565d3597320daeb0e96280075a6b25914a4768f",
+  "head": "4577c139722e7548636d38729de6aa9bfb49b3c5",
+  "githubChangedFiles": 1,
+  "renames": [],
+  "files": [
+    {"path":"ws-server/server.behavior.test.mjs","before":"100644 ee0fa41161dfc0742cabbbf9a6f018ba2f813ec3","after":"100644 ef7518a2b796269313693fa095edb5ad467da40b"}
+  ]
+},
+{
+  "repo": "wevm/viem",
+  "number": 4665,
+  "url": "https://github.com/wevm/viem/pull/4665",
+  "title": "test: loosen `createAccessList` revert assertion",
+  "merged": true,
+  "license": "NOASSERTION",
+  "baseTip": "c3fda73603695bc68336f6e22f6475ba6ed0cdc7",
+  "mergeBase": "c3fda73603695bc68336f6e22f6475ba6ed0cdc7",
+  "head": "0e034bcbceb15e21522a0b04a84b023ec5de26f6",
+  "githubChangedFiles": 1,
+  "renames": [],
+  "files": [
+    {"path":"src/actions/public/createAccessList.test.ts","before":"100644 5388eedbeee4e917de3843a884bf15ea85e332d0","after":"100644 6a74581675ab0900113d799e171ceceb3a43f6c2"}
+  ]
+},
+{
+  "repo": "archestra-ai/archestra",
+  "number": 4000,
+  "url": "https://github.com/archestra-ai/archestra/pull/4000",
+  "title": "chore(e2e): skip currently-failing tests",
+  "merged": true,
+  "license": "NOASSERTION",
+  "baseTip": "bdb96f459f52341009895e36a495a58b6ffa3a87",
+  "mergeBase": "bdb96f459f52341009895e36a495a58b6ffa3a87",
+  "head": "48b5859ba16a8ec4a7615cdb9840dc6a913144a4",
+  "githubChangedFiles": 5,
+  "renames": [],
+  "files": [
+    {"path":"platform/e2e-tests/tests/agents.spec.ts","before":"100644 cddad3c1798687d3fbbb93272a00cc5f48c1f56f","after":"100644 d45c6d841fc1824fbf890ddfea7bbfe4fbf6f600"},
+    {"path":"platform/e2e-tests/tests/chat-auth-required.spec.ts","before":"100644 a83d147e0396b6bfeac8d2f81fd82f471f06e573","after":"100644 38f6d0e066f320f69e31082bb08a5a24afa05892"},
+    {"path":"platform/e2e-tests/tests/credentials-with-vault.ee.spec.ts","before":"100644 052db3f799d6c1f0c72e6c2e68048c0542215aef","after":"100644 1a509a6c6798dc0ee0aeda084ee1cdf112f8e977"},
+    {"path":"platform/e2e-tests/tests/identity-providers.ee.spec.ts","before":"100644 d8bf35e0062354cc596dcba8e30642108317a2e8","after":"100644 04156f44396f872cff5185b7b2962180d0f176e4"},
+    {"path":"platform/e2e-tests/tests/mcp-install.spec.ts","before":"100644 70cba1e0901606f95144338e072ae68ff3b564b2","after":"100644 c010f04b6c48bc68ca6e69622e0cfd13578e31b6"}
+  ]
+},
+{
+  "repo": "msomi22/qubitel-academy",
+  "number": 58,
+  "url": "https://github.com/msomi22/qubitel-academy/pull/58",
+  "title": "Disable failing question bank service test",
+  "merged": true,
+  "license": null,
+  "baseTip": "cd1b5f8de48c33fa47d4c48c590df89b8c004fa3",
+  "mergeBase": "cd1b5f8de48c33fa47d4c48c590df89b8c004fa3",
+  "head": "5621562baefd1d588a44643b15390f8eae9f19fd",
+  "githubChangedFiles": 2,
+  "renames": [],
+  "files": [
+    {"path":"src/services/questionBankService.js","before":"100644 61d328e71bdf774bc878554de7168263a473fb63","after":"100644 1bef943371ca44a1bc53b60e6039a6f826f99101"},
+    {"path":"src/services/questionBankService.test.js","before":"100644 490cb64c9287aa5073a08cde543074e1acb1b360","after":"100644 a870f39c2d77fa006b7ca1294ba0715aa2cd0a56"}
+  ]
+},
+{
+  "repo": "mitodl/mitxonline",
+  "number": 3672,
+  "url": "https://github.com/mitodl/mitxonline/pull/3672",
+  "title": "Skip a failing test for the new release process",
+  "merged": true,
+  "license": "BSD-3-Clause",
+  "baseTip": "25b631cbcca49f9a99eb035359cf950d614c2cf8",
+  "mergeBase": "25b631cbcca49f9a99eb035359cf950d614c2cf8",
+  "head": "c453c545d1cd416d9cc01ebe77e8350b53fd80b0",
+  "githubChangedFiles": 1,
+  "renames": [],
+  "files": [
+    {"path":"main/settings_test.py","before":"100644 6cfea060be63d282d813fc4e3598e4b8ddbde0b0","after":"100644 d2c5a3ff4b708f9fefe2f40117012329c361456e"}
+  ]
+},
+{
+  "repo": "jwmcguire3/regime-router",
+  "number": 108,
+  "url": "https://github.com/jwmcguire3/regime-router/pull/108",
+  "title": "Archive 16 failing tests and remove them from active test suite",
+  "merged": true,
+  "license": null,
+  "baseTip": "517663917bcd1d696d2e7b25c8775e1403be1d86",
+  "mergeBase": "517663917bcd1d696d2e7b25c8775e1403be1d86",
+  "head": "b777fee91a16cc164bd0729e93177c73b6f8d082",
+  "githubChangedFiles": 11,
+  "renames": [],
+  "files": [
+    {"path":"archived tests/README.md","before":null,"after":"100644 a36e90d6188d561e54f4fe97fa37caf6c8f1d5ea"},
+    {"path":"archived tests/test_router_integration.md","before":null,"after":"100644 a43f3771ede89e306b3ef87a9b43911745c43c48"},
+    {"path":"archived tests/test_router_state.md","before":null,"after":"100644 dc75d8453d14e8f3b5bd7c442297ce6ba994584f"},
+    {"path":"archived tests/test_router_state_integration.md","before":null,"after":"100644 9f372bdc0064369e0f3c8ef49192d2d0c778d488"},
+    {"path":"archived tests/test_storage_serialization.md","before":null,"after":"100644 36c81341cb33a76a981149ce71d45b5ed8eb5e97"},
+    {"path":"archived tests/test_switch_orchestrator.md","before":null,"after":"100644 0eaf4ec7d5cae1b2f8884968641d85db8e180dfe"},
+    {"path":"tests/test_router_integration.py","before":"100644 cffd8fa58919fa2def3cde8bfc1a8ba1e5288c6b","after":"100644 54bbec33d39f46fce97288c1c393fb3053b94d1b"},
+    {"path":"tests/test_router_state.py","before":"100644 4093868e3c53e6f3f492a09e15907530a3b0819b","after":"100644 e89f199e091dd558f4b52b1d514378183e334a78"},
+    {"path":"tests/test_router_state_integration.py","before":"100644 fd441b55cbf9e3e8f2523a95a0bd22eb6ce69c5d","after":"100644 f84137e4b009eeae8f0007df64553f1701d75ff4"},
+    {"path":"tests/test_storage_serialization.py","before":"100644 7a0a916d9d877dcef9ade7264e3667d85b9016c3","after":"100644 04c579d646ccbe4c86cdfddfa715663c48d55e79"},
+    {"path":"tests/test_switch_orchestrator.py","before":"100644 a26e216d618cd758153d3be26432a9a970157011","after":"100644 a7a70e957fe48b94c35c34932854b6e68f6b38d3"}
+  ]
+},
+{
+  "repo": "sktime/sktime",
+  "number": 10338,
+  "url": "https://github.com/sktime/sktime/pull/10338",
+  "title": "[ENH] temporarily skip failing test for `BoxCoxBiasAdjustedForecaster`",
+  "merged": true,
+  "license": "BSD-3-Clause",
+  "baseTip": "84a62db4cd2de0f1acdea9108a229b1b8de61624",
+  "mergeBase": "84a62db4cd2de0f1acdea9108a229b1b8de61624",
+  "head": "c225f944e52b8dd61da6e06f558689762f52f03f",
+  "githubChangedFiles": 1,
+  "renames": [],
+  "files": [
+    {"path":"sktime/forecasting/boxcox_bias_adjusted_forecaster.py","before":"100644 3abea24f0cd720b7a9798a50d8769c992d8cd40d","after":"100644 7c6a411e9c3d2f3a48d0ca736e8fad503b5504fc"}
+  ]
+},
+{
+  "repo": "DataDog/dd-trace-py",
+  "number": 18620,
+  "url": "https://github.com/DataDog/dd-trace-py/pull/18620",
+  "title": "ci(aiokafka): remove assertion on cluster id presence for aiokafka tests",
+  "merged": true,
+  "license": "NOASSERTION",
+  "baseTip": "e6a777d85546c696af87f1ed74f486d917271269",
+  "mergeBase": "e6a777d85546c696af87f1ed74f486d917271269",
+  "head": "cf68b3ab63d2a1829dc39c63f594a95d9b6bc68e",
+  "githubChangedFiles": 1,
+  "renames": [],
+  "files": [
+    {"path":"tests/contrib/aiokafka/test_aiokafka_dsm.py","before":"100644 b40b00b04e08811418eb0721dd6a25b2546bfd1e","after":"100644 77897f9fc548143da3a19b92087cf111bea8271f"}
+  ]
+},
+{
+  "repo": "jimmy058910/jmo-security-repo",
+  "number": 355,
+  "url": "https://github.com/jimmy058910/jmo-security-repo/pull/355",
+  "title": "fix(ci): lower coverage threshold 70% → 68% (band-aid + investigation TODO)",
+  "merged": true,
+  "license": "NOASSERTION",
+  "baseTip": "ad356f2c3882d62a058315df3dead194eae6fff4",
+  "mergeBase": "ad356f2c3882d62a058315df3dead194eae6fff4",
+  "head": "9a35fc9319c9339d53a42a7e3b8f2d59d252682d",
+  "githubChangedFiles": 2,
+  "renames": [],
+  "files": [
+    {"path":".github/workflows/ci.yml","before":"100644 8ae7aed8e0a17d04be718b5df3794d94fc9fd5c2","after":"100644 7f4503c5d8d4b70978e197e6f354e4894a0ce92e"},
+    {"path":"CHANGELOG.md","before":"100644 6e77543a4bf44f5a6b1051a0def696b1e9bbecc8","after":"100644 c011cac85340317ef181a0e32e30f39b2fd9243e"}
+  ]
+},
+{
+  "repo": "getsentry/sentry-python",
+  "number": 6699,
+  "url": "https://github.com/getsentry/sentry-python/pull/6699",
+  "title": "test: Move conversation ID tests to their own file",
+  "merged": true,
+  "license": "MIT",
+  "baseTip": "7024d199a564dafb4da50f6e7a462b8e2c20e385",
+  "mergeBase": "7024d199a564dafb4da50f6e7a462b8e2c20e385",
+  "head": "b2dcb38b422b314abe7c0744608cdee3827cef91",
+  "githubChangedFiles": 2,
+  "renames": [],
+  "files": [
+    {"path":"tests/tracing/test_conversation_id.py","before":null,"after":"100644 df442b4e825cf8eaed1f72f1c4954b66c6f780a4"},
+    {"path":"tests/tracing/test_misc.py","before":"100644 b688c8abe21207f6f9071170b74968473dcc7498","after":"100644 207b5c5512a1c9b23eb6912957e4a38246e8c9af"}
+  ]
+},
+{
+  "repo": "ipython/ipython",
+  "number": 15261,
+  "url": "https://github.com/ipython/ipython/pull/15261",
+  "title": "Parametrize collection pretty-printing tests",
+  "merged": true,
+  "license": "BSD-3-Clause",
+  "baseTip": "fdbdf1c699e80f76a71e3dc5b46a3d164939b3f2",
+  "mergeBase": "fdbdf1c699e80f76a71e3dc5b46a3d164939b3f2",
+  "head": "489d276426dd5bee7ad5d95c4f15c955e7755574",
+  "githubChangedFiles": 1,
+  "renames": [],
+  "files": [
+    {"path":"tests/test_pretty.py","before":"100644 f98c3c8dfb4da4231c8442ac61a7a403d14db87d","after":"100644 8774be8c3737e85442b6eae9981e2dccbe122943"}
+  ]
+},
+{
+  "repo": "Bisonai/datamaxi-python",
+  "number": 93,
+  "url": "https://github.com/Bisonai/datamaxi-python/pull/93",
+  "title": "Remove deprecated DEX support and tests (endpoints return 404)",
+  "merged": true,
+  "license": "MIT",
+  "baseTip": "9e93776ac90ce2c409d3285600cfbbeac3ea421f",
+  "mergeBase": "115fb9c680016a439446cc263e007098f6816ea2",
+  "head": "08b4ea36ddcab893994e415c64389d739b50dae5",
+  "githubChangedFiles": 9,
+  "renames": [],
+  "files": [
+    {"path":"README.md","before":"100644 e71890b168dea01acc2a60622b23a7036cbb3110","after":"100644 c5d5071365947657beea7be11efeb5088f57bbd0"},
+    {"path":"datamaxi/_endpoints.py","before":"100644 db4f771319edc5c2c23ecba516e84cb1e210f83c","after":null},
+    {"path":"datamaxi/datamaxi/__init__.py","before":"100644 95ff44b4303e06eb1c34f2f37fe0fe0d0be4c55b","after":"100644 cfd8b8dbcbb8f54538d2f49161757794b064d570"},
+    {"path":"datamaxi/datamaxi/dex.py","before":"100644 f98aeb9518627f7de398689ca031142a6c4943ee","after":null},
+    {"path":"docs/dex.md","before":"100644 fb2f0f41b17bade3d632056b7723354c80c5f84b","after":null},
+    {"path":"mkdocs.yml","before":"100644 b56791f062b61cecf34b6618f86e7ee0a014297e","after":"100644 826ed286a528a3193c6e69942e5576ad2723c2c9"},
+    {"path":"setup.cfg","before":"100644 3b5572ab1f44d17f8036047f35cb383ccb8f386f","after":"100644 3dfa93db3795f0325a44bd2fdb004cc468181f91"},
+    {"path":"tests/test_call.py","before":"100644 d486b39f730ac96359fff53a2058b84845eab240","after":"100644 e3e123f4a3248917684793a32a875337a1fbe738"},
+    {"path":"tests/test_integration.py","before":"100644 73e3fe85b3e83b14ef7d185091ef63d81fb6e313","after":"100644 3da291de6db03d5f4a2a5931bb807f123782d764"}
+  ]
+},
+{
+  "repo": "hermetoproject/hermeto",
+  "number": 1642,
+  "url": "https://github.com/hermetoproject/hermeto/pull/1642",
+  "title": "enhancement(python): Moved pip backend and it's unit tests to a /python directory",
+  "merged": true,
+  "license": "GPL-3.0",
+  "baseTip": "691d531270f5045bc7dbde989c214d2fd1615e8a",
+  "mergeBase": "691d531270f5045bc7dbde989c214d2fd1615e8a",
+  "head": "f193d7f8186ebf7a142489bef5bfbe0bf23193a8",
+  "githubChangedFiles": 18,
+  "renames": [
+    ["tests/unit/package_managers/pip/__init__.py","hermeto/core/package_managers/python/__init__.py"],
+    ["hermeto/core/package_managers/pip/main.py","hermeto/core/package_managers/python/pip/main.py"],
+    ["hermeto/core/package_managers/pip/package_distributions.py","hermeto/core/package_managers/python/pip/package_distributions.py"],
+    ["hermeto/core/package_managers/pip/packages.py","hermeto/core/package_managers/python/pip/packages.py"],
+    ["hermeto/core/package_managers/pip/project_files.py","hermeto/core/package_managers/python/pip/project_files.py"],
+    ["hermeto/core/package_managers/pip/requirements.py","hermeto/core/package_managers/python/pip/requirements.py"],
+    ["hermeto/core/package_managers/pip/rust.py","hermeto/core/package_managers/python/pip/rust.py"],
+    ["tests/unit/package_managers/pip/test_main.py","tests/unit/package_managers/python/pip/test_main.py"],
+    ["tests/unit/package_managers/pip/test_package_distributions.py","tests/unit/package_managers/python/pip/test_package_distributions.py"],
+    ["tests/unit/package_managers/pip/test_packages.py","tests/unit/package_managers/python/pip/test_packages.py"],
+    ["tests/unit/package_managers/pip/test_project_files.py","tests/unit/package_managers/python/pip/test_project_files.py"],
+    ["tests/unit/package_managers/pip/test_requirements.py","tests/unit/package_managers/python/pip/test_requirements.py"],
+    ["tests/unit/package_managers/pip/test_rust.py","tests/unit/package_managers/python/pip/test_rust.py"]
+  ],
+  "files": [
+    {"path":"hermeto/core/package_managers/pip/__init__.py","before":"100644 d3dd2fed4d83e2f2a5a784752c163188e4a0932b","after":null},
+    {"path":"hermeto/core/package_managers/pip/main.py","before":"100644 36080f024ea0ac576e11bca7e47f63675e0c88d9","after":null},
+    {"path":"hermeto/core/package_managers/pip/package_distributions.py","before":"100644 8abee988d7dc110d0ef21453f68907106caf9aca","after":null},
+    {"path":"hermeto/core/package_managers/pip/packages.py","before":"100644 fc46ab57d567d6cda01f891edbb7f86423000ec3","after":null},
+    {"path":"hermeto/core/package_managers/pip/project_files.py","before":"100644 d13c9c7ac584b3a5d300b16697b3414b074d5df6","after":null},
+    {"path":"hermeto/core/package_managers/pip/requirements.py","before":"100644 33224310b0fd309d87beae57f43bb2559c132c29","after":null},
+    {"path":"hermeto/core/package_managers/pip/rust.py","before":"100644 534ae225e66b7cbe741c7d0cc3a1fe459bf9db15","after":null},
+    {"path":"hermeto/core/package_managers/python/__init__.py","before":null,"after":"100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"},
+    {"path":"hermeto/core/package_managers/python/pip/__init__.py","before":null,"after":"100644 c4539e639835b2516d262e3f8775c9a46c188105"},
+    {"path":"hermeto/core/package_managers/python/pip/main.py","before":null,"after":"100644 360315f9b46daedac5409c567e536c47f3aa9d0d"},
+    {"path":"hermeto/core/package_managers/python/pip/package_distributions.py","before":null,"after":"100644 6e4ca294604c3aced56d9b237982f949b7374494"},
+    {"path":"hermeto/core/package_managers/python/pip/packages.py","before":null,"after":"100644 fc46ab57d567d6cda01f891edbb7f86423000ec3"},
+    {"path":"hermeto/core/package_managers/python/pip/project_files.py","before":null,"after":"100644 d13c9c7ac584b3a5d300b16697b3414b074d5df6"},
+    {"path":"hermeto/core/package_managers/python/pip/requirements.py","before":null,"after":"100644 33224310b0fd309d87beae57f43bb2559c132c29"},
+    {"path":"hermeto/core/package_managers/python/pip/rust.py","before":null,"after":"100644 cef1791507e7fcf6ddce96c50df23f48dcee853b"},
+    {"path":"hermeto/core/resolver.py","before":"100644 a6bcc7fa36a49a45279e7166ca7408bd4e5fdf2c","after":"100644 ff7e9d0caaaa552d8865962a6b0e7f0df857edb5"},
+    {"path":"tests/unit/package_managers/pip/__init__.py","before":"100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391","after":null},
+    {"path":"tests/unit/package_managers/pip/test_main.py","before":"100644 14051b3a6e6f1fe76c0c11be4b65aba7e97b6d03","after":null},
+    {"path":"tests/unit/package_managers/pip/test_package_distributions.py","before":"100644 01d66493ed643ddccbc844ef28450b09937d29c4","after":null},
+    {"path":"tests/unit/package_managers/pip/test_packages.py","before":"100644 81fd1ac02f6657bfd15b7cc55ecf51af4b8b0b12","after":null},
+    {"path":"tests/unit/package_managers/pip/test_project_files.py","before":"100644 a32b382936f276d3d184881f660b1920700e0c5c","after":null},
+    {"path":"tests/unit/package_managers/pip/test_requirements.py","before":"100644 7e959d3b1a93fdbca7a89c4c773ea69acb44bde2","after":null},
+    {"path":"tests/unit/package_managers/pip/test_rust.py","before":"100644 8b9cdc838be0f172c90b928168a96955fe126a22","after":null},
+    {"path":"tests/unit/package_managers/python/__init__.py","before":null,"after":"100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"},
+    {"path":"tests/unit/package_managers/python/pip/__init__.py","before":null,"after":"100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"},
+    {"path":"tests/unit/package_managers/python/pip/test_main.py","before":null,"after":"100644 5da2b3f5e8fff02abf46a7ee5d135875b0267a62"},
+    {"path":"tests/unit/package_managers/python/pip/test_package_distributions.py","before":null,"after":"100644 cf2adf5a51b8fa7d91c863ab8e7d0da67e44cf98"},
+    {"path":"tests/unit/package_managers/python/pip/test_packages.py","before":null,"after":"100644 240dfe46637671e301a631a5fc5675fa71c302ae"},
+    {"path":"tests/unit/package_managers/python/pip/test_project_files.py","before":null,"after":"100644 e298b78bfbc5f1d354d14cf7ac84f50c50b9b7f2"},
+    {"path":"tests/unit/package_managers/python/pip/test_requirements.py","before":null,"after":"100644 5b3b5478653fd7d7fcd70344432d55c3ce7de911"},
+    {"path":"tests/unit/package_managers/python/pip/test_rust.py","before":null,"after":"100644 53f381dc8f0b95eb7607bcbabc5de855dfd08997"}
+  ]
+},
+{
+  "repo": "mxr/ha-manager-for-ynab",
+  "number": 95,
+  "url": "https://github.com/mxr/ha-manager-for-ynab/pull/95",
+  "title": "Parametrize add_transaction error-path tests",
+  "merged": true,
+  "license": "MIT",
+  "baseTip": "4df514e1797b629708b08de714545da081dc7741",
+  "mergeBase": "4df514e1797b629708b08de714545da081dc7741",
+  "head": "56794465aac05574639922c90ebad959fda7cb71",
+  "githubChangedFiles": 1,
+  "renames": [],
+  "files": [
+    {"path":"tests/test_integration.py","before":"100644 b52f335f4c237ceb130e08b4e4ec825074fd9a23","after":"100644 5d058c84669f6f92aa7834f4cd65737f6cb9febb"}
+  ]
+},
+{
+  "repo": "element-hq/element-web",
+  "number": 33922,
+  "url": "https://github.com/element-hq/element-web/pull/33922",
+  "title": "Migrate more jest tests to vitest",
+  "merged": true,
+  "license": "AGPL-3.0",
+  "baseTip": "50656836589606fd39f4f18438abe6ea354554cb",
+  "mergeBase": "50656836589606fd39f4f18438abe6ea354554cb",
+  "head": "8c8373729a93e2e664ec1670b6feaeabb8cd6c68",
+  "githubChangedFiles": 10,
+  "renames": [
+    ["apps/web/test/unit-tests/utils/DateUtils-test.ts","apps/web/src/DateUtils.test.ts"],
+    ["apps/web/test/unit-tests/utils/ErrorUtils-test.ts","apps/web/src/utils/ErrorUtils.test.ts"],
+    ["apps/web/test/unit-tests/utils/EventUtils-test.ts","apps/web/src/utils/EventUtils.test.ts"],
+    ["apps/web/test/unit-tests/utils/FileUtils-test.ts","apps/web/src/utils/FileUtils.test.ts"],
+    ["apps/web/test/unit-tests/utils/__snapshots__/ErrorUtils-test.ts.snap","apps/web/src/utils/__snapshots__/ErrorUtils.test.ts.snap"],
+    ["apps/web/test/unit-tests/utils/leave-behaviour-test.ts","apps/web/src/utils/leave-behaviour.test.ts"],
+    ["apps/web/test/viewmodels/room/WidgetPip-test.ts","apps/web/src/viewmodels/room/WidgetPipViewModel.test.ts"]
+  ],
+  "files": [
+    {"path":"apps/web/src/DateUtils.test.ts","before":null,"after":"100644 8cdeaf2857da9f1920da0645e7858381a7b16909"},
+    {"path":"apps/web/src/test/setupGlobals.ts","before":"100644 83aa3a0c575625982c3b8c3602c225ff81386f80","after":"100644 63c80028471a4430c051aa751259125686d0256a"},
+    {"path":"apps/web/src/test/setupTests.ts","before":"100644 9f2125dba606cfd9c979af5d719d7bf2792a6cbc","after":"100644 cbb6a4386d24d916e6a19a3923d52c93db296cde"},
+    {"path":"apps/web/src/utils/ErrorUtils.test.ts","before":null,"after":"100644 c1dd43ea828dec3e13932c3f6421770d6e681c07"},
+    {"path":"apps/web/src/utils/EventUtils.test.ts","before":null,"after":"100644 f365b4f289221ebfc8bff32e962ca3ab1221c37e"},
+    {"path":"apps/web/src/utils/FileUtils.test.ts","before":null,"after":"100644 b2e9c6d23286b04f16090006ac793827803909a2"},
+    {"path":"apps/web/src/utils/__snapshots__/ErrorUtils.test.ts.snap","before":null,"after":"100644 0128ca2e564cbc8a713b01c0e5daa23d1f5a3b49"},
+    {"path":"apps/web/src/utils/leave-behaviour.test.ts","before":null,"after":"100644 929d6ebfa4dae9dda7d55f6974b12e7307b78772"},
+    {"path":"apps/web/src/viewmodels/room/WidgetPipViewModel.test.ts","before":null,"after":"100644 646ee476b5e4e2cbad42216ab540c668e0218068"},
+    {"path":"apps/web/test/test-utils/jest-matrix-react.tsx","before":"100644 76150df4785aca27080bd1be6dd4543ae028b0cf","after":"100644 f9009b73f6d37c5939eb07d28ffe0496cf39c957"},
+    {"path":"apps/web/test/unit-tests/utils/DateUtils-test.ts","before":"100644 f677b4e044f2974797770f2481b7adc2252249e9","after":null},
+    {"path":"apps/web/test/unit-tests/utils/ErrorUtils-test.ts","before":"100644 170a639af31ce3745c2115b11fb5b7f5672564ff","after":null},
+    {"path":"apps/web/test/unit-tests/utils/EventUtils-test.ts","before":"100644 fc5648e7f0cd7dc81f646c5076a44e1ce9085372","after":null},
+    {"path":"apps/web/test/unit-tests/utils/FileUtils-test.ts","before":"100644 68e0c3ae06b111357206007188b783b2deae9dcd","after":null},
+    {"path":"apps/web/test/unit-tests/utils/__snapshots__/ErrorUtils-test.ts.snap","before":"100644 6c8cc750b82163e665e89588ab637a1b164a8d18","after":null},
+    {"path":"apps/web/test/unit-tests/utils/leave-behaviour-test.ts","before":"100644 334e518e5f92189edc701c0b775468478200d02e","after":null},
+    {"path":"apps/web/test/viewmodels/room/WidgetPip-test.ts","before":"100644 714a61ad399ef4086a38007c5df75391c4234410","after":null}
+  ]
+},
+{
+  "repo": "truvhq/demo-apps",
+  "number": 27,
+  "url": "https://github.com/truvhq/demo-apps/pull/27",
+  "title": "Remove unused refresh order endpoint and related tests",
+  "merged": true,
+  "license": "MIT",
+  "baseTip": "9bd908e18dd3c990f61b0bdcd1203b17162bd64b",
+  "mergeBase": "9bd908e18dd3c990f61b0bdcd1203b17162bd64b",
+  "head": "c22b314665b82049626612a272b7303140e564a1",
+  "githubChangedFiles": 5,
+  "renames": [],
+  "files": [
+    {"path":"server/routes/orders.js","before":"100644 a6e2a283f90a60c792ebdeb23facea0e10e001e7","after":"100644 81b61a5161d5c09160f5fdf2d07fd596edc7a8d3"},
+    {"path":"server/truv.js","before":"100644 da32f5906b222e816df81b6323246b50e945cd2f","after":"100644 c13cf8f7f1c089a40ca5bc16885ce1e67297ff68"},
+    {"path":"tests/helpers/mock-factories.test.js","before":"100644 b3efeee1f764395429ae04a22aa74114b6e78c17","after":"100644 8039b9821d7b7355267aaf0b2392e37b37e6ac94"},
+    {"path":"tests/helpers/mock-truv.js","before":"100644 232198934bd4479dafbf4107ae1c0fc35024bf6e","after":"100644 07f2301fece6246681e97035d43dbc265436b3a9"},
+    {"path":"tests/server/routes/orders.test.js","before":"100644 887042d5eec6161b25e47d03b4858cd170d140a2","after":"100644 b74c5bcc6263d40918a698f6e2903bc93cf24c33"}
+  ]
+},
+{
+  "repo": "opensearch-project/dashboards-investigation",
+  "number": 393,
+  "url": "https://github.com/opensearch-project/dashboards-investigation/pull/393",
+  "title": "test: refactor plugin tests to instantiate InvestigationPlugin directly",
+  "merged": true,
+  "license": "Apache-2.0",
+  "baseTip": "9a021d8911d6a44f5e898bd0b3d7ecda7c6cec0b",
+  "mergeBase": "9a021d8911d6a44f5e898bd0b3d7ecda7c6cec0b",
+  "head": "a5f0aa6c5a144db6b7f0aba9b9046b5861ed8862",
+  "githubChangedFiles": 1,
+  "renames": [],
+  "files": [
+    {"path":"public/plugin.test.tsx","before":"100644 5b845be6b6bee792ef076d04ec72ee90710fb81e","after":"100644 19f8ab90802543e5ad6a82d01103c126e668b470"}
+  ]
+},
+{
+  "repo": "haihire/lomoa",
+  "number": 21,
+  "url": "https://github.com/haihire/lomoa/pull/21",
+  "title": "chore(client): remove deprecated StreamerList component and tests",
+  "merged": true,
+  "license": null,
+  "baseTip": "10f829962aeeb5fe8c4a4252fd69b8be1ac16367",
+  "mergeBase": "10f829962aeeb5fe8c4a4252fd69b8be1ac16367",
+  "head": "2eca24792c5f914677ec073536211af63c094295",
+  "githubChangedFiles": 11,
+  "renames": [
+    ["HARNESS.md","docs/HARNESS.md"],
+    ["record.md","docs/record.md"],
+    ["technicalRead/ES6문제.md","docs/technicalRead/ES6문제.md"],
+    ["기획.md","docs/기획.md"]
+  ],
+  "files": [
+    {"path":".github/copilot-instructions.md","before":"100644 923dd8877692d135abbb85a08e8481019c77c4eb","after":"100644 98b4f5d4e9e26f3d9d823de4dfda23feb13f7f9b"},
+    {"path":"HARNESS.md","before":"100644 29fbf05a266bd94d038279c8bc0bb84a061752d4","after":null},
+    {"path":"client/components/streamers/StreamerList.test.tsx","before":"100644 7ca13c564ccddcd022c1e3e321df4aaf107658e9","after":null},
+    {"path":"client/components/streamers/StreamerList.tsx","before":"100644 9e1b3d99b3d2d49bebaf2415654650d2cc1df0d1","after":null},
+    {"path":"context/INDEX.md","before":"100644 40f03520af28a9092283d73ead6a20d9d4daeeaf","after":"100644 f0b536837643af6f5190f41e027571914f91c86d"},
+    {"path":"context/db-schema.md","before":"100644 b61231a473500c0ea0487db3c382d97bf0d3fb1b","after":"100644 2307b4fee174488fd1a2a30cd2c0c5505bd62152"},
+    {"path":"context/folder-structure.md","before":"100644 7b462018599a7c7d977804c71fae24cf3223fa35","after":"100644 15a69b8f9baef0b04d69be912d99feca2db0272b"},
+    {"path":"docs/HARNESS.md","before":null,"after":"100644 be82947faf1b3704c408255cb593e8f688bde05c"},
+    {"path":"docs/record.md","before":null,"after":"100644 bb00cdce52b35d18c7e1e524c53e4ed038abad61"},
+    {"path":"docs/technicalRead/ES6문제.md","before":null,"after":"100644 5fcd58317e450ce5a8ed8236e4d974d56ccc03d0"},
+    {"path":"docs/기획.md","before":null,"after":"100644 3de0d62becc101b3bfcc6c43ca7017fdb908731a"},
+    {"path":"record.md","before":"100644 bb00cdce52b35d18c7e1e524c53e4ed038abad61","after":null},
+    {"path":"scripts/dump-db.js","before":"100644 b981f2c8e204de0082fae4e13ed29d0934bf0a85","after":"100644 2df75a205b276c7cba68716dcc7b43cf6839988b"},
+    {"path":"technicalRead/ES6문제.md","before":"100644 5fcd58317e450ce5a8ed8236e4d974d56ccc03d0","after":null},
+    {"path":"기획.md","before":"100644 3de0d62becc101b3bfcc6c43ca7017fdb908731a","after":null}
+  ]
+},
+{
+  "repo": "web-infra-dev/midscene",
+  "number": 2536,
+  "url": "https://github.com/web-infra-dev/midscene/pull/2536",
+  "title": "Rename report-tool 'merge' action to 'merge-html' and update docs/tests",
+  "merged": true,
+  "license": "MIT",
+  "baseTip": "dd8910ad42332fd033a18f82d8350d2173ae93e2",
+  "mergeBase": "dd8910ad42332fd033a18f82d8350d2173ae93e2",
+  "head": "f0746e1bc239475f28a13789dc18f7826b5bcc27",
+  "githubChangedFiles": 4,
+  "renames": [],
+  "files": [
+    {"path":"apps/site/docs/en/consume-report-file.md","before":"100644 91cddc8fe3b48e5f71349a64ea0e34c5bac33c3a","after":"100644 263443130723502e46b4da8c8958223a70e07929"},
+    {"path":"apps/site/docs/zh/consume-report-file.md","before":"100644 920db4a066b99039a783ce6ec330b3052c8668e7","after":"100644 331c019179c04a96cab7bd05330b22cab793c68b"},
+    {"path":"packages/core/src/report-cli.ts","before":"100644 d52f38bf70a40f991052c4b24dc32543423be725","after":"100644 2950621d069cbc933075bcd0a1e0c28abb3c9df8"},
+    {"path":"packages/core/tests/unit-test/report-cli.test.ts","before":"100644 5d2bb300456c1342dc7d6ac9c5cde35601cf55bd","after":"100644 36b285e882b9a6c901e7921001dc1c2a502254b2"}
+  ]
+}
+]
+}
