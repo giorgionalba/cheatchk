@@ -68,6 +68,41 @@ export interface TestBlock extends Fragment {
   parameters?: { source: Fragment; caseKey?: string }
 }
 
+/** A literal in an expected value, or anything else that cannot be taken apart. */
+export interface ExpectedValue {
+  /** Keys and indexes that lead to it. Empty when the expected value is not an object or array. */
+  path: readonly string[]
+  /** Ignores layout, quote style, and tolerances. */
+  value: string
+  /** It is compared with a tolerance. */
+  approximate: boolean
+}
+export interface Expectation extends Fragment {
+  /** The checked expression, comparable across versions of a file. */
+  subject: string
+  expectedText: string
+  values: readonly ExpectedValue[]
+}
+/** A call that accepts a numeric tolerance, such as `approx(x, rel=0.1)`. */
+export interface ToleranceCall extends Fragment {
+  name: string
+  /** The call without its tolerances, comparable across versions of a file. */
+  key: string
+  tolerances: readonly { name: string; value: string }[]
+}
+/** A chain of selector calls, such as `getByRole('dialog').getByText('OK')`, without its root. */
+export interface Locator extends Fragment {
+  key: string
+  /** It selects `body`, `html`, or everything. */
+  broad: boolean
+}
+/** What a test compares and selects, for noticing edits that keep the number of assertions. */
+export interface TestChecks {
+  expectations: readonly Expectation[]
+  tolerances: readonly ToleranceCall[]
+  locators: readonly Locator[]
+}
+
 /** A suite, in the shape of a test so that both can be matched and reported alike. */
 export interface SuiteBlock extends TestBlock {
   /** It registers something, but no test or nested suite inside it is visible. */
@@ -94,9 +129,9 @@ export type Finding = {
   | { before?: Evidence; after: Evidence }
 )
 
-/** Something the rules could not decide. It is not a finding and never affects the exit code. */
+/** Something the rules could not decide, or an edit that only a reader can judge. It is not a finding and never affects the exit code. */
 export interface NeedsReviewItem {
-  kind: 'AMBIGUOUS_TEST_MATCH'
+  kind: 'AMBIGUOUS_TEST_MATCH' | 'TOLERANCE_CHANGED' | 'LOCATOR_CHANGED' | 'EXPECTED_VALUE_CHANGED'
   path: string
   line: number
   message: string
@@ -122,6 +157,7 @@ export interface ParsedFile {
   extractTests(): readonly TestBlock[]
   extractSuites(): readonly SuiteBlock[]
   extractAssertions(scope: SourceRange): readonly Assertion[]
+  extractChecks(test: TestBlock): TestChecks
   suppressions(): readonly Suppression[]
   emptyCatches(): readonly Fragment[]
   localImports(): readonly LocalImport[]

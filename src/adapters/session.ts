@@ -1,3 +1,4 @@
+import { checks } from './checks.js'
 import { localHelpers } from './local-helpers.js'
 import type { Node } from 'web-tree-sitter'
 import type { Assertion, Grammar, LocalImport, ParsedFile, Position, SourceFile, SourceRange, SuiteBlock, Suppression, TestBlock } from '../types.js'
@@ -67,6 +68,7 @@ export async function session(file: SourceFile, spec: Grammar, queries: Queries)
     extractTests: () => localHelpers(root(), queries.tests(root(), extractAssertions), extractAssertions),
     extractSuites: () => queries.suites?.(root()) ?? [],
     extractAssertions,
+    extractChecks: test => checks(root(), test),
     suppressions: () => suppressions(root(), queries.directive),
     emptyCatches: () => queries.catches(root()).map(fragment),
     localImports: () => queries.imports(root()),

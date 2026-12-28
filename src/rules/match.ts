@@ -1,9 +1,11 @@
-import type { TestBlock } from '../types.js'
+import type { TestBlock, TestChecks } from '../types.js'
 
 export interface LocatedTest {
   path: string
   language: string
   test: TestBlock
+  /** Absent for suites. */
+  checks?: TestChecks
 }
 
 export interface TestDiff {

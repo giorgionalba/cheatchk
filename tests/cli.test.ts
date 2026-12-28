@@ -185,6 +185,22 @@ it('never fails because of a similarity tie', () => {
     findings: [], needsReview: [{ kind: 'AMBIGUOUS_TEST_MATCH', path: file, line: 1 }] })
 })
 
+it('never fails because of edited tolerances, locators, or expected values', () => {
+  repo()
+  const source = (digits: number, selector: string, total: number) => `test('sample', () => {
+  expect(ratio).toBeCloseTo(0.3, ${digits})\n  expect(page.locator('${selector}')).toBeVisible()\n  expect(total).toBe(${total})\n})\n`
+  writeFileSync(join(cwd, file), source(5, '#total', 5))
+  git('commit', '-qam', 'three checks')
+  writeFileSync(join(cwd, file), source(1, 'body', 6))
+  for (const level of ['error', 'warning']) {
+    const { findings, needsReview, summary } = JSON.parse(cli(0, '--format=json', '--fail-on', level))
+    expect(findings).toEqual([])
+    expect(summary).toEqual({ errors: 0, warnings: 0 })
+    expect(needsReview.map((item: { kind: string; line: number }) => [item.kind, item.line])).toEqual([
+      ['TOLERANCE_CHANGED', 2], ['LOCATOR_CHANGED', 3], ['EXPECTED_VALUE_CHANGED', 4]])
+  }
+})
+
 it('includes an empty needsReview list and names a surviving module outside the diff', () => {
   repo()
   expect(JSON.parse(cli(0, '--format=json')).needsReview).toEqual([])
