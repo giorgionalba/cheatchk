@@ -28,6 +28,18 @@ const expected = [
   'test_d.py:1 error ASSERTS_REMOVED',
 ]
 
+// npm rewrites a manifest it dislikes and only warns, for instance dropping the command.
+function checkPublishManifest() {
+  // Not npm(): this must stay a dry run. Its exit status is ignored, as it may fail when logged out.
+  const { stdout, stderr } = spawnSync('npm', ['publish', '--dry-run', '--ignore-scripts', '--loglevel=notice'],
+    { cwd: root, encoding: 'utf8' })
+  const output = `${stdout}${stderr}`
+  assert.match(output, /cheatchk@/, `npm publish --dry-run did not run:\n${output}`)
+  const complaints = output.split('\n')
+    .filter(line => /auto-corrected|npm pkg fix|errors corrected|bin\[|No bin file found/i.test(line))
+  assert.deepEqual(complaints, [], 'npm publish would rewrite or reject package.json')
+}
+
 function checkTarball({ files }) {
   const built = readdirSync(join(root, 'src'), { recursive: true, encoding: 'utf8' })
     .filter(path => path.endsWith('.ts'))
@@ -41,9 +53,10 @@ function checkTarball({ files }) {
 
 function checkInstalled() {
   const installed = join(app, 'node_modules', 'cheatchk')
-  const { version, engines, repository, homepage, bugs } = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'))
+  const { version, bin, engines, repository, homepage, bugs } = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'))
   const url = 'https://github.com/giorgionalba/cheatchk'
-  assert.deepEqual({ engines, repository, homepage, bugs }, {
+  assert.deepEqual({ bin, engines, repository, homepage, bugs }, {
+    bin: { cheatchk: 'dist/cli.js' },
     engines: { node: '>=20.1.0' },
     repository: { type: 'git', url: `git+${url}.git` },
     homepage: `${url}#readme`,
@@ -77,6 +90,7 @@ try {
   // npm 12 prints an object keyed by package name; earlier versions print an array.
   const [packed] = Object.values(JSON.parse(npm(root, 'pack', '--json', '--pack-destination', temp)))
   checkTarball(packed)
+  checkPublishManifest()
   writeFileSync(join(app, 'package.json'), '{ "private": true }\n')
   // Grammars are WASM, so no install script (native build) may be needed.
   npm(app, 'install', join(temp, packed.filename), '--omit=dev', '--ignore-scripts', '--prefer-offline', '--no-audit', '--no-fund')
