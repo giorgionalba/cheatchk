@@ -23,7 +23,9 @@ For example, someone skips one test and deletes another:
 
 ```text
 tests/math.test.ts:5 error SKIP_ADDED Added skip to math > adds two numbers
+  hint: Run the test without the skip and confirm it is not hiding a failure.
 tests/math.test.ts:9 error TEST_DELETED Deleted test: math > divides two numbers
+  hint: Check whether the deleted test covered src/math.ts: imported by the old test file and still present. If so, confirm another test covers that behavior.
 2 errors, 0 warnings, 0 Git warnings
 ```
 

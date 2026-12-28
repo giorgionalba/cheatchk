@@ -8,6 +8,8 @@ export interface DiffResult {
   root: string
   files: readonly FileDiff[]
   warnings: readonly GitWarning[]
+  /** Whether a regular file exists at a repository path in the new version. */
+  exists(path: string): boolean
 }
 
 const maxBuffer = 64 * 1024 * 1024
@@ -172,6 +174,15 @@ function diskEntry(root: string, path: string): Entry | undefined {
   return undefined
 }
 
+function isFile(root: string, path: string) {
+  try {
+    return diskEntry(root, path)?.mode.startsWith('100') ?? false
+  } catch {
+    // For example, a path too long for the file system.
+    return false
+  }
+}
+
 function snapshot(root: string, path: string, entry: Entry | undefined, origin: Origin): FileSnapshot {
   if (!entry) return { origin: { kind: 'empty' }, exists: false, binary: false }
   const context = 'Cannot read ' + path + ' from ' + origin.kind
@@ -240,5 +251,7 @@ export function readDiff(cwd: string, mode: DiffMode = { kind: 'working' }): Dif
       warnings.push({ path, message: 'Content is not valid UTF-8' })
     }
   }
-  return { root, files, warnings }
+  const exists = (path: string) => staged
+    ? index.get(path)?.mode.startsWith('100') ?? false : isFile(root, path)
+  return { root, files, warnings, exists }
 }

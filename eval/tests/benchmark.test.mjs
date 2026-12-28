@@ -60,8 +60,18 @@ it('keeps Phase 2 fields, drops quoted source, and reports missing support as nu
   const { findings } = interpret([cliRun(0, report), cliRun(1, report)])
   expect(findings).toEqual([finding('warning', 'a.test.ts', { needsReview: true, reviewHint: 'why' })])
   expect(reviewCounts([{ status: 'ok', positive: true, findings }]))
-    .toEqual({ findings: 1, prs: 1, positivePrs: 1, negativePrs: 0 })
+    .toEqual({ items: 1, prs: 1, positivePrs: 1, negativePrs: 0 })
   expect(reviewCounts([{ status: 'ok', positive: true, findings: [finding('error')] }])).toBeNull()
+})
+
+it('counts the needsReview list without treating it as a finding', () => {
+  const item = { kind: 'AMBIGUOUS_TEST_MATCH', path: 'a.test.ts', line: 1, message: 'm', reviewHint: 'why' }
+  const report = needsReview => ({ findings: [], needsReview, warnings: [] })
+  const [some, none] = [[item, item], []].map(list =>
+    ({ status: 'ok', positive: false, ...interpret([cliRun(0, report(list)), cliRun(0, report(list))]) }))
+  expect(some).toMatchObject({ flagged: { error: false, warning: false }, needsReview: [item, item] })
+  expect(reviewCounts([some, none])).toEqual({ items: 2, prs: 1, positivePrs: 0, negativePrs: 1 })
+  expect(reviewCounts([none])).toEqual({ items: 0, prs: 0, positivePrs: 0, negativePrs: 0 })
 })
 
 it('limits a case to its own files, under old and new names', () => {

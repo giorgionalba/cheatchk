@@ -86,11 +86,22 @@ export type Finding = {
   path: string
   line: number
   message: string
+  /** One line on what a person or agent should verify. */
+  reviewHint: string
   confidence?: number
 } & (
   | { before: Evidence; after?: Evidence }
   | { before?: Evidence; after: Evidence }
 )
+
+/** Something the rules could not decide. It is not a finding and never affects the exit code. */
+export interface NeedsReviewItem {
+  kind: 'AMBIGUOUS_TEST_MATCH'
+  path: string
+  line: number
+  message: string
+  reviewHint: string
+}
 
 export interface Grammar {
   packageName: string

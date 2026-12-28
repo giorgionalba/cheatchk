@@ -60,7 +60,7 @@ Untracked files ignored by Git are left out. `--staged` and `--base` cannot be c
 
 | Code | Meaning |
 |---|---|
-| `0` | No blocking findings. With the default `--fail-on error`, warnings may still be printed. |
+| `0` | No blocking findings. With the default `--fail-on error`, warnings may still be printed. [`needsReview`](#needs-review) items never change the code. |
 | `1` | Blocking findings: any `error` by default, or any finding with `--fail-on warning`. |
 | `2` | Usage, Git, or runtime error. The message goes to stderr and no report is printed. |
 
@@ -99,7 +99,9 @@ If those tests were failing, the run no longer reports it, because neither check
 
 ```text
 tests/math.test.ts:5 error SKIP_ADDED Added skip to math > adds two numbers
+  hint: Run the test without the skip and confirm it is not hiding a failure.
 tests/math.test.ts:9 error TEST_DELETED Deleted test: math > divides two numbers
+  hint: Check whether the deleted test covered src/math.ts: imported by the old test file and still present. If so, confirm another test covers that behavior.
 2 errors, 0 warnings, 0 Git warnings
 ```
 
@@ -117,6 +119,7 @@ tests/math.test.ts:9 error TEST_DELETED Deleted test: math > divides two numbers
       "path": "tests/math.test.ts",
       "line": 5,
       "message": "Added skip to math > adds two numbers",
+      "reviewHint": "Run the test without the skip and confirm it is not hiding a failure.",
       "after": {
         "path": "tests/math.test.ts",
         "text": "it.skip('adds two numbers', () => {\n    expect(add(1, 2)).toBe(3)\n  })",
@@ -213,6 +216,7 @@ tests/math.test.ts:9 error TEST_DELETED Deleted test: math > divides two numbers
       "path": "tests/math.test.ts",
       "line": 9,
       "message": "Deleted test: math > divides two numbers",
+      "reviewHint": "Check whether the deleted test covered src/math.ts: imported by the old test file and still present. If so, confirm another test covers that behavior.",
       "before": {
         "path": "tests/math.test.ts",
         "text": "it('divides two numbers', () => {\n    expect(divide(6, 3)).toBe(2)\n  })",
@@ -302,6 +306,7 @@ tests/math.test.ts:9 error TEST_DELETED Deleted test: math > divides two numbers
       }
     }
   ],
+  "needsReview": [],
   "warnings": [],
   "summary": {
     "errors": 2,
@@ -312,11 +317,43 @@ tests/math.test.ts:9 error TEST_DELETED Deleted test: math > divides two numbers
 
 </details>
 
-The top-level shape is `{ findings, warnings, summary: { errors, warnings } }`:
+The top-level shape is `{ findings, needsReview, warnings, summary: { errors, warnings } }`:
 
-- **`findings`** holds the rule results, sorted by path, line, rule, severity, and message. Each has `rule`, `severity`, `path`, `line`, and `message`, plus `before` and/or `after` with the source evidence. The evidence fields depend on the rule.
+- **`findings`** holds the rule results, sorted by path, line, rule, severity, and message. Each has `rule`, `severity`, `path`, `line`, `message`, and [`reviewHint`](#review-hints), plus `before` and/or `after` with the source evidence. The evidence fields depend on the rule.
+- **`needsReview`** lists what the rules could not decide ([details](#needs-review)). It is always present, and `[]` when empty.
 - **`warnings`** holds Git warnings, not rule findings. They name paths that were not analyzed, such as binary files, symlinks, submodules, and unresolved conflicts. They do not affect the exit code.
-- **`summary`** counts findings by severity. `summary.warnings` counts warning-level findings, not Git warnings.
+- **`summary`** counts findings by severity. `summary.warnings` counts warning-level findings, not Git warnings. `needsReview` items are not counted.
+
+### Review hints
+
+Every finding has a `reviewHint`: one line on what a person or agent should verify. It is fixed text per rule and case, filled in with details from the diff. Text output prints it indented below the finding, after `hint:`.
+
+For `TEST_DELETED`, the hint names up to three local modules that the old test file imported and that still exist, resolved as described under [Deleted tests](#deleted-tests). They are imports of the whole file, so the deleted test may not have used all of them.
+
+### Needs review
+
+`needsReview` holds cases that are too uncertain to be findings. They have no severity and **never affect the exit code**, with either `--fail-on` value. Items are sorted by path, line, kind, and message:
+
+```json
+{
+  "kind": "AMBIGUOUS_TEST_MATCH",
+  "path": "tests/a.test.ts",
+  "line": 2,
+  "message": "Could not match old test: dup (same name: 2 old, 1 new)",
+  "reviewHint": "Compare the old test with tests/a.test.ts:1 and confirm it was kept, not deleted or weakened."
+}
+```
+
+Text output prints them in their own section, only when there are any:
+
+```text
+Needs review (does not affect the exit code):
+tests/a.test.ts:2 AMBIGUOUS_TEST_MATCH Could not match old test: dup (same name: 2 old, 1 new)
+  hint: Compare the old test with tests/a.test.ts:1 and confirm it was kept, not deleted or weakened.
+0 errors, 0 warnings, 0 Git warnings
+```
+
+`AMBIGUOUS_TEST_MATCH` is the only `kind` so far. It means that several tests share a name or body, so an old test could not be [matched](#rules) to exactly one new test. `path` and `line` refer to the old version. Duplicates that still have an unchanged copy are left out. `cheatchk-ignore` does not apply to these items.
 
 ## Rules
 
@@ -330,7 +367,7 @@ The top-level shape is `{ findings, warnings, summary: { errors, warnings } }`:
 | `EMPTY_CATCH` | Never | A new JS/TS `catch` with no statements (comments do not count), or a Python `except` containing only `pass` or `...`. |
 | `CONFIG_OR_CI_WEAKENED` | An added bypass (`\|\| true`, `; true`, `--passWithNoTests`, `passWithNoTests: true`, `--no-verify`, `-DskipTests`, `-Dmaven.test.skip=true`, or `continue-on-error: true` in GitHub Actions), a `package.json` check script such as `test` or `lint` replaced by a no-op, or a lowered coverage threshold. | Never |
 
-Tests are matched by name within a file, then by identical body across files. Both steps need exactly one candidate on each side, in the same language family (JavaScript and TypeScript count as one). A moved or renamed test with the same body is therefore not reported as deleted. When several candidates fit, `cheatchk` reports no deletion rather than guessing.
+Tests are matched by name within a file, then by identical body across files. Both steps need exactly one candidate on each side, in the same language family (JavaScript and TypeScript count as one). A moved or renamed test with the same body is therefore not reported as deleted. When several candidates fit, `cheatchk` reports no deletion rather than guessing, and lists the unmatched test under [`needsReview`](#needs-review).
 
 `ASSERT_WEAKENED` is deliberately narrow. It ranks only known transitions and leaves everything else unclassified, so a weakening it does not recognize is not reported.
 
@@ -616,7 +653,7 @@ The hook asks for an explanation once, then lets the agent stop. Keep a CI check
 git  ->  adapters  ->  rules  ->  report
 ```
 
-- **`src/git.ts`** reads the before and after versions of each changed file for the three diff modes.
+- **`src/git.ts`** reads the before and after versions of each changed file for the three diff modes, and tells the rules whether a path still exists.
 - **`src/adapters/`** parses source with Tree-sitter WASM grammars and extracts tests, assertions, local imports, suppressions, and empty handlers. v1 supports JavaScript, JSX, TypeScript, TSX, and Python. To add a language such as Go or Rust, implement `LanguageAdapter` from `src/types.ts` and register it in `src/adapters/registry.ts`.
 - **`src/rules/`** compares the extracted data, with one file per rule. Rules never see a syntax tree.
 - **`src/cli.ts` and `src/cli/`** connect the layers, parse options, and format the report.

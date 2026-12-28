@@ -9,6 +9,7 @@ export function emptyCatch(path: string, before: readonly Fragment[], after: rea
   const old = group(before, header)
   return after.filter(f => !old.get(header(f))?.pop()).map(f => ({
     rule: 'EMPTY_CATCH', severity: 'warning', path, line: f.range.start.line,
-    message: 'Added an empty error handler', after: { path, ...f },
+    message: 'Added an empty error handler',
+    reviewHint: 'Confirm this error is safe to ignore. If not, handle, log, or rethrow it.', after: { path, ...f },
   }))
 }

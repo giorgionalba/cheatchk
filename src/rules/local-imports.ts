@@ -50,6 +50,17 @@ export function importCandidates(path: string, value: LocalImport): string[] {
     ? pythonCandidates(directory, value) : javascriptCandidates(directory, value.specifier)
 }
 
+/**
+ * The existing files that the imports in `path` refer to. JS/TS resolution stops at the first match,
+ * while one Python import can load a package and several of its submodules.
+ */
+export function survivingImports(path: string, imports: readonly LocalImport[], exists: (path: string) => boolean) {
+  return [...new Set(imports.flatMap(value => {
+    const found = importCandidates(path, value).filter(exists)
+    return value.language === 'python' ? found : found.slice(0, 1)
+  }))]
+}
+
 export function importsDeletedFile(path: string, imports: readonly LocalImport[], deleted: ReadonlySet<string>) {
   return imports.some(value => importCandidates(path, value).some(candidate => deleted.has(candidate)))
 }

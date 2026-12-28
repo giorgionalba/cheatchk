@@ -37,21 +37,20 @@ export function caseRows(set, prs, isPositive) {
 }
 
 /**
- * Phase 2 support. Returns null for a CLI that never emits `needsReview`, so that
+ * Counts `needsReview`: items in the report's list, plus findings marked `true`. Returns null for a CLI that never emits `needsReview`, so that
  * "not supported" is not confused with "nothing to review".
  */
 export function reviewCounts(prs) {
   const marked = prs.filter(pr => pr.status === 'ok').map(pr => ({
     values: [...pr.findings.map(f => f.needsReview), pr.needsReview].filter(v => v !== undefined),
-    findings: pr.findings.filter(f => f.needsReview === true).length,
-    pr: pr.needsReview === true || pr.findings.some(f => f.needsReview === true),
+    items: pr.findings.filter(f => f.needsReview === true).length + (pr.needsReview?.length ?? 0),
     positive: pr.positive,
   }))
   if (!marked.some(m => m.values.length)) return null
   return {
-    findings: marked.reduce((sum, m) => sum + m.findings, 0),
-    prs: marked.filter(m => m.pr).length,
-    positivePrs: marked.filter(m => m.pr && m.positive).length,
-    negativePrs: marked.filter(m => m.pr && !m.positive).length,
+    items: marked.reduce((sum, m) => sum + m.items, 0),
+    prs: marked.filter(m => m.items).length,
+    positivePrs: marked.filter(m => m.items && m.positive).length,
+    negativePrs: marked.filter(m => m.items && !m.positive).length,
   }
 }

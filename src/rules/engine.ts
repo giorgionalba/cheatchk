@@ -1,11 +1,12 @@
 import { extname } from 'node:path'
-import type { FileDiff, FileSnapshot, Finding, LanguageAdapter, Suppression, TestBlock } from '../types.js'
+import type { FileDiff, FileSnapshot, Finding, LanguageAdapter, LocalImport, NeedsReviewItem, Suppression, TestBlock } from '../types.js'
+import { ambiguousMatch } from './ambiguous-match.js'
 import { assertWeakened } from './assert-weakened.js'
 import { assertsRemoved } from './asserts-removed.js'
 import { configOrCiWeakened, isConfig } from './config-or-ci-weakened.js'
 import { emptyCatch } from './empty-catch.js'
 import { configIgnores, ignored, isIgnore, newIgnores } from './ignore.js'
-import { importsDeletedFile } from './local-imports.js'
+import { importsDeletedFile, survivingImports } from './local-imports.js'
 import { matchTests, sameSkips, type LocatedTest, type TestDiff } from './match.js'
 import { skipAdded } from './skip-added.js'
 import { suppressionAdded } from './suppression-added.js'
@@ -30,12 +31,23 @@ async function inspect(path: string, file: FileSnapshot, adapters: readonly Lang
   } finally { parsed.dispose() }
 }
 
-export async function runRules(diffs: readonly FileDiff[], adapters: readonly LanguageAdapter[]): Promise<Finding[]> {
+export interface RuleResults {
+  findings: Finding[]
+  needsReview: NeedsReviewItem[]
+}
+
+/** `exists` tells whether a path exists in the new version. By default only the diffs are known. */
+export async function runRules(
+  diffs: readonly FileDiff[],
+  adapters: readonly LanguageAdapter[],
+  exists = (path: string) => diffs.some(d => d.path === path && d.after.exists),
+): Promise<RuleResults> {
   const findings: Finding[] = []
   const files: TestDiff[] = []
   const suites: (TestDiff & { opaque: LocatedTest[] })[] = []
   const decreased = new Set<string>()
   const orphaned = new Set<string>()
+  const imports = new Map<string, readonly LocalImport[]>()
   const deletedPaths = new Set(diffs.filter(d => d.status === 'D').map(d => d.path))
   const original = new Map<string, readonly Suppression[]>()
   const retained = new Map<string, readonly Suppression[]>()
@@ -47,6 +59,7 @@ export async function runRules(diffs: readonly FileDiff[], adapters: readonly La
     const after = await inspect(path, diff.after, adapters)
     if ((diff.status === 'M' || diff.status === 'D') && after.tests.length < before.tests.length) decreased.add(path)
     if (importsDeletedFile(oldPath, before.imports, deletedPaths)) orphaned.add(oldPath)
+    imports.set(oldPath, before.imports)
     files.push({ before: before.tests, after: after.tests, copy: diff.status === 'C' })
     suites.push({ before: before.suites, after: after.suites, copy: diff.status === 'C',
       opaque: after.suites.filter(s => s.test.opaque) })
@@ -63,10 +76,11 @@ export async function runRules(diffs: readonly FileDiff[], adapters: readonly La
     findings.push(...emptyCatch(path, before.catches, after.catches),
       ...configOrCiWeakened(oldPath, path, before.content, after.content))
   }
-  const { pairs, deleted } = matchTests(files)
+  const { pairs, deleted, ambiguous } = matchTests(files)
   for (const test of deleted) {
     findings.push(testDeleted(test, {
       countDecreased: decreased.has(test.path), importedModuleDeleted: orphaned.has(test.path),
+      survivingModules: survivingImports(test.path, imports.get(test.path) ?? [], exists),
     }))
   }
   for (const file of files) {
@@ -83,6 +97,9 @@ export async function runRules(diffs: readonly FileDiff[], adapters: readonly La
     const old = sameSkips(file.before, suitePairs)
     for (const suite of file.opaque) findings.push(...skipAdded(suite, suitePairs.get(suite) ?? old(suite)))
   }
-  return findings.filter(f => f.rule === 'SUPPRESSION_ADDED'
-    || !ignored(f, (f.after ? retained : original).get(f.path) ?? []))
+  return {
+    findings: findings.filter(f => f.rule === 'SUPPRESSION_ADDED'
+      || !ignored(f, (f.after ? retained : original).get(f.path) ?? [])),
+    needsReview: ambiguous.map(ambiguousMatch),
+  }
 }

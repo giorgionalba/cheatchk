@@ -111,7 +111,10 @@ export function configOrCiWeakened(oldPath: string, path: string, before: string
       findings.push({ rule: 'CONFIG_OR_CI_WEAKENED', severity: 'error', path,
         line: change.evidence.range.start.line, after: change.evidence,
         ...(prior && { before: prior.evidence }), message: change.threshold === undefined
-          ? 'Added CI bypass: ' + key : `Lowered the ${key} threshold from ${prior?.threshold} to ${change.threshold}` })
+          ? 'Added CI bypass: ' + key : `Lowered the ${key} threshold from ${prior?.threshold} to ${change.threshold}`,
+        reviewHint: change.threshold === undefined
+          ? 'Confirm a failing check still fails the run: this change can hide its result.'
+          : `Find what lowered coverage below ${prior?.threshold} and confirm no needed test is missing.` })
     }
   }
   return findings

@@ -58,7 +58,7 @@ Work from inside the **target repository**, then pick one mode:
 - If you have already committed, use `--base`. The default mode compares with `HEAD`, so it does not see committed changes.
 - `--staged` and `--base` cannot be combined.
 - `--fail-on error` is the default. `--fail-on warning` also exits with `1` on warning-level findings.
-- Leave out `--format json` for one readable line per finding.
+- Leave out `--format json` for readable text: one line per finding, with its hint below.
 
 ## Exit codes
 
@@ -75,14 +75,15 @@ If the exit code is `1` but stdout has no JSON, `npx` or Node.js itself failed, 
 The output is a single line with this shape:
 
 ```text
-{ findings, warnings, summary: { errors, warnings } }
+{ findings, needsReview, warnings, summary: { errors, warnings } }
 ```
 
-- **`findings`**: rule results. Each has `rule`, `severity`, `path`, `line`, and `message`, plus `before` and/or `after` with source evidence.
+- **`findings`**: rule results. Each has `rule`, `severity`, `path`, `line`, `message`, and `reviewHint` (what to verify), plus `before` and/or `after` with source evidence.
+- **`needsReview`**: cases `cheatchk` could not decide, such as a test it could not match. Each has `kind`, `path`, `line`, `message`, and `reviewHint`. They never affect the exit code, so read them even when it is `0`.
 - **`warnings`**: Git warnings, **not** rule findings. They name paths that were not analyzed, such as binary files or submodules, and do not affect the exit code.
 - **`summary`**: finding counts. `summary.warnings` counts warning-level findings, not Git warnings.
 
-For `TEST_DELETED`, `line` refers to the old version of the file.
+For `TEST_DELETED` and `AMBIGUOUS_TEST_MATCH`, `line` refers to the old version of the file.
 
 ## Rules
 
@@ -114,7 +115,8 @@ Include:
 
 1. The command you ran, its exit code, and the error and warning counts.
 2. Every finding, including warnings, with its severity, rule, `path:line`, and message, and one sentence on why it is legitimate, was reverted, or needs a decision.
-3. Any Git warnings, as paths that were not checked.
+3. Every `needsReview` item, with what you found when you followed its `reviewHint`.
+4. Any Git warnings, as paths that were not checked.
 
 Example:
 

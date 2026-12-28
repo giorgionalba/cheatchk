@@ -12,6 +12,10 @@ export function diff(path: string, before: string | null, after: string | null):
     mode: { kind: 'working' }, status: before === null ? 'A' : after === null ? 'D' : 'M' }
 }
 
-export function analyze(...files: FileDiff[]) {
-  return runRules(files, defaultAdapters())
+export async function analyze(...files: FileDiff[]) {
+  return (await runRules(files, defaultAdapters())).findings
+}
+
+export async function needsReview(...files: FileDiff[]) {
+  return (await runRules(files, defaultAdapters())).needsReview
 }
