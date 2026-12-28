@@ -13,7 +13,13 @@ Full details behind the [README](../README.md). Coding agents should start with 
 
 ## Install
 
-Running the CLI requires Git and Node.js 20.1 or later. Working on `cheatchk` itself needs a newer Node.js, because the test runner does ([Development](#development)). Avoid Node.js 20.0.0: the CLI occasionally hung on it in our checks, but not on 20.1.0 or the later 20.x releases we tried. `cheatchk` is not published to npm yet, so build it from source:
+Running the CLI requires Git and Node.js 20.1 or later. Working on `cheatchk` itself needs a newer Node.js, because the test runner does ([Development](#development)). Avoid Node.js 20.0.0: the CLI occasionally hung on it in our checks, but not on 20.1.0 or the later 20.x releases we tried.
+
+```sh
+npx -y cheatchk
+```
+
+`cheatchk` is not published to npm yet, so until then that command fails with a 404. Do not install a similarly named package. Build it from source instead:
 
 ```sh
 git clone https://github.com/giorgionalba/cheatchk.git /path/to/cheatchk
@@ -28,7 +34,7 @@ Then run it from inside the repository you want to check:
 node /path/to/cheatchk/dist/cli.js
 ```
 
-To get a `cheatchk` command on your `PATH`, run `npm link` once in the checkout after building. The examples below assume you did.
+To get a `cheatchk` command on your `PATH`, run `npm link` once in the checkout after building. The examples below assume you did. With `npx`, put `npx -y` in front of them.
 
 ## Usage
 
@@ -631,4 +637,7 @@ The test suite uses Vitest 5, which requires Node.js `^22.12.0 || ^24.0.0 || >=2
 npm run typecheck
 npm run build
 npm test
+npm run test:pack
 ```
+
+`npm run test:pack` checks what npm users get. It packs the tarball, installs it in a temporary directory outside the repository, and checks the findings of the installed command on JavaScript, TypeScript, TSX, and Python samples. It may need network access to install the runtime dependencies, which contain the WASM grammars. `prepublishOnly` runs all of these checks before `npm publish`.
