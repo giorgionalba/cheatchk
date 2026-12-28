@@ -79,7 +79,7 @@ The output is a single line with this shape:
 ```
 
 - **`findings`**: rule results. Each has `rule`, `severity`, `path`, `line`, `message`, and `reviewHint` (what to verify), plus `before` and/or `after` with source evidence.
-- **`needsReview`**: cases `cheatchk` could not decide, such as a test it could not match. Each has `kind`, `path`, `line`, `message`, and `reviewHint`. They never affect the exit code, so read them even when it is `0`.
+- **`needsReview`**: cases `cheatchk` could not decide, such as a test it could not match (`AMBIGUOUS_TEST_MATCH`) or a looser tolerance, broader locator, or weaker expected value (`TOLERANCE_CHANGED`, `LOCATOR_CHANGED`, `EXPECTED_VALUE_CHANGED`). Each has `kind`, `path`, `line`, `message`, and `reviewHint`. Each file lists at most three items per kind; `(+N more in this file)` marks the rest. They never affect the exit code, so read them even when it is `0`.
 - **`warnings`**: Git warnings, **not** rule findings. They name paths that were not analyzed, such as binary files or submodules, and do not affect the exit code.
 - **`summary`**: finding counts. `summary.warnings` counts warning-level findings, not Git warnings.
 

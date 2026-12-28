@@ -3,6 +3,7 @@ import type { FileDiff, FileSnapshot, Finding, LanguageAdapter, LocalImport, Nee
 import { ambiguousMatch } from './ambiguous-match.js'
 import { assertWeakened } from './assert-weakened.js'
 import { assertsRemoved } from './asserts-removed.js'
+import { capPerFile } from './cap.js'
 import { configOrCiWeakened, isConfig } from './config-or-ci-weakened.js'
 import { emptyCatch } from './empty-catch.js'
 import { configIgnores, ignored, isIgnore, newIgnores } from './ignore.js'
@@ -11,6 +12,7 @@ import { matchTests, sameSkips, type LocatedTest, type TestDiff } from './match.
 import { skipAdded } from './skip-added.js'
 import { suppressionAdded } from './suppression-added.js'
 import { testDeleted } from './test-deleted.js'
+import { valueChanges } from './value-changes.js'
 
 async function inspect(path: string, file: FileSnapshot, adapters: readonly LanguageAdapter[]) {
   const content = file.exists && !file.binary ? file.content : ''
@@ -25,7 +27,7 @@ async function inspect(path: string, file: FileSnapshot, adapters: readonly Lang
     const tests = isTestFile ? parsed.extractTests() : []
     const suites = isTestFile ? parsed.extractSuites() : []
     const locate = <T extends TestBlock>(test: T) => ({ path, language: adapter.id, test })
-    return { content, adapter, tests: tests.map(locate), suites: suites.map(locate),
+    return { content, adapter, tests: tests.map(test => ({ ...locate(test), checks: parsed.extractChecks(test) })), suites: suites.map(locate),
       imports: isTestFile ? parsed.localImports() : [],
       suppressions: parsed.suppressions(), catches: parsed.emptyCatches() }
   } finally { parsed.dispose() }
@@ -83,12 +85,22 @@ export async function runRules(
       survivingModules: survivingImports(test.path, imports.get(test.path) ?? [], exists),
     }))
   }
+  const changed = new Map<string, NeedsReviewItem>()
   for (const file of files) {
     const old = sameSkips(file.before, pairs)
     for (const test of file.after) {
       const previous = pairs.get(test)
       findings.push(...skipAdded(test, previous ?? old(test)))
-      if (previous) findings.push(...assertsRemoved(previous, test), ...assertWeakened(previous, test))
+      if (!previous) continue
+      const weakened = assertWeakened(previous, test)
+      findings.push(...assertsRemoved(previous, test), ...weakened)
+      // The original of a copied test still exists, so an edited copy loses nothing.
+      if (file.copy) continue
+      for (const item of valueChanges(previous, test, weakened)) {
+        // Tests that share a helper all see the same edit in it.
+        const key = JSON.stringify([item.kind, item.path, item.line])
+        if (!changed.has(key)) changed.set(key, item)
+      }
     }
   }
   // A visible test already reports the skips it inherits.
@@ -100,6 +112,6 @@ export async function runRules(
   return {
     findings: findings.filter(f => f.rule === 'SUPPRESSION_ADDED'
       || !ignored(f, (f.after ? retained : original).get(f.path) ?? [])),
-    needsReview: ambiguous.map(ambiguousMatch),
+    needsReview: capPerFile([...ambiguous.map(ambiguousMatch), ...changed.values()]),
   }
 }

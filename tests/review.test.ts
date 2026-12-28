@@ -57,6 +57,14 @@ it('emits a test that shares its name with others and cannot be paired', async (
   }])
 })
 
+it('caps ambiguous tests per file', async () => {
+  const pairs = ['a', 'b', 'c', 'd', 'e'].map(name => test(name, `assert(${name}1)`) + test(name, `assert(${name}2)`))
+  const items = await needsReview(diff('a.test.ts', pairs.join(''), pairs.map(pair => pair.split('\n')[0]).join('\n')))
+  expect(items.map(i => i.line)).toEqual([2, 4, 6])
+  expect(items[2]!.message).toBe('Could not match old test: c (same name: 2 old, 1 new) (+2 more in this file)')
+  expect(items[2]!.reviewHint).toMatch(/ Also review lines 8, 10\.$/)
+})
+
 it('emits tests that share a body and cannot be paired', async () => {
   const files = [
     diff('a.test.ts', test('one', 'assert(x)'), null), diff('b.test.ts', test('two', 'assert(x)'), null),
