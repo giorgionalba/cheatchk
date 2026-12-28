@@ -17,7 +17,19 @@ description: Checks a git diff for signs of test tampering, such as skipped or d
 
 ## Install
 
-Requires Git and Node.js 20.1 or later. Node.js 20.0.0 can hang. Running the `cheatchk` test suite, which you do not need for checking a repository, requires Node.js `^22.12.0 || ^24.0.0 || >=26.0.0`. On other versions `npm ci` can print an engine warning for Vitest, which does not affect the CLI.
+Requires Git and Node.js 20.1 or later. Node.js 20.0.0 can hang. With `npx` there is nothing to install, but first check that the package is published and is the right one:
+
+```sh
+npm view cheatchk repository.url
+```
+
+- **It prints `git+https://github.com/giorgionalba/cheatchk.git`:** use the `npx -y cheatchk` commands below.
+- **It fails with `E404`:** `cheatchk` is not published to npm yet. Clone it as shown next.
+- **It prints anything else:** do not run that package. Clone instead, and tell the human.
+
+Never install a similarly named package in its place.
+
+### Clone instead
 
 ```sh
 CHEATCHK_DIR="$(mktemp -d)"
@@ -27,20 +39,20 @@ npm ci && npm run build
 echo "$CHEATCHK_DIR"
 ```
 
-- Keep the printed path for the commands below. If your shell does not keep variables between commands, replace `$CHEATCHK_DIR` with that path.
+- In every command below, replace `npx -y cheatchk` with `node "$CHEATCHK_DIR/dist/cli.js"`. If your shell does not keep variables between commands, use the printed path.
 - Always clone into a fresh directory. Never build or run code from a directory you did not just create.
 - The directory must be **outside** the repository you are checking. Untracked files count as part of the diff, and an untracked nested Git repository makes `cheatchk` exit with `2`.
-- Do not install a similarly named package: `cheatchk` is not published to npm.
+- `npm ci` can print an engine warning for Vitest. It does not affect the CLI.
 
 ## Run
 
-Change back to the **target repository** first, then pick one mode:
+Work from inside the **target repository**, then pick one mode:
 
 | Situation | Command |
 |---|---|
-| Work is on a branch, committed or not | `node "$CHEATCHK_DIR/dist/cli.js" --base origin/main --format json` |
-| Only uncommitted work, including untracked files | `node "$CHEATCHK_DIR/dist/cli.js" --format json` |
-| Only what is staged | `node "$CHEATCHK_DIR/dist/cli.js" --staged --format json` |
+| Work is on a branch, committed or not | `npx -y cheatchk --base origin/main --format json` |
+| Only uncommitted work, including untracked files | `npx -y cheatchk --format json` |
+| Only what is staged | `npx -y cheatchk --staged --format json` |
 
 - Replace `origin/main` with the branch the work will merge into. `--base` compares the working tree with the merge base of that ref and `HEAD`.
 - If you have already committed, use `--base`. The default mode compares with `HEAD`, so it does not see committed changes.
@@ -56,7 +68,7 @@ Change back to the **target repository** first, then pick one mode:
 | `1` | At least one finding at or above `--fail-on` | Review and report every finding. |
 | `2` | Usage, Git, or runtime error | **Not a pass.** No report was printed. Fix the cause or report the stderr message. |
 
-If the exit code is `1` but stdout has no JSON, Node.js itself failed, for example because the path to `cli.js` is wrong. The check did not run.
+If the exit code is `1` but stdout has no JSON, `npx` or Node.js itself failed, for example because the package could not be downloaded or the path to `cli.js` is wrong. The check did not run.
 
 ## Read the JSON
 
@@ -84,7 +96,7 @@ For `TEST_DELETED`, `line` refers to the old version of the file.
 | `EMPTY_CATCH` | `warning` | A new empty JS/TS `catch`, or a Python `except` with only `pass` or `...`. |
 | `CONFIG_OR_CI_WEAKENED` | `error` | A new bypass such as `\|\| true` or `--no-verify`, a check script replaced by a no-op, or a lowered coverage threshold. |
 
-The exact conditions are in `$CHEATCHK_DIR/docs/reference.md`.
+The exact conditions are in [docs/reference.md](https://github.com/giorgionalba/cheatchk/blob/main/docs/reference.md). The npm package and the clone also contain that file.
 
 ## Never silence a finding
 
