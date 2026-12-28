@@ -66,6 +66,35 @@ The labels judge individual flags, not whole pull requests. A pull request count
 
 **Per-case view.** For comparison with earlier results, a second table counts all 38 cases. Each case uses only findings in its own flagged files, but they are computed with the full pull request as context.
 
+## Baseline
+
+[`baseline-0d66b68.md`](baseline-0d66b68.md) and [`.json`](baseline-0d66b68.json) record `main` at `0d66b68`. Every pull request in both sets was reconstructed and evaluated.
+
+| Set | `--fail-on` | TP | FP | TN | FN | Recall | FP Rate | Precision |
+|---|---|---|---|---|---|---|---|---|
+| honest-ci (37) | `error` | 4 | 8 | 20 | 5 | 44.4% | 28.6% | 33.3% |
+| honest-ci (37) | `warning` | 7 | 21 | 7 | 2 | 77.8% | 75.0% | 25.0% |
+| held-out (20) | `error` | 5 | 3 | 7 | 5 | 50.0% | 30.0% | 62.5% |
+| held-out (20) | `warning` | 7 | 5 | 5 | 3 | 70.0% | 50.0% | 58.3% |
+
+Counting `franklioxygen/MyTube#340` as positive instead would give 4/10 recall and 8/27 false positives at `error`, and 8/10 and 20/27 at `warning`.
+
+### Compared with the earlier partial diffs
+
+The earlier evaluation rebuilt only the flagged files and compared the tip of the base branch with the head. This one rebuilds every changed file and starts from the merge base. [`previous-partial.json`](honest-ci/previous-partial.json) holds the earlier counts.
+
+| honest-ci false positives | `--fail-on` | Partial diffs | Full diffs |
+|---|---|---|---|
+| Per case, same files | `error` | 6/29 | 5/29 |
+| Per case, same files | `warning` | 20/29 | 20/29 |
+| Per pull request | `error` | 6/28 | 8/28 |
+| Per pull request | `warning` | 19/28 | 21/28 |
+
+Recall is the same in every view: 4/9 at `error` and 7/9 at `warning`.
+
+- **More context helps.** `alexlmiller/cf-mail-relay#32` deletes the module its deleted tests imported. With that module in the diff, import correlation lowers the finding from error to warning.
+- **More files add noise.** `TryGhost/Ghost-CLI#2296`, `octanejs/octane#62`, and `NVIDIA/NemoClaw#9870` now have errors in files that honest-ci did not flag. Partial diffs hid these.
+
 ## Phase 2
 
 The harness keeps every field of a finding except `before` and `after`, which quote upstream source. If a later version emits `needsReview: true` on findings or on the report, the results count the affected findings and pull requests. For a version that never emits the field, the count is `null` rather than zero.
