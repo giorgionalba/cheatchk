@@ -76,7 +76,7 @@ export async function runRules(
     findings.push(...emptyCatch(path, before.catches, after.catches),
       ...configOrCiWeakened(oldPath, path, before.content, after.content))
   }
-  const { pairs, deleted, ambiguous } = matchTests(files)
+  const { pairs, deleted, ambiguous } = matchTests(files, { similar: true })
   for (const test of deleted) {
     findings.push(testDeleted(test, {
       countDecreased: decreased.has(test.path), importedModuleDeleted: orphaned.has(test.path),
@@ -92,7 +92,7 @@ export async function runRules(
     }
   }
   // A visible test already reports the skips it inherits.
-  const suitePairs = matchTests(suites).pairs
+  const suitePairs = matchTests(suites, { similar: false }).pairs
   for (const file of suites) {
     const old = sameSkips(file.before, suitePairs)
     for (const suite of file.opaque) findings.push(...skipAdded(suite, suitePairs.get(suite) ?? old(suite)))

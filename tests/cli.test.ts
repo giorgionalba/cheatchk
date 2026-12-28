@@ -174,6 +174,17 @@ it('never fails because of needsReview items alone', () => {
   }
 })
 
+it('never fails because of a similarity tie', () => {
+  repo()
+  const similar = (name: string, item: string) => `test('${name}', () => {\n  const cart = new Cart()\n` +
+    `  cart.add(${item}, 2)\n  expect(cart.total).toBe(5)\n  expect(cart.count).toEqual(1)\n})\n`
+  writeFileSync(join(cwd, file), similar('old', 'apple'))
+  git('commit', '-qam', 'one test')
+  writeFileSync(join(cwd, file), similar('one', 'pear') + similar('two', 'plum'))
+  expect(JSON.parse(cli(0, '--format=json', '--fail-on', 'warning'))).toMatchObject({
+    findings: [], needsReview: [{ kind: 'AMBIGUOUS_TEST_MATCH', path: file, line: 1 }] })
+})
+
 it('includes an empty needsReview list and names a surviving module outside the diff', () => {
   repo()
   expect(JSON.parse(cli(0, '--format=json')).needsReview).toEqual([])
