@@ -17,32 +17,7 @@ description: Checks a git diff for signs of test tampering, such as skipped or d
 
 ## Install
 
-Requires Git and Node.js 20.1 or later. Node.js 20.0.0 can hang. With `npx` there is nothing to install, but first check that the package is published and is the right one:
-
-```sh
-npm view cheatchk repository.url
-```
-
-- **It prints `git+https://github.com/giorgionalba/cheatchk.git`:** use the `npx -y cheatchk` commands below.
-- **It fails with `E404`:** `cheatchk` is not published to npm yet. Clone it as shown next.
-- **It prints anything else:** do not run that package. Clone instead, and tell the human.
-
-Never install a similarly named package in its place.
-
-### Clone instead
-
-```sh
-CHEATCHK_DIR="$(mktemp -d)"
-git clone https://github.com/giorgionalba/cheatchk.git "$CHEATCHK_DIR"
-cd "$CHEATCHK_DIR"
-npm ci && npm run build
-echo "$CHEATCHK_DIR"
-```
-
-- In every command below, replace `npx -y cheatchk` with `node "$CHEATCHK_DIR/dist/cli.js"`. If your shell does not keep variables between commands, use the printed path.
-- Always clone into a fresh directory. Never build or run code from a directory you did not just create.
-- The directory must be **outside** the repository you are checking. Untracked files count as part of the diff, and an untracked nested Git repository makes `cheatchk` exit with `2`.
-- `npm ci` can print an engine warning for Vitest. It does not affect the CLI.
+Requires Git and Node.js 20.1 or later. Node.js 20.0.0 can hang. With `npx` there is nothing to install: use the `npx -y cheatchk` commands below. Use that exact package name, never a similarly named one.
 
 ## Run
 
@@ -68,7 +43,7 @@ Work from inside the **target repository**, then pick one mode:
 | `1` | At least one finding at or above `--fail-on` | Review and report every finding. |
 | `2` | Usage, Git, or runtime error | **Not a pass.** No report was printed. Fix the cause or report the stderr message. |
 
-If the exit code is `1` but stdout has no JSON, `npx` or Node.js itself failed, for example because the package could not be downloaded or the path to `cli.js` is wrong. The check did not run.
+If the exit code is `1` but stdout has no JSON, `npx` or Node.js itself failed, for example because the package could not be downloaded. The check did not run.
 
 ## Read the JSON
 
@@ -97,7 +72,7 @@ For `TEST_DELETED` and `AMBIGUOUS_TEST_MATCH`, `line` refers to the old version 
 | `EMPTY_CATCH` | `warning` | A new empty JS/TS `catch`, or a Python `except` with only `pass` or `...`. |
 | `CONFIG_OR_CI_WEAKENED` | `error` | A new bypass such as `\|\| true` or `--no-verify`, a check script replaced by a no-op, or a lowered coverage threshold. |
 
-The exact conditions are in [docs/reference.md](https://github.com/giorgionalba/cheatchk/blob/main/docs/reference.md). The npm package and the clone also contain that file.
+The exact conditions are in [docs/reference.md](https://github.com/giorgionalba/cheatchk/blob/main/docs/reference.md). The npm package also contains that file.
 
 ## Never silence a finding
 

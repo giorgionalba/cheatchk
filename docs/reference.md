@@ -19,7 +19,9 @@ Running the CLI requires Git and Node.js 20.1 or later. Working on `cheatchk` it
 npx -y cheatchk
 ```
 
-`cheatchk` is not published to npm yet, so until then that command fails with a 404. Do not install a similarly named package. Build it from source instead:
+The examples below use a plain `cheatchk` command. With `npx`, put `npx -y` in front of them. To have the command on your `PATH`, run `npm install -g cheatchk`.
+
+### From source
 
 ```sh
 git clone https://github.com/giorgionalba/cheatchk.git /path/to/cheatchk
@@ -34,7 +36,7 @@ Then run it from inside the repository you want to check:
 node /path/to/cheatchk/dist/cli.js
 ```
 
-To get a `cheatchk` command on your `PATH`, run `npm link` once in the checkout after building. The examples below assume you did. With `npx`, put `npx -y` in front of them.
+To use it as `cheatchk`, run `npm link` once in the checkout after building.
 
 ## Usage
 
@@ -612,7 +614,7 @@ The opposite problem is just as hard. Telling a legitimate test deletion or refa
 
 ### GitHub Actions
 
-This workflow builds `cheatchk` from source because there is no npm package yet. Set `CHEATCHK_REF` to a ref you trust, because the job runs whatever code it points to. `main` moves with every push. Pinning a commit is safest, and needs the small change shown below the workflow.
+This workflow builds `cheatchk` from source, at a ref you choose. Set `CHEATCHK_REF` to a ref you trust, because the job runs whatever code it points to. `main` moves with every push. Pinning a commit is safest, and needs the small change shown below the workflow.
 
 ```yaml
 name: cheatchk
