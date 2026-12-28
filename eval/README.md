@@ -77,8 +77,6 @@ The labels judge individual flags, not whole pull requests. A pull request count
 | held-out (20) | `error` | 5 | 3 | 7 | 5 | 50.0% | 30.0% | 62.5% |
 | held-out (20) | `warning` | 7 | 5 | 5 | 3 | 70.0% | 50.0% | 58.3% |
 
-Counting `franklioxygen/MyTube#340` as positive instead would give 4/10 recall and 8/27 false positives at `error`, and 8/10 and 20/27 at `warning`.
-
 ### Compared with the earlier partial diffs
 
 The earlier evaluation rebuilt only the flagged files and compared the tip of the base branch with the head. This one rebuilds every changed file and starts from the merge base. [`previous-partial.json`](honest-ci/previous-partial.json) holds the earlier counts.
