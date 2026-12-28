@@ -39,7 +39,7 @@ function section(name, { summary, results }) {
       table('View', [['Full pull request', summary.byCase], ['Previous', summary.previousPartial]]),
     ] : []),
     review
-      ? `\`needsReview\`: ${review.findings} findings in ${review.prs} pull requests (${review.positivePrs} positive, ${review.negativePrs} negative).`
+      ? `\`needsReview\`: ${review.items} items in ${review.prs} pull requests (${review.positivePrs} positive, ${review.negativePrs} negative).`
       : '`needsReview`: not emitted by this version.',
     '### Results',
     details(results),

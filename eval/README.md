@@ -93,9 +93,9 @@ Recall is the same in every view: 4/9 at `error` and 7/9 at `warning`.
 - **More context helps.** `alexlmiller/cf-mail-relay#32` deletes the module its deleted tests imported. With that module in the diff, import correlation lowers the finding from error to warning.
 - **More files add noise.** `TryGhost/Ghost-CLI#2296`, `octanejs/octane#62`, and `NVIDIA/NemoClaw#9870` now have errors in files that honest-ci did not flag. Partial diffs hid these.
 
-## Phase 2
+## `needsReview`
 
-The harness keeps every field of a finding except `before` and `after`, which quote upstream source. If a later version emits `needsReview: true` on findings or on the report, the results count the affected findings and pull requests. For a version that never emits the field, the count is `null` rather than zero.
+The harness keeps every field of a finding except `before` and `after`, which quote upstream source. The results count the items in the report's `needsReview` list and the pull requests that have any. They do not affect any rate. For a version that never emits the field, the count is `null` rather than zero.
 
 ## Maintain it
 

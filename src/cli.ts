@@ -11,8 +11,8 @@ async function main() {
   if (args.help) return console.log(help)
   if (args.version) return console.log(createRequire(import.meta.url)('../package.json').version)
 
-  const { files, warnings } = readDiff(process.cwd(), args.mode)
-  const result = report(await runRules(files, defaultAdapters()), warnings)
+  const { files, warnings, exists } = readDiff(process.cwd(), args.mode)
+  const result = report(await runRules(files, defaultAdapters(), exists), warnings)
   console.log(args.format === 'json' ? JSON.stringify(result) : human(result))
   if (result.summary.errors || (args.failOn === 'warning' && result.summary.warnings)) {
     process.exitCode = 1

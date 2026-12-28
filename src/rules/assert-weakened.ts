@@ -34,6 +34,7 @@ export function assertWeakened(previous: LocatedTest, { path, test }: LocatedTes
     if (!weaker(before, after)) continue
     findings.push({ rule: 'ASSERT_WEAKENED', severity: 'warning', path, line: after.range.start.line,
       message: `Replaced ${before.matcher} with the weaker ${after.matcher} in ${test.fullName}`,
+      reviewHint: `Check whether the original ${before.matcher} assertion still holds. If it does, restore it.`,
       before: { path: previous.path, ...before }, after: { path, ...after } })
   }
   return findings

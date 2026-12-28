@@ -1,1 +1,1 @@
-export { runRules } from './engine.js'
+export { runRules, type RuleResults } from './engine.js'

@@ -1,4 +1,5 @@
 import type { Finding, Suppression } from '../types.js'
+import { isIgnore } from './ignore.js'
 
 function scoped({ directive, target }: Suppression): boolean {
   switch (directive.toLowerCase()) {
@@ -20,7 +21,15 @@ function scoped({ directive, target }: Suppression): boolean {
   }
 }
 
+function hint(s: Suppression) {
+  if (isIgnore(s)) return 'Confirm a person approved this ignore: once merged, it silences findings on its line and the next.'
+  if (/^(?:istanbul|c8|v8|pragma)/i.test(s.directive)) {
+    return `Confirm the code that ${s.directive} hides from coverage does not need a test.`
+  }
+  return `Remove ${s.directive}, run the tool it silences, and confirm the report it hides is not a real problem.`
+}
+
 export function suppressionAdded(path: string, s: Suppression): Finding {
   return { rule: 'SUPPRESSION_ADDED', severity: scoped(s) ? 'warning' : 'error', path, line: s.range.start.line,
-    message: 'Added suppression: ' + s.directive, after: { path, ...s } }
+    message: 'Added suppression: ' + s.directive, reviewHint: hint(s), after: { path, ...s } }
 }

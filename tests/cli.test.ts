@@ -159,3 +159,34 @@ it.each([
 it('reports repository errors on stderr even in JSON mode', () => {
   expect(cli(2, '--format=json')).toContain('The directory is outside a Git working tree')
 })
+
+it('never fails because of needsReview items alone', () => {
+  repo()
+  const dup = (value: string) => `test('dup', () => expect(${value}).toBe(1))\n`
+  writeFileSync(join(cwd, file), dup('a') + dup('b'))
+  git('commit', '-qam', 'duplicates')
+  writeFileSync(join(cwd, file), dup('a'))
+  for (const threshold of ['error', 'warning']) {
+    const text = cli(0, '--fail-on', threshold)
+    expect(text).toMatch(/^Needs review .*\nsample\.test\.js:2 AMBIGUOUS_TEST_MATCH .*\n  hint: .*\n0 errors, 0 warnings/)
+    expect(JSON.parse(cli(0, '--format=json', '--fail-on', threshold))).toMatchObject({
+      findings: [], needsReview: [{ kind: 'AMBIGUOUS_TEST_MATCH', path: file, line: 2 }], summary: { errors: 0, warnings: 0 } })
+  }
+})
+
+it('includes an empty needsReview list and names a surviving module outside the diff', () => {
+  repo()
+  expect(JSON.parse(cli(0, '--format=json')).needsReview).toEqual([])
+  writeFileSync(join(cwd, 'sample.js'), 'export const sample = true\n')
+  writeFileSync(join(cwd, file), "import { sample } from './sample'\n" + test)
+  git('add', '.')
+  git('commit', '-qm', 'import')
+  git('rm', '-q', file)
+  for (const args of [[], ['--staged']]) {
+    expect(cli(1, ...args)).toMatch(/error TEST_DELETED .*\n  hint: .*covered sample\.js: imported/)
+  }
+  // Only the working tree has lost the module.
+  rmSync(join(cwd, 'sample.js'))
+  expect(cli(0)).not.toContain('covered sample.js')
+  expect(cli(1, '--staged')).toContain('covered sample.js')
+})
