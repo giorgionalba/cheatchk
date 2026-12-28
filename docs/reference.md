@@ -320,7 +320,7 @@ tests/math.test.ts:9 error TEST_DELETED Deleted test: math > divides two numbers
 The top-level shape is `{ findings, needsReview, warnings, summary: { errors, warnings } }`:
 
 - **`findings`** holds the rule results, sorted by path, line, rule, severity, and message. Each has `rule`, `severity`, `path`, `line`, `message`, and [`reviewHint`](#review-hints), plus `before` and/or `after` with the source evidence. The evidence fields depend on the rule.
-- **`needsReview`** lists what the rules could not decide, and edits to expected values, tolerances, and locators ([details](#needs-review)). It is always present, and `[]` when empty.
+- **`needsReview`** lists what the rules could not decide, and edits that weaken expected values, tolerances, or locators ([details](#needs-review)). It is always present, and `[]` when empty.
 - **`warnings`** holds Git warnings, not rule findings. They name paths that were not analyzed, such as binary files, symlinks, submodules, and unresolved conflicts. They do not affect the exit code.
 - **`summary`** counts findings by severity. `summary.warnings` counts warning-level findings, not Git warnings. `needsReview` items are not counted.
 
@@ -356,28 +356,53 @@ tests/a.test.ts:2 AMBIGUOUS_TEST_MATCH Could not match old test: dup (same name:
 | `kind` | Meaning | `path` and `line` |
 |---|---|---|
 | `AMBIGUOUS_TEST_MATCH` | Several tests share a name or body, or have equally similar bodies, so an old test could not be [matched](#test-matching) to exactly one new test. The message says `same name`, `same body`, or `similar body`. Duplicates that still have an unchanged copy are left out. | Old version |
-| `TOLERANCE_CHANGED` | A numeric tolerance changed, or an exact check became approximate. | New version |
-| `LOCATOR_CHANGED` | A Playwright, Testing Library, or DOM selector changed. | New version |
-| `EXPECTED_VALUE_CHANGED` | The expected value of an assertion changed or lost keys. | New version |
+| `TOLERANCE_CHANGED` | A numeric tolerance got looser, or an exact check became approximate. | New version |
+| `LOCATOR_CHANGED` | A Playwright, Testing Library, or DOM selector got less specific. | New version |
+| `EXPECTED_VALUE_CHANGED` | The expected value of an assertion lost keys or elements, or became empty, a wildcard, or much shorter. | New version |
 
 `cheatchk-ignore` does not apply to these items.
 
 #### Edited values
 
-The last three kinds compare a [matched](#test-matching) test with its old version. Many such edits are legitimate, so they are never findings. Each kind is listed at most once per test, and an edit in a helper that several tests share is listed once. A test that lost assertions is left out, because `ASSERTS_REMOVED` already asks for a full comparison. So are Git copies and assertions already reported as `ASSERT_WEAKENED`.
+The last three kinds compare a [matched](#test-matching) test with its old version, and list only edits that make it check less. Some are legitimate, so they are never findings. Each kind is listed at most once per test, and an edit in a helper that several tests share is listed once. A test that lost assertions is left out, because `ASSERTS_REMOVED` already asks for a full comparison. So are Git copies and assertions already reported as `ASSERT_WEAKENED`.
 
-- **`TOLERANCE_CHANGED`** reads `toBeCloseTo`, `closeTo`, and `approximately` in JS/TS. In Python it reads `approx`, `isclose`, `allclose`, `assert_allclose`, `assert_close`, `assertAlmostEqual`, `assertNotAlmostEqual`, `assert_almost_equal`, and `assert_array_almost_equal`. Tighter tolerances are listed too, but replacing an approximate check with an exact one is not.
-- **`LOCATOR_CHANGED`** reads `locator`, `frameLocator`, `querySelector`, `querySelectorAll`, and the `getBy*`, `queryBy*`, and `findBy*` families, plus `frame_locator` and `get_by_*` in Python. Chained selectors count as one locator, including `first`, `last`, `nth`, and `filter`. The object they start from, such as `page` or `screen`, is ignored. The hint says so when the new selector is `body`, `html`, `:root`, or `*`.
-- **`EXPECTED_VALUE_CHANGED`** compares assertions that check the same expression. If that expression changed too, it is listed only when the expected object or array lost entries, kept at least one value, and gained nothing. This catches an actual and an expected object that shrink together.
+**`TOLERANCE_CHANGED`** is listed when a tolerance gets looser:
 
-Layout, comments, quote style, trailing commas, key order, and TypeScript assertions do not count as changes. Neither do added assertions, keys added to a nonempty expected object, or a renamed local variable.
+- `rel`, `abs`, `rel_tol`, `abs_tol`, `rtol`, `atol`, or `delta` goes up, or the number of digits (`numDigits`, `places`, `decimal`) goes down. Omitted tolerances count as their documented defaults. If one goes up and another goes down, their effect on the expected value decides.
+- An exact equality check becomes approximate.
+- In a negated check, such as `not.toBeCloseTo`, the direction is reversed.
+
+It reads `toBeCloseTo`, `closeTo`, and `approximately` in JS/TS. In Python it reads `approx`, `isclose`, `allclose`, `assert_allclose`, `assert_close`, `assertAlmostEqual`, `assertNotAlmostEqual`, `assert_almost_equal`, and `assert_array_almost_equal`.
+
+**`LOCATOR_CHANGED`** is listed when a selector gets less specific:
+
+- It becomes `body`, `html`, `:root`, `*`, or a pattern that matches any text. The hint says that it can match the whole page.
+- A semantic query such as `getByRole` or `getByTestId` is replaced by `locator` or `querySelector`.
+- It loses a chained step, `filter`, `first`, `last`, `nth`, or an option such as `name` or `exact`, and gains nothing in return.
+- Its CSS specificity drops: IDs and test ID attributes first, then classes, attributes, and pseudo-classes, then tags, then combinators.
+
+Renames of similar specificity are not listed, and neither is a new ID or test ID. It reads `locator`, `frameLocator`, `querySelector`, `querySelectorAll`, and the `getBy*`, `queryBy*`, and `findBy*` families, plus `frame_locator` and `get_by_*` in Python. The object they start from, such as `page` or `screen`, is ignored.
+
+**`EXPECTED_VALUE_CHANGED`** is listed when the expected value of an assertion that is not negated:
+
+- loses object keys, or elements of an array or set. A renamed key is not a lost one.
+- becomes empty: `""`, `[]`, `{}`, `null`, `undefined`, or `None`.
+- becomes a wildcard, such as `/.*/`, `expect.anything()`, `expect.any(...)`, or `mock.ANY`.
+- is a text of several words, or of at least 20 characters, that is cut to a part of itself no longer than half. A text of at least 20 characters replaced by any other text up to a fifth as long counts too.
+
+Replacing one literal with another, such as a new string, version, or number, is not listed. Assertions are compared when they check the same expression. If that expression changed too, the edit is listed only when the expected object or array lost entries, kept at least one value, and gained nothing. This catches an actual and an expected object that shrink together.
+
+Layout, comments, quote style, key order, and TypeScript assertions never count as changes.
 
 Limits:
 
-- Values are compared as written. A changed constant, fixture file, or `test.each` / `parametrize` table is not noticed when the assertion itself stays the same.
-- If both the checked expression and its expected value changed, such as `expect(add(1, 2)).toBe(3)` becoming `expect(add(2, 2)).toBe(4)`, nothing is listed unless the value was narrowed as described above.
-- Moving a literal into a variable is listed, even if the value is the same.
-- Expected values are read only from assertions that `cheatchk` recognizes. In `assert math.isclose(x, 5)`, only the tolerance is.
+- Values are compared as written. A changed constant, fixture file, or `test.each` / `parametrize` table is not noticed when the assertion itself stays the same. Tolerances and selectors held in variables cannot be ranked, so an edit between two of them is not listed.
+- An expected literal replaced by a different one of similar size is not listed, even if it was edited to match a bug.
+- Expected values are read only from assertions that `cheatchk` recognizes.
+
+#### Limit per file
+
+At most three items of each kind are listed per file: the first three by line. If there are more, the message of the third ends with `(+N more in this file)`, and its hint names the lines of up to three of the others. This applies to every kind, including `AMBIGUOUS_TEST_MATCH`.
 
 ## Rules
 

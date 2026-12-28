@@ -1,6 +1,9 @@
-import type { Expectation, ExpectedValue, Finding, Fragment, NeedsReviewItem, TestBlock, ToleranceCall } from '../types.js'
+import type { Expectation, ExpectedValue, Finding, Fragment, NeedsReviewItem, ToleranceCall } from '../types.js'
 import { some } from './hint.js'
+import { content, isEmpty, isWildcard } from './literals.js'
+import { isBroader, matchesEverything, pairLocators } from './locators.js'
 import { group, type LocatedTest } from './match.js'
+import { loosened, numeric } from './tolerances.js'
 
 const MAX_QUOTE = 80
 const oneLine = (text: string) =>
@@ -37,20 +40,6 @@ function pairUp<T>(before: readonly T[], after: readonly T[], key: (value: T) =>
 
 type Change = Omit<NeedsReviewItem, 'path' | 'line'> & { at: Fragment }
 
-const toleranceNames = (call: ToleranceCall) => call.tolerances.map(t => t.name)
-/** Jest and Vitest document this default, so spelling it out changes nothing. */
-const toleranceText = (call: ToleranceCall, name: string) =>
-  call.tolerances.find(t => t.name === name)?.value ?? (name === 'numDigits' ? '2' : 'default')
-const numeric = (text: string) => {
-  const value = Number(text.replaceAll('_', ''))
-  return Number.isNaN(value) ? text : String(value)
-}
-function changedTolerances(before: ToleranceCall, after: ToleranceCall) {
-  return [...new Set([...toleranceNames(before), ...toleranceNames(after)])]
-    .map(name => [name, toleranceText(before, name), toleranceText(after, name)] as const)
-    .filter(([, old, current]) => numeric(old) !== numeric(current))
-}
-
 function toleranceChange(before: readonly ToleranceCall[], after: readonly ToleranceCall[], name: string): Change | undefined {
   const { removed, added } = cancel(before, after, call =>
     JSON.stringify([call.key, call.tolerances.map(t => [t.name, numeric(t.value)])]))
@@ -61,26 +50,25 @@ function toleranceChange(before: readonly ToleranceCall[], after: readonly Toler
   const sameFunction = open(removed).length === open(added).length
     ? pairUp(open(removed), open(added), call => call.name) : []
   for (const [old, current] of [...sameCall, ...sameFunction]) {
-    const changes = changedTolerances(old, current)
+    const changes = loosened(old, current)
     if (!changes.length) continue
     const [from, to] = quotes(old.text, current.text)
     return { kind: 'TOLERANCE_CHANGED', at: current,
-      message: `Tolerance changed in ${name} from ${from} to ${to}`,
-      reviewHint: `Tolerance changed: ${changes.map(([label, a, b]) => `${label} from ${a} to ${b}`).join(', ')}. ` +
+      message: `Tolerance loosened in ${name} from ${from} to ${to}`,
+      reviewHint: `Tolerance changed: ${changes.map(c => `${c.name} from ${c.from} to ${c.to}`).join(', ')}. ` +
         'Confirm the check would still catch a wrong result.' }
   }
 }
 
 function locatorChange(previous: LocatedTest, current: LocatedTest): Change | undefined {
   const { removed, added } = cancel(previous.checks!.locators, current.checks!.locators, l => l.key)
-  const index = Math.max(added.findIndex(l => l.broad), 0)
-  const after = added[index]
-  const before = removed[Math.min(index, removed.length - 1)]
+  const broader = pairLocators(removed, added).filter(([before, after]) => isBroader(before, after))
+  const [before, after] = broader.find(pair => matchesEverything(pair[1])) ?? broader[0] ?? []
   if (!before || !after) return
   const [from, to] = quotes(before.text, after.text)
   return { kind: 'LOCATOR_CHANGED', at: after,
-    message: `Locator changed in ${current.test.fullName} from ${from} to ${to}`,
-    reviewHint: (after.broad ? `${to} can match the whole page. ` : '') +
+    message: `Locator broadened in ${current.test.fullName} from ${from} to ${to}`,
+    reviewHint: (matchesEverything(after) ? `${to} can match the whole page. ` : '') +
       `Confirm the test still targets the element that ${from} selected.` }
 }
 
@@ -97,7 +85,7 @@ function lostPaths(before: Expectation, after: Expectation) {
     if (isLength(value) || !value.path.length) continue
     // Something that cannot be taken apart now stands for this value.
     if (after.values.some(v => v.value !== '{}' && !isLength(v) && startsWith(value.path, v.path)
-      || v.path.at(-1)?.startsWith('...'))) continue
+      || isSpread(v.path.at(-1) ?? '') && !before.values.some(old => pathKey(old) === pathKey(v)))) continue
     const depth = value.path.findIndex((_, i) => !after.values.some(v => startsWith(v.path, value.path.slice(0, i + 1))))
     if (depth < 0) continue
     const path = value.path.slice(0, depth + 1)
@@ -109,45 +97,90 @@ function lostPaths(before: Expectation, after: Expectation) {
 /** Whether `after` keeps some of the values in `before`, loses others, and adds none. */
 function narrows(before: Expectation, after: Expectation) {
   const old = new Map(before.values.map(v => [pathKey(v), v.value]))
-  return after.values.every(v => old.has(pathKey(v)))
+  return before.negated === after.negated && after.values.every(v => old.has(pathKey(v)))
     && after.values.some(v => !isLength(v) && old.get(pathKey(v)) === v.value)
     && lostPaths(before, after).length > 0
 }
 
-/** Names assigned in a test body. */
-function locals({ bodyFingerprint }: TestBlock) {
-  const tokens: string[] = bodyFingerprint ? JSON.parse(bodyFingerprint) : []
-  return new Set(tokens.filter((_, i) => tokens[i + 1] === '='))
+const isSpread = (text: string) => /^(?:\.\.\.|\*)/.test(text)
+/** Settings of the matcher itself, such as `toHaveText('a', { timeout: 100 })`. */
+const isSetting = (path: readonly string[]) => /^argument [2-9]$/.test(path[0]!)
+  && /^(?:timeout|intervals?|message|ignoreCase|useInnerText)$/.test(path[1] ?? '')
+
+/** The paths of arrays whose number of elements changed, with both sizes. */
+function resized(before: Expectation, after: Expectation) {
+  return before.values.filter(isLength).flatMap(old => {
+    const now = after.values.find(v => pathKey(v) === pathKey(old))
+    return now && now.value !== old.value ? [{ path: old.path.slice(0, -1), from: Number(old.value), to: Number(now.value) }] : []
+  })
 }
 
-function renames(previous: TestBlock, current: TestBlock) {
-  const [old, now] = [locals(previous), locals(current)]
-  const split = (value: string) => /^([A-Za-z_$][\w$]*)(.*)$/s.exec(value)
-  return (before: string, after: string) => {
-    const [a, b] = [split(before), split(after)]
-    return !!a && !!b && a[2] === b[2] && old.has(a[1]!) && now.has(b[1]!) && !now.has(a[1]!) && !old.has(b[1]!)
+function keyCount({ values }: Expectation, parent: readonly string[]) {
+  return new Set(values.filter(v => startsWith(v.path, parent)).map(v => v.path[parent.length])).size
+}
+
+/** The keys that were removed, not renamed, from expected objects. */
+function lostKeys(before: Expectation, after: Expectation) {
+  const arrays = resized(before, after)
+  return lostPaths(before, after).filter(path => {
+    const parent = path.slice(0, -1)
+    // Adding or removing an array element shifts the others, so their keys cannot be compared.
+    if (isIndex(path.at(-1)!) || isSetting(path) || arrays.some(a => startsWith(path, a.path))) return false
+    const left = after.values.some(v => v.path.length === parent.length) ? 0 : keyCount(after, parent)
+    return left < keyCount(before, parent)
+  })
+}
+
+/** Whether a long text was cut down to a small part of itself, or to almost nothing. */
+function isShortened(before: string, after: string) {
+  const [old, now] = [content(before)?.trim(), content(after)?.replace(/^\^?(?:\.\*)?|(?:\.\*)?\$?$/g, '').trim()]
+  if (!old || !now) return false
+  return (old.length >= 20 || /\S\s+\S/.test(old)) && now.length <= old.length / 2 && old.includes(now)
+    || old.length >= 20 && now.length <= old.length / 5
+}
+
+/** The first way in which `after` checks less than `before`. Replacing one literal with another is not one. */
+function weakening(before: Expectation, after: Expectation) {
+  const lost = lostKeys(before, after).map(show)
+  if (lost.length) return { lost }
+  const arrays = resized(before, after)
+  const spread = after.values.some(v => isIndex(v.path.at(-1) ?? '') && isSpread(v.value))
+  const shrunk = arrays.find(a => a.to < a.from)
+  if (shrunk && !spread) return { how: shrunk.to ? 'narrowed' : 'emptied', path: shrunk.path }
+  for (const { path, value } of after.values) {
+    if (path.at(-1) === '[length]' || arrays.some(a => startsWith(path, a.path))) continue
+    const old = before.values.filter(v => startsWith(v.path, path))
+    if (!old.some(v => isLength(v) ? v.value !== '0' : !isEmpty(v.value) && !isWildcard(v.value))) continue
+    // Array elements may only have been reordered.
+    const shape = (p: readonly string[]) => show(p).replace(/\[\d+\]/g, '[]')
+    if (before.values.some(v => v.value === value && shape(v.path) === shape(path))) continue
+    if (isEmpty(value)) return { how: 'emptied', path }
+    if (isWildcard(value)) return { how: 'replaced by a wildcard', path }
+    if (old.some(v => v.path.length === path.length && isShortened(v.value, value))) return { how: 'shortened', path }
   }
 }
 
-function valueChange(before: Expectation, after: Expectation, changed: readonly ExpectedValue[], name: string): Change {
-  // Removing an array element shifts the others, so its index says little.
-  const lost = lostPaths(before, after).filter(path => !isIndex(path.at(-1)!)).map(show)
-  if (lost.length) {
+function valueChange(before: Expectation, after: Expectation, name: string): Change | undefined {
+  // Without `not`, a smaller expected value checks less. With it, the opposite is often true.
+  const found = before.negated || after.negated ? undefined : weakening(before, after)
+  if (!found) return
+  if ('lost' in found) {
+    const { lost } = found
     return { kind: 'EXPECTED_VALUE_CHANGED', at: after,
-      message: `Expected value narrowed in ${name}: no longer checks ${some(lost)}`,
-      reviewHint: `Confirm that ${some(lost)} ${lost.length === 1 ? 'is' : 'are'} still checked elsewhere or no longer needed.` }
+      message: `Expected value narrowed in ${name}: no longer checks ${some(lost!)}`,
+      reviewHint: `Confirm that ${some(lost!)} ${lost!.length === 1 ? 'is' : 'are'} still checked elsewhere or no longer needed.` }
   }
-  const sameShape = before.values.length === after.values.length
-  const leaf = sameShape ? changed.find(v => v.path.length) : undefined
-  const target = leaf && after.values.find(v => pathKey(v) === pathKey(leaf))
-  const [from, to] = target ? quotes(leaf.value, target.value) : quotes(before.expectedText, after.expectedText)
+  const { how, path } = found
+  const at = (e: Expectation) => e.values.find(v => pathKey(v) === JSON.stringify(path))?.value
+  const [old, now] = [at(before), at(after)]
+  const leaf = path.length && old !== undefined && now !== undefined
+  const [from, to] = leaf ? quotes(old, now) : quotes(before.expectedText, after.expectedText)
   return { kind: 'EXPECTED_VALUE_CHANGED', at: after,
-    message: `Expected value changed in ${name}: ${target ? show(leaf.path) + ' ' : ''}from ${from} to ${to}`,
-    reviewHint: 'Confirm the behavior was meant to change, and that the expectation was not edited to match a bug.' }
+    message: `Expected value ${how} in ${name}: ${path.length ? show(path) + ' ' : ''}from ${from} to ${to}`,
+    reviewHint: 'The assertion now checks less. Confirm that what it dropped is still checked elsewhere or no longer needed.' }
 }
 
 function expectationChanges(previous: LocatedTest, current: LocatedTest, weakened: readonly Finding[]) {
-  const renamed = renames(previous.test, current.test)
   const values = (e: Expectation) => JSON.stringify(e.values.map(v => JSON.stringify(v)).sort())
   const name = current.test.fullName
   const exact = cancel(previous.checks!.expectations, current.checks!.expectations, e => JSON.stringify([e.subject, values(e)]))
@@ -167,14 +200,9 @@ function expectationChanges(previous: LocatedTest, current: LocatedTest, weakene
   for (const [before, after] of pairs) {
     const { line, column } = after.range.start
     if (weakened.some(({ after: at }) => at?.range.start.line === line && at.range.start.column === column)) continue
+    value ??= valueChange(before, after, name)
     const now = new Map(after.values.map(v => [pathKey(v), v]))
-    const changed = before.values.filter(v => {
-      const match = now.get(pathKey(v))
-      return !match || (match.value !== v.value && !renamed(v.value, match.value))
-    })
-    // Keys that were only added make the check stricter.
-    if (changed.length) value ??= valueChange(before, after, changed, name)
-    else if (before.values.some(v => !v.approximate && now.get(pathKey(v))!.approximate)) {
+    if (before.equality && !before.negated && before.values.some(v => !v.approximate && now.get(pathKey(v))?.approximate)) {
       const [from, to] = quotes(before.text, after.text)
       tolerance ??= { kind: 'TOLERANCE_CHANGED', at: after, message: `Tolerance added in ${name}: ${from} became ${to}`,
         reviewHint: 'The check was exact and is now approximate. Confirm the value really varies.' }
@@ -184,8 +212,8 @@ function expectationChanges(previous: LocatedTest, current: LocatedTest, weakene
 }
 
 /**
- * Edited tolerances, locators, and expected values in a test that kept its number of assertions.
- * These are often legitimate, so each kind is listed at most once per test and is never a finding.
+ * Weaker tolerances, locators, and expected values in a test that kept its number of assertions.
+ * Only edits that make the test accept more are listed. They can be legitimate, so each kind is listed at most once per test and is never a finding.
  */
 export function valueChanges(previous: LocatedTest, current: LocatedTest, weakened: readonly Finding[]): NeedsReviewItem[] {
   if (!previous.checks || !current.checks) return []

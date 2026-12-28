@@ -185,13 +185,13 @@ it('never fails because of a similarity tie', () => {
     findings: [], needsReview: [{ kind: 'AMBIGUOUS_TEST_MATCH', path: file, line: 1 }] })
 })
 
-it('never fails because of edited tolerances, locators, or expected values', () => {
+it('never fails because of weaker tolerances, locators, or expected values', () => {
   repo()
-  const source = (digits: number, selector: string, total: number) => `test('sample', () => {
-  expect(ratio).toBeCloseTo(0.3, ${digits})\n  expect(page.locator('${selector}')).toBeVisible()\n  expect(total).toBe(${total})\n})\n`
-  writeFileSync(join(cwd, file), source(5, '#total', 5))
+  const source = (digits: number, selector: string, total: string) => `test('sample', () => {
+  expect(ratio).toBeCloseTo(0.3, ${digits})\n  expect(page.locator('${selector}')).toBeVisible()\n  expect(total).toEqual(${total})\n})\n`
+  writeFileSync(join(cwd, file), source(5, '#total', '{ a: 1, b: 2 }'))
   git('commit', '-qam', 'three checks')
-  writeFileSync(join(cwd, file), source(1, 'body', 6))
+  writeFileSync(join(cwd, file), source(1, 'body', '{ a: 1 }'))
   for (const level of ['error', 'warning']) {
     const { findings, needsReview, summary } = JSON.parse(cli(0, '--format=json', '--fail-on', level))
     expect(findings).toEqual([])

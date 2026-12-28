@@ -3,6 +3,7 @@ import type { FileDiff, FileSnapshot, Finding, LanguageAdapter, LocalImport, Nee
 import { ambiguousMatch } from './ambiguous-match.js'
 import { assertWeakened } from './assert-weakened.js'
 import { assertsRemoved } from './asserts-removed.js'
+import { capPerFile } from './cap.js'
 import { configOrCiWeakened, isConfig } from './config-or-ci-weakened.js'
 import { emptyCatch } from './empty-catch.js'
 import { configIgnores, ignored, isIgnore, newIgnores } from './ignore.js'
@@ -111,6 +112,6 @@ export async function runRules(
   return {
     findings: findings.filter(f => f.rule === 'SUPPRESSION_ADDED'
       || !ignored(f, (f.after ? retained : original).get(f.path) ?? [])),
-    needsReview: [...ambiguous.map(ambiguousMatch), ...changed.values()],
+    needsReview: capPerFile([...ambiguous.map(ambiguousMatch), ...changed.values()]),
   }
 }

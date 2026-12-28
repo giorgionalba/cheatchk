@@ -80,6 +80,9 @@ export interface ExpectedValue {
 export interface Expectation extends Fragment {
   /** The checked expression, comparable across versions of a file. */
   subject: string
+  negated: boolean
+  /** It is an equality check, which is exact unless a value is `approximate`. */
+  equality: boolean
   expectedText: string
   values: readonly ExpectedValue[]
 }
@@ -88,13 +91,22 @@ export interface ToleranceCall extends Fragment {
   name: string
   /** The call without its tolerances, comparable across versions of a file. */
   key: string
+  /** It belongs to a negated assertion. */
+  negated: boolean
+  /** The positional arguments that are not tolerances. */
+  compared: readonly string[]
   tolerances: readonly { name: string; value: string }[]
+}
+/** One call in a locator chain. `options` holds the entries of object arguments, or keyword arguments. */
+export interface LocatorStep {
+  name: string
+  args: readonly string[]
+  options: readonly { name: string; value: string }[]
 }
 /** A chain of selector calls, such as `getByRole('dialog').getByText('OK')`, without its root. */
 export interface Locator extends Fragment {
   key: string
-  /** It selects `body`, `html`, or everything. */
-  broad: boolean
+  steps: readonly LocatorStep[]
 }
 /** What a test compares and selects, for noticing edits that keep the number of assertions. */
 export interface TestChecks {
