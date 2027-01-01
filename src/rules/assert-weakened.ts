@@ -39,3 +39,37 @@ export function assertWeakened(previous: LocatedTest, { path, test }: LocatedTes
   }
   return findings
 }
+
+const literal = /^(?:true|false|null|undefined|True|False|None|-?\d[\d_.]*n?|"[^"\\]*"|'[^'\\]*'|`[^`\\$]*`)$/
+/** A name, property, or index. A call can return something else each time, so it never qualifies. */
+const reference = /^[A-Za-z_$][\w$]*(?:\??\.[\w$]+|\[(?:\d+|[\w$]+|"[^"]*"|'[^']*')\])*$/
+const falsy = /^(?:false|False|null|None|undefined|0|""|''|``)$/
+const sameValue = /^(?:toBe|toEqual|toStrictEqual|equal|strictEqual|deepEqual|deepStrictEqual|==|is|assert(?:Equal|Is|ListEqual|DictEqual))$/
+
+/** Whether an assertion holds whatever the code under test does. */
+function tautology({ matcher, actual, expected, negated, text }: Assertion) {
+  const value = actual?.normalized
+  if (!value) return false
+  if (sameValue.test(matcher)) {
+    return !negated && value === expected[0]?.normalized && (literal.test(value) || reference.test(value))
+  }
+  if (!literal.test(value)) return false
+  if (/^(?:toBeFalsy|assertFalse|isFalse)$/.test(matcher)) return !text.includes('.not.') && falsy.test(value)
+  if (matcher === 'assert' && text.startsWith('assert not ')) return falsy.test(value)
+  return !negated && /^(?:toBeTruthy|ok|assert|assertTrue|isTrue)$/.test(matcher) && !falsy.test(value)
+}
+
+/** New tautologies in a test that lost as many real assertions. */
+export function tautologies(previous: LocatedTest, { path, test }: LocatedTest): Finding[] {
+  const key = (a: Assertion) => JSON.stringify([subject(a), signature(a)])
+  const old = group(previous.test.assertions, key)
+  // Assertions present in both versions cancel out, so only the edit is left.
+  const added = test.assertions.filter(a => !old.get(key(a))?.pop())
+  const lost = [...old.values()].flat().filter(a => !tautology(a))
+  return added.filter(tautology).slice(0, lost.length).map((after, i) => ({
+    rule: 'ASSERT_WEAKENED', severity: 'warning', path, line: after.range.start.line,
+    message: `Replaced an assertion with a tautology in ${test.fullName}`,
+    reviewHint: 'The new assertion passes whatever the code does. Restore a check of the tested behavior.',
+    before: { path: previous.path, ...lost[i]! }, after: { path, ...after },
+  }))
+}

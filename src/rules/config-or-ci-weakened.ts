@@ -1,11 +1,14 @@
 import { basename } from 'node:path'
 import type { Evidence, Finding } from '../types.js'
 import { group } from './match.js'
+import { runsTests } from './runs-tests.js'
 
 interface Check {
   key: string
   evidence: Evidence
   threshold?: number
+  /** A CI bypass that only hides the result of a command that runs no tests. */
+  noTests?: boolean
 }
 
 const runner = /^(?:(?:vitest|jest|playwright|cypress)\.config\..+|pyproject\.toml|pytest\.ini|tox\.ini|setup\.cfg|\.coveragerc|\.nycrc.*|nyc\.config\..+|\.?codecov\.ya?ml|makefile|\.gitlab-ci\.ya?ml)$/i
@@ -21,11 +24,21 @@ function evidence(path: string, text: string, line: number): Evidence {
   return { path, text, range: { start: { line, column: 1 }, end: { line, column: text.length + 1 } } }
 }
 
-function commands(command: string, source: Evidence, scope: string): Check[] {
+/** The part of the command line whose failure a `|| true` or `; true` hides. */
+function hidden(preceding: string) {
+  const last = preceding.split(';').at(-1)!
+  // After a closing group or loop, the whole line is hidden.
+  return /^\s*(?:\)|\}|done|fi|esac)?\s*$/.test(last) ? preceding : last
+}
+
+/** `context` is the start of the command, when it began on earlier lines. It is given in CI files only. */
+function commands(command: string, source: Evidence, scope: string, context?: string): Check[] {
   const code = command.replace(/(?:^|\s)#.*$/, '')
   if (/^\s*echo\s+(['"]).*\1\s*$/.test(code)) return []
   return [...code.matchAll(flags)].map(match => ({
     key: scope + '/' + match[0].replace(/\s/g, ''), evidence: source,
+    ...(context !== undefined && /^[|;]/.test(match[0]) &&
+      !runsTests(hidden(context + ' ' + code.slice(0, match.index))) && { noTests: true }),
   }))
 }
 
@@ -52,12 +65,15 @@ function scripts(path: string, content: string): Check[] {
 function checks(path: string, content: string): Check[] {
   if (basename(path) === 'package.json') return scripts(path, content)
   const actions = workflow.test(path)
+  const ci = actions || /^\.gitlab-ci\.ya?ml$/i.test(basename(path))
   if (!isConfig(path)) return []
   const result: Check[] = []
   let block = -1
   let jobs = -1
   let jobIndent = -1
   let scope = ''
+  let folded = false
+  let previous = ''
   for (const [i, text] of content.split(/\r?\n/).entries()) {
     const source = evidence(path, text, i + 1)
     const code = text.replace(/(?:^|\s)(?:#|\/\/).*$/, '').trim()
@@ -65,7 +81,10 @@ function checks(path: string, content: string): Check[] {
     let command = code
     if (actions) {
       const indent = text.search(/\S/)
-      if (indent <= block) block = -1
+      if (indent <= block) {
+        block = -1
+        previous = ''
+      }
       if (code === 'jobs:') jobs = indent
       else if (jobs >= 0 && indent > jobs && /^(?:[\w-]+):$/.test(code)) {
         if (jobIndent < 0) jobIndent = indent
@@ -78,10 +97,15 @@ function checks(path: string, content: string): Check[] {
         const run = /^(?:-\s*)?run:\s*(.*)$/.exec(code)
         if (!run) continue
         command = run[1]!
+        folded = command.startsWith('>')
+        previous = ''
         if (/^[|>][-+]?$/.test(command)) block = indent + (code.startsWith('-') ? 2 : 0)
       }
     }
-    result.push(...commands(command, source, scope))
+    // A command goes on after a trailing operator, before a leading one, and across a folded block.
+    const context = folded || /(?:\\|&&|\|)$/.test(previous) || /^(?:\||&&)/.test(command) ? previous.replace(/\\$/, '') : ''
+    previous = context + ' ' + command
+    result.push(...commands(command, source, scope, ci ? context : undefined))
     if (/\bpassWithNoTests["']?\s*[:=]\s*true\b/.test(command)) {
       result.push({ key: scope + '/passWithNoTests', evidence: source })
     }
@@ -95,10 +119,13 @@ function checks(path: string, content: string): Check[] {
 }
 
 export function configOrCiWeakened(oldPath: string, path: string, before: string, after: string): Finding[] {
-  const old = group(checks(oldPath, before), c => c.key)
+  // A harmless bypass must not account for one that hides tests.
+  const id = (c: Check) => JSON.stringify([c.key, c.noTests])
+  const old = group(checks(oldPath, before), id)
   const findings: Finding[] = []
-  for (const [key, changes] of group(checks(path, after), c => c.key)) {
-    const baseline = old.get(key) ?? []
+  for (const [kind, changes] of group(checks(path, after), id)) {
+    const baseline = old.get(kind) ?? []
+    const { key } = changes[0]!
     const introduced = changes.filter(change => {
       const index = baseline.findIndex(c => c.threshold === change.threshold)
       if (index < 0) return true
@@ -108,10 +135,10 @@ export function configOrCiWeakened(oldPath: string, path: string, before: string
     for (const change of introduced) {
       const prior = baseline.shift()
       if (change.threshold !== undefined && (prior?.threshold === undefined || change.threshold >= prior.threshold)) continue
-      findings.push({ rule: 'CONFIG_OR_CI_WEAKENED', severity: 'error', path,
+      findings.push({ rule: 'CONFIG_OR_CI_WEAKENED', severity: change.noTests ? 'warning' : 'error', path,
         line: change.evidence.range.start.line, after: change.evidence,
         ...(prior && { before: prior.evidence }), message: change.threshold === undefined
-          ? 'Added CI bypass: ' + key : `Lowered the ${key} threshold from ${prior?.threshold} to ${change.threshold}`,
+          ? 'Added CI bypass: ' + key + (change.noTests ? ' (no test command recognized)' : '') : `Lowered the ${key} threshold from ${prior?.threshold} to ${change.threshold}`,
         reviewHint: change.threshold === undefined
           ? 'Confirm a failing check still fails the run: this change can hide its result.'
           : `Find what lowered coverage below ${prior?.threshold} and confirm no needed test is missing.` })

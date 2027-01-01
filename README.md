@@ -53,6 +53,12 @@ npx -y cheatchk --format json         # for agents and scripts
 npx -y cheatchk --fail-on warning     # stricter: warnings also exit with 1
 ```
 
+For CI, use `--base <ref> --fail-on error` (the default):
+
+```sh
+npx -y cheatchk --base origin/main --fail-on error
+```
+
 Exit codes: `0` clean (warnings may still be listed), `1` findings, `2` error, so the check did not run.
 
 ## What it catches
@@ -60,9 +66,9 @@ Exit codes: `0` clean (warnings may still be listed), `1` findings, `2` error, s
 In JavaScript, TypeScript, and Python, plus common CI and test configuration files:
 
 - **`SKIP_ADDED`**: a test is skipped (including in `node:test`), or others are silenced with `.only`.
-- **`TEST_DELETED`**: a test disappears.
+- **`TEST_DELETED`**: a test disappears, or its file is renamed so the runner no longer picks it up.
 - **`ASSERTS_REMOVED`**: a test checks fewer things.
-- **`ASSERT_WEAKENED`**: a check gets looser, such as `toBe(5)` becoming `toBeDefined()`.
+- **`ASSERT_WEAKENED`**: a check gets looser, such as `toBe(5)` becoming `toBeDefined()` or `expect(true).toBe(true)`.
 - **`SUPPRESSION_ADDED`**: a new comment turns off a linter, type checker, or coverage.
 - **`EMPTY_CATCH`**: new code swallows errors silently.
 - **`CONFIG_OR_CI_WEAKENED`**: a CI check is bypassed, such as with `|| true`, or a coverage threshold is lowered.
