@@ -22,6 +22,13 @@ it.each([
   expect(await bypass(command)).toEqual(['warning'])
 })
 
+it('finds the test script after global options of a package manager', async () => {
+  for (const command of ['npm --prefix web test', 'npm --workspace web test', 'npm -w web test',
+    'yarn --cwd web test', 'pnpm -C web test']) expect(await bypass(command + ' || true'), command).toEqual(['error'])
+  expect(await bypass('npm --prefix web ci || true')).toEqual(['warning'])
+  expect(await bypass('npm --prefix test ci || true')).toEqual(['warning'])
+})
+
 it('does not let an old harmless bypass hide a new one over tests', async () => {
   const cleanup = '\n      - run: docker rm db || true'
   expect(await severities(diff(actions, workflow('npm test') + cleanup, workflow('npm test || true') + cleanup)))
