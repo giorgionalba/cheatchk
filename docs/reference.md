@@ -44,7 +44,7 @@ To use it as `cheatchk`, run `npm link` once in the checkout after building.
 cheatchk                                        # everything since HEAD
 cheatchk --staged                               # only what is staged
 cheatchk --base origin/main                     # everything since the branch forked
-cheatchk --base origin/main --fail-on warning   # stricter
+cheatchk --base origin/main --fail-on error     # for CI (the default)
 cheatchk --format json                          # for agents and scripts
 ```
 
@@ -57,6 +57,10 @@ cheatchk --format json                          # for agents and scripts
 | `--base <ref>` | Merge base of `<ref>` and `HEAD` | Working tree: commits since the merge base, plus staged, unstaged, and untracked files |
 
 Untracked files ignored by Git are left out. `--staged` and `--base` cannot be combined.
+
+If `origin/main` is given and does not exist, `cheatchk` compares with the default branch that `origin/HEAD` names, such as `origin/v1.x`, and says so on stderr. No other reference is replaced, and there is no fallback without `origin/HEAD`: a reference that does not resolve is an error that names it.
+
+In the default mode, a working tree with no changes in a repository whose `HEAD` has a parent commit gets a hint on stderr to use `--base <ref>`. The hint does not change the exit code or stdout. A shallow clone of depth 1 gets no hint.
 
 ### Exit codes
 
@@ -73,7 +77,7 @@ Usage: cheatchk [--staged | --base <ref>] [--format human|json] [--fail-on error
 
 Defaults: working tree, human output, fail on errors.
   Local development   cheatchk --staged
-  CI                  cheatchk --base origin/main --fail-on warning
+  CI                  cheatchk --base origin/main --fail-on error
   Coding agent        cheatchk --format json
 
   -h, --help          Show this help
@@ -411,18 +415,32 @@ At most three items of each kind are listed per file: the first three by line. I
 | Rule | `error` | `warning` |
 |---|---|---|
 | `SKIP_ADDED` | Unconditional skip or focus. JS/TS: `it.skip`, `test.skip`, `describe.skip`, `xit`, `xtest`, `xdescribe`, `.only`, `fit`, `fdescribe`, `.todo`, each called with at least one argument, plus `{ skip: true }`, `{ skip: 'reason' }`, and `t.skip()` as in `node:test`, and conditions that always skip, such as `skipIf(true)` ([details](#skip-detection)). Python: `@pytest.mark.skip`, `@pytest.mark.xfail`, `@unittest.skip`, `pytest.skip(...)`. | Conditional skip: `skipIf`/`runIf` with arguments that do not always skip, `{ skip: <expression> }`, `t.skip()` in a branch, `test.skip(...)` whose first argument is not a string literal, a changed condition on a JS/TS test that was already skipped conditionally ([details](#changed-skip-conditions)), `@pytest.mark.skipif`, `@unittest.skipIf`, `@unittest.skipUnless`. |
-| `TEST_DELETED` | The number of tests fell in a modified test file, or the whole file was deleted, and the same diff deletes none of the local modules that file imported ([details](#deleted-tests)). | Any other deletion: the diff also deletes a local module the old test file imported, the test was replaced so the count did not fall, or Git reports the test file as renamed. |
+| `TEST_DELETED` | The number of tests fell in a modified test file, or the whole file was deleted, and the same diff deletes none of the local modules that file imported ([details](#deleted-tests)). | Any other deletion: the diff also deletes a local module the old test file imported, the test was replaced so the count did not fall, or Git reports the test file as renamed. A [test file moved out of the runner's reach](#moved-test-files) is always an error. |
 | `ASSERTS_REMOVED` | A matched test drops to 0 assertions, or had at least 4 and keeps at most half. | Any smaller drop. |
-| `ASSERT_WEAKENED` | Never | A known weaker assertion replaces a stronger one on the same normalized subject. Examples: `toThrow(TypeError)` becomes `toThrow()`, or `toBe(5)` becomes `toBeDefined()`. |
+| `ASSERT_WEAKENED` | Never | A known weaker assertion replaces a stronger one on the same normalized subject. Examples: `toThrow(TypeError)` becomes `toThrow()`, or `toBe(5)` becomes `toBeDefined()`. Also a real assertion replaced by a [tautology](#tautologies). |
 | `SUPPRESSION_ADDED` | A new `cheatchk-ignore`, or a suppression that names no rule or code. A file-wide `eslint-disable` is an error even with a rule ([details](#suppressions)). | A suppression that names a rule or code, including file-wide `# ruff: noqa: <CODE>` and `# pylint: disable=<rule>` ([details](#suppressions)). |
 | `EMPTY_CATCH` | Never | A new JS/TS `catch` with no statements (comments do not count), or a Python `except` containing only `pass` or `...`. |
-| `CONFIG_OR_CI_WEAKENED` | An added bypass (`\|\| true`, `; true`, `--passWithNoTests`, `passWithNoTests: true`, `--no-verify`, `-DskipTests`, `-Dmaven.test.skip=true`, or `continue-on-error: true` in GitHub Actions), a `package.json` check script such as `test` or `lint` replaced by a no-op, or a lowered coverage threshold. | Never |
+| `CONFIG_OR_CI_WEAKENED` | An added bypass (`\|\| true`, `; true`, `--passWithNoTests`, `passWithNoTests: true`, `--no-verify`, `-DskipTests`, `-Dmaven.test.skip=true`, or `continue-on-error: true` in GitHub Actions), a `package.json` check script such as `test` or `lint` replaced by a no-op, or a lowered coverage threshold. | `\|\| true` or `; true` in GitHub Actions or GitLab CI, after a command that [runs no recognized tests](#ci-bypasses). |
 
 Old and new tests are [matched](#test-matching) first, so a renamed or moved test is compared with its old version rather than reported as deleted.
 
 `ASSERT_WEAKENED` is deliberately narrow. It ranks only known transitions and leaves everything else unclassified, so a weakening it does not recognize is not reported.
 
 `CONFIG_OR_CI_WEAKENED` covers GitHub Actions workflows, `package.json` scripts, and common runner and coverage configs, such as Vitest, Jest, Playwright, Cypress, pytest, Codecov, Makefiles, and GitLab CI.
+
+### CI bypasses
+
+In GitHub Actions and GitLab CI, `|| true` and `; true` are errors only if the command they hide calls a test runner (`pytest`, `vitest`, `jest`, `playwright test`, `go test`, `mvn verify`, and similar), a test script of a package manager or build tool (`npm test`, `yarn test:e2e`, `make test`), or a test script file (`./scripts/run-tests.sh`). Installing a test tool does not count. Otherwise they are warnings. The check reads names only, so a wrapper with another name, such as `npm run ci` or `./verify.sh`, is a warning. In `package.json` and other config files, and for every other bypass, it is still an error.
+
+### Moved test files
+
+A test file is reported as `TEST_DELETED` if it is renamed or moved, its tests are found in the new file, and only the old path has a name that runners pick up by default: `*.test.*`, `*.spec.*`, or `*.cy.*` (also with `-` or `_` before the word) and anything under `__tests__/` for JavaScript and TypeScript, and `test_*.py`, `*_test.py`, or `tests.py` for Python. For example, `tests/math.test.ts` to `tests/disabled/math.ts`.
+
+Runner configuration is not read. So a move into a folder that the configuration excludes, with the same file name, is not seen, and a project with its own naming pattern can get a false report.
+
+### Tautologies
+
+An assertion that passes whatever the code does, such as `expect(true).toBe(true)`, `expect(x).toBe(x)`, or `assert True`, is reported when a matched test gains it and loses another assertion. Only literals and names, including properties and indexes, are compared with themselves. Calls are not, because they can return something else each time.
 
 ### Test matching
 

@@ -32,7 +32,7 @@ Work from inside the **target repository**, then pick one mode:
 - Replace `origin/main` with the branch the work will merge into. `--base` compares the working tree with the merge base of that ref and `HEAD`.
 - If you have already committed, use `--base`. The default mode compares with `HEAD`, so it does not see committed changes.
 - `--staged` and `--base` cannot be combined.
-- `--fail-on error` is the default. `--fail-on warning` also exits with `1` on warning-level findings.
+- `--fail-on error` is the default and the recommended setting for CI. `--fail-on warning` also exits with `1` on warning-level findings.
 - Leave out `--format json` for readable text: one line per finding, with its hint below.
 
 ## Exit codes
@@ -65,12 +65,12 @@ For `TEST_DELETED` and `AMBIGUOUS_TEST_MATCH`, `line` refers to the old version 
 | Rule | Severity | Flags |
 |---|---|---|
 | `SKIP_ADDED` | `error` or `warning` | A new skip or focus, such as `it.skip`, `.only`, `@pytest.mark.skip`, or `{ skip: true }` and `t.skip()` in `node:test`. Conditional skips, and changed conditions on existing JS/TS skips, are warnings. |
-| `TEST_DELETED` | `error` or `warning` | A deleted test. It is a warning when, for example, the diff also deletes a local module the test file imported. |
+| `TEST_DELETED` | `error` or `warning` | A deleted test, or a test file renamed so that runners skip it (always an error). A deletion is a warning when, for example, the diff also deletes a local module the test file imported. |
 | `ASSERTS_REMOVED` | `error` or `warning` | Fewer assertions in a matched test. Dropping to 0, or from at least 4 to half or fewer, is an error. |
-| `ASSERT_WEAKENED` | `warning` | A known weaker assertion on the same subject, such as `toBe(5)` becoming `toBeDefined()`. |
+| `ASSERT_WEAKENED` | `warning` | A known weaker assertion on the same subject, such as `toBe(5)` becoming `toBeDefined()`, or replaced by a tautology such as `expect(true).toBe(true)`. |
 | `SUPPRESSION_ADDED` | `error` or `warning` | A new lint, type, or coverage suppression, or a new `cheatchk-ignore`. Most suppressions that name a rule or code are warnings. |
 | `EMPTY_CATCH` | `warning` | A new empty JS/TS `catch`, or a Python `except` with only `pass` or `...`. |
-| `CONFIG_OR_CI_WEAKENED` | `error` | A new bypass such as `\|\| true` or `--no-verify`, a check script replaced by a no-op, or a lowered coverage threshold. |
+| `CONFIG_OR_CI_WEAKENED` | `error` or `warning` | A new bypass such as `\|\| true` or `--no-verify`, a check script replaced by a no-op, or a lowered coverage threshold. `\|\| true` after a CI command that runs no tests is a warning. |
 
 The exact conditions are in [docs/reference.md](https://github.com/giorgionalba/cheatchk/blob/main/docs/reference.md). The npm package also contains that file.
 
