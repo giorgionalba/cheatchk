@@ -1,8 +1,9 @@
 // A general guess at whether a shell command runs tests, from the names of the tools and scripts it calls.
 const end = String.raw`(?=$|[\s;)"'])`
 const script = String.raw`(?:\w+[:_-])*(?:tests?|e2e|spec)(?:[:_-]\w+)*`
-// Global options of a package manager whose value is the next word.
-const valued = String.raw`(?:--prefix|--workspace|--filter|--cwd|--dir|-w|-C|-F)`
+// Global options of a package manager whose value is the next word. Any other option is a flag without one.
+// `-w` names a workspace in npm, but is the `--workspace-root` flag in pnpm.
+const valued = String.raw`(?:--prefix|--workspace|--filter|--cwd|--dir|-C|-F|(?<=\bnpm\s[^;&|]*)-w)`
 const installs = /\b(?:pip3?|npm|pnpm|yarn|bun|apt|apt-get|brew|poetry|uv|gem|cargo|playwright|cypress)\s+(?:(?:pip|tool)\s+)?(?:install(?:-deps)?|add|ci|i)(?=\s|$)/
 const runners = [
   // Test runners called by name.

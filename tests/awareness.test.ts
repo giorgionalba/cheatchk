@@ -24,7 +24,7 @@ it.each([
 
 it('finds the test script after global options of a package manager', async () => {
   for (const command of ['npm --prefix web test', 'npm --workspace web test', 'npm -w web test',
-    'yarn --cwd web test', 'pnpm -C web test']) expect(await bypass(command + ' || true'), command).toEqual(['error'])
+    'yarn --cwd web test', 'pnpm -C web test', 'pnpm -w test', 'pnpm --workspace-root test']) expect(await bypass(command + ' || true'), command).toEqual(['error'])
   expect(await bypass('npm --prefix web ci || true')).toEqual(['warning'])
   expect(await bypass('npm --prefix test ci || true')).toEqual(['warning'])
 })
