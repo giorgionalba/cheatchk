@@ -1,7 +1,7 @@
 import { extname } from 'node:path'
 import type { FileDiff, FileSnapshot, Finding, LanguageAdapter, LocalImport, NeedsReviewItem, Suppression, TestBlock } from '../types.js'
 import { ambiguousMatch } from './ambiguous-match.js'
-import { assertWeakened } from './assert-weakened.js'
+import { assertWeakened, tautologies } from './assert-weakened.js'
 import { assertsRemoved } from './asserts-removed.js'
 import { capPerFile } from './cap.js'
 import { configOrCiWeakened, isConfig } from './config-or-ci-weakened.js'
@@ -12,6 +12,7 @@ import { matchTests, sameSkips, type LocatedTest, type TestDiff } from './match.
 import { skipAdded } from './skip-added.js'
 import { suppressionAdded } from './suppression-added.js'
 import { testDeleted } from './test-deleted.js'
+import { testsMoved } from './test-moved.js'
 import { valueChanges } from './value-changes.js'
 
 async function inspect(path: string, file: FileSnapshot, adapters: readonly LanguageAdapter[]) {
@@ -85,6 +86,8 @@ export async function runRules(
       survivingModules: survivingImports(test.path, imports.get(test.path) ?? [], exists),
     }))
   }
+  const gone = new Set(diffs.flatMap(d => d.status === 'R' ? [d.oldPath] : d.status === 'D' ? [d.path] : []))
+  findings.push(...testsMoved(pairs, gone))
   const changed = new Map<string, NeedsReviewItem>()
   for (const file of files) {
     const old = sameSkips(file.before, pairs)
@@ -93,7 +96,7 @@ export async function runRules(
       findings.push(...skipAdded(test, previous ?? old(test)))
       if (!previous) continue
       const weakened = assertWeakened(previous, test)
-      findings.push(...assertsRemoved(previous, test), ...weakened)
+      findings.push(...assertsRemoved(previous, test), ...weakened, ...tautologies(previous, test))
       // The original of a copied test still exists, so an edited copy loses nothing.
       if (file.copy) continue
       for (const item of valueChanges(previous, test, weakened)) {

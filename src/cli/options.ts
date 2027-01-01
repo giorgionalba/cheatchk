@@ -5,7 +5,7 @@ export const help = `Usage: cheatchk [--staged | --base <ref>] [--format human|j
 
 Defaults: working tree, human output, fail on errors.
   Local development   cheatchk --staged
-  CI                  cheatchk --base origin/main --fail-on warning
+  CI                  cheatchk --base origin/main --fail-on error
   Coding agent        cheatchk --format json
 
   -h, --help          Show this help

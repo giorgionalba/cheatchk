@@ -162,7 +162,7 @@ it('groups conflict stages into one warning', () => {
 })
 
 it('reports an invalid ref or missing worktree', () => {
-  expect(() => readDiff(root, { kind: 'base', ref: '--help' })).toThrow(/reference/)
+  expect(() => readDiff(root, { kind: 'base', ref: '--help' })).toThrow("Reference '--help' does not resolve")
   rmSync(join(root, '.git'), { recursive: true })
   expect(() => findRepoRoot(root)).toThrow(/working tree/)
 })

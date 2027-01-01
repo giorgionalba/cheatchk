@@ -11,7 +11,8 @@ async function main() {
   if (args.help) return console.log(help)
   if (args.version) return console.log(createRequire(import.meta.url)('../package.json').version)
 
-  const { files, warnings, exists } = readDiff(process.cwd(), args.mode)
+  const { files, warnings, notes, exists } = readDiff(process.cwd(), args.mode)
+  for (const note of notes) console.error('cheatchk: ' + note)
   const result = report(await runRules(files, defaultAdapters(), exists), warnings)
   console.log(args.format === 'json' ? JSON.stringify(result) : human(result))
   if (result.summary.errors || (args.failOn === 'warning' && result.summary.warnings)) {

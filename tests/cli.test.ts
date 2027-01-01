@@ -103,7 +103,8 @@ it('checks committed changes relative to the base', () => {
   cli(0, '--base', 'HEAD')
   writeFileSync(join(cwd, file), skipped)
   git('commit', '-qam', 'skip')
-  cli(0)
+  // Clean tree: exit 0, plus a hint on stderr.
+  expect(run().status).toBe(0)
   cli(1, '--base', 'HEAD~1')
   cli(1, '--base=HEAD~1')
   expect(cli(2, '--base=missing-ref')).toMatch(/reference/i)
@@ -216,4 +217,29 @@ it('includes an empty needsReview list and names a surviving module outside the 
   rmSync(join(cwd, 'sample.js'))
   expect(cli(0)).not.toContain('covered sample.js')
   expect(cli(1, '--staged')).toContain('covered sample.js')
+})
+
+function run(...args: string[]) {
+  return spawnSync(process.execPath, [binary, ...args], { cwd, encoding: 'utf8' })
+}
+
+it('suggests --base on a clean tree with history, on stderr only', () => {
+  repo()
+  git('commit', '-qm', 'second', '--allow-empty')
+  const { status, stdout, stderr } = run('--format', 'json')
+  expect(status).toBe(0)
+  expect(JSON.parse(stdout).findings).toEqual([])
+  expect(stderr).toContain('--base <ref>')
+})
+
+it('falls back from a missing origin/main to origin/HEAD, and names a reference that fails', () => {
+  repo()
+  expect(cli(2, '--base', 'origin/main')).toContain("Reference 'origin/main' does not resolve to a commit")
+  git('update-ref', 'refs/remotes/origin/v1.x', 'HEAD')
+  git('symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/v1.x')
+  writeFileSync(join(cwd, file), skipped)
+  const { status, stderr } = run('--base', 'origin/main')
+  expect(status).toBe(1)
+  expect(stderr).toContain("'origin/main' does not exist; comparing with origin/v1.x")
+  expect(cli(2, '--base', 'origin/other')).toContain("'origin/other'")
 })

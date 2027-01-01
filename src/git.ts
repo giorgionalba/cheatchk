@@ -8,6 +8,8 @@ export interface DiffResult {
   root: string
   files: readonly FileDiff[]
   warnings: readonly GitWarning[]
+  /** Messages about how the comparison was made. They are not part of the report. */
+  notes: readonly string[]
   /** Whether a regular file exists at a repository path in the new version. */
   exists(path: string): boolean
 }
@@ -39,7 +41,36 @@ function exitOne(error: unknown): boolean {
   return error instanceof Error && (error.cause as { status?: number } | undefined)?.status === 1
 }
 
-function resolveLeft(root: string, mode: DiffMode): string | undefined {
+/** The commit that a revision names, or undefined if it names none. */
+function commit(root: string, ref: string) {
+  try {
+    return line(git(root, ['rev-parse', '--verify', '--quiet', '--end-of-options', ref + '^{commit}']))
+  } catch {
+    return undefined
+  }
+}
+
+/** The default branch of `origin`, such as `origin/v1.x`. */
+function originHead(root: string) {
+  try {
+    return line(git(root, ['symbolic-ref', '--quiet', 'refs/remotes/origin/HEAD'])).replace(/^refs\/remotes\//, '')
+  } catch {
+    return undefined
+  }
+}
+
+function resolveBase(root: string, ref: string, notes: string[]) {
+  const tip = commit(root, ref)
+  if (tip) return tip
+  // `origin/main` is the documented example, but not every default branch has that name.
+  const fallback = ref === 'origin/main' ? originHead(root) : undefined
+  const other = fallback && commit(root, fallback)
+  if (!other) throw new Error(`Reference '${ref}' does not resolve to a commit`)
+  notes.push(`'${ref}' does not exist; comparing with ${fallback} (from origin/HEAD)`)
+  return other
+}
+
+function resolveLeft(root: string, mode: DiffMode, notes: string[]): string | undefined {
   let head: string
   try {
     head = line(git(root, ['rev-parse', '--verify', '--quiet', '--end-of-options', 'HEAD^{commit}']))
@@ -57,8 +88,7 @@ function resolveLeft(root: string, mode: DiffMode): string | undefined {
     throw new Error('HEAD does not resolve to a commit', { cause: error })
   }
   if (mode.kind !== 'base') return head
-  const tip = line(git(root, ['rev-parse', '--verify', '--end-of-options', mode.ref + '^{commit}'],
-    'The specified reference does not resolve to a commit'))
+  const tip = resolveBase(root, mode.ref, notes)
   return line(git(root, ['merge-base', tip, head], 'Cannot determine a common ancestor'))
 }
 
@@ -204,7 +234,8 @@ function snapshot(root: string, path: string, entry: Entry | undefined, origin: 
 
 export function readDiff(cwd: string, mode: DiffMode = { kind: 'working' }): DiffResult {
   const root = findRepoRoot(cwd)
-  const left = resolveLeft(root, mode)
+  const notes: string[] = []
+  const left = resolveLeft(root, mode, notes)
   const staged = mode.kind === 'staged'
   const warnings: GitWarning[] = []
   const files: FileDiff[] = []
@@ -253,5 +284,8 @@ export function readDiff(cwd: string, mode: DiffMode = { kind: 'working' }): Dif
   }
   const exists = (path: string) => staged
     ? index.get(path)?.mode.startsWith('100') ?? false : isFile(root, path)
-  return { root, files, warnings, exists }
+  if (mode.kind === 'working' && !files.length && !warnings.length && commit(root, 'HEAD^')) {
+    notes.push('No uncommitted changes. To check committed changes, run cheatchk --base <ref>.')
+  }
+  return { root, files, warnings, notes, exists }
 }
